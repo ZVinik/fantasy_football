@@ -25,7 +25,7 @@ shinyUI(navbarPage(tags$span(config$league_name, '\U0001F3C8'),
                               br(),
                               spin(gt_output('position_table')),
                               br(),
-                              spin(plotOutput('points_plot', height = '600px')),
+                              spin(gt_output('weekly_scores_table')),
                               br(),
                               spin(gt_output('whatif_table')),
                               br()

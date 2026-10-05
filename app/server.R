@@ -6,8 +6,8 @@ shinyServer(function(input, output, session) {
   ### Stats ---------------------------------------------------------------------------------------------
   output$standings_table <- render_gt(make_standings_table(exp_standings, historical_odds, as_of_max, season))
   output$position_table <- render_gt(make_position_table(team_points, teams, season))
-  output$points_plot <- renderPlot(make_points_plot(team_points, teams))
-  output$whatif_table <- render_gt(make_whatif_table(team_points, teams, season))
+  output$weekly_scores_table <- render_gt(make_weekly_scores_table(team_points, teams, season))
+  output$whatif_table <- render_gt(make_whatif_table(team_points, teams, exp_standings, season))
 
   ### Season Simulations --------------------------------------------------------------------------------
   output$odds_table <- render_gt(make_odds_table(historical_odds, team_strength, exp_standings, teams, as_of_max, season))
