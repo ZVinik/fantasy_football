@@ -70,31 +70,44 @@ playoff_line <- function(gt_tbl) {
 
 ### Stats tab ---------------------------------------------------------------------------------------------
 
-make_standings_table <- function(exp_standings, season) {
+make_standings_table <- function(exp_standings, historical_odds, as_of, season) {
+  odds <-
+    historical_odds %>%
+    filter(as_of_week == as_of) %>%
+    select(team_id, mean_pts, mean_wins, playoffs, champ, last_place)
+
   df <-
     exp_standings %>%
-    transmute(rank, logo, team, 'record' = paste0(win, '-', loss), points_for, points_against, avg_points, exp_win, luck)
-
-  lim <- max(abs(df$luck), 1)
+    left_join(odds, by = 'team_id') %>%
+    transmute(logo, 'team_seed' = paste0(team, ' (', rank, ')'), win, loss, exp_win, exp_loss,
+              avg_points, points_for, mean_pts, mean_wins, playoffs, champ, last_place)
 
   gt(df) %>%
     show_logo('logo') %>%
-    fmt_number(columns = c(points_for, points_against, avg_points), decimals = 1, sep_mark = '') %>%
-    fmt_number(columns = exp_win, decimals = 1) %>%
-    fmt_number(columns = luck, decimals = 1, force_sign = T) %>%
-    heat(c('points_for', 'avg_points')) %>%
-    data_color(columns = luck,
-               fn = scales::col_numeric(c('#e57373', 'white', '#81c784'), domain = c(-lim, lim)),
-               autocolor_text = FALSE) %>%
+    fmt_number(columns = c(win, loss), decimals = 1, drop_trailing_zeros = T) %>%
+    fmt_number(columns = c(exp_win, exp_loss, mean_wins), decimals = 1) %>%
+    fmt_number(columns = c(avg_points, points_for), decimals = 1, sep_mark = '') %>%
+    fmt_number(columns = mean_pts, decimals = 0, sep_mark = '') %>%
+    fmt_percent(columns = c(playoffs, champ, last_place), decimals = 1) %>%
+    heat(c('win', 'exp_win', 'avg_points', 'points_for', 'mean_pts', 'mean_wins')) %>%
+    heat(c('loss', 'exp_loss'), palette = rev(amber_pal())) %>%
+    heat(c('playoffs', 'champ', 'last_place'), domain = c(0, 1)) %>%
     playoff_line() %>%
     tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
-              locations = cells_body(columns = c(record, avg_points))) %>%
-    cols_label(rank = '#', logo = '', team = 'Team', record = 'W-L', points_for = 'PF', points_against = 'PA',
-               avg_points = 'Pts/Game', exp_win = 'Exp. W', luck = 'Luck') %>%
-    tab_header(title = md('**League Standings**'),
-               subtitle = md(glue('**{season} Season**'))) %>%
-    tab_footnote(footnote = 'Exp. W = wins if each week were played against all other teams. Luck = W - Exp. W.',
-                 placement = 'left') %>%
+              locations = cells_body(columns = c(team_seed, loss, exp_loss, points_for))) %>%
+    tab_spanner(label = 'Record', columns = c(win, loss)) %>%
+    tab_spanner(label = 'Expected Record', id = 'exp', columns = c(exp_win, exp_loss)) %>%
+    tab_spanner(label = 'Points', columns = c(avg_points, points_for)) %>%
+    tab_spanner(label = 'Season Simulations', id = 'sims', columns = c(mean_pts, mean_wins, playoffs, champ, last_place)) %>%
+    cols_label(logo = '', team_seed = 'Team (Seed)', win = 'Wins', loss = 'Losses', exp_win = 'Wins', exp_loss = 'Losses',
+               avg_points = 'Pts/Game', points_for = 'PF', mean_pts = 'Avg. Points', mean_wins = 'Avg. Wins',
+               playoffs = 'Playoffs', champ = 'Champion', last_place = 'Last') %>%
+    tab_header(title = md(glue('**{config$league_name} Advanced Stats Table**')),
+               subtitle = md(glue('**{season} Season  •  Simulations After Week {as_of}**'))) %>%
+    tab_footnote(footnote = 'Record if each week were played against all other teams.',
+                 locations = cells_column_spanners(spanners = 'exp')) %>%
+    tab_footnote(footnote = glue('Based on {format(config$nsims, big.mark = ",")} simulated seasons. Last = finishing last place.'),
+                 locations = cells_column_spanners(spanners = 'sims')) %>%
     apply_gt_style()
 }
 
