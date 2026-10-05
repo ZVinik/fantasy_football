@@ -40,3 +40,5 @@ Needs a shinyapps.io account configured with `rsconnect::setAccountInfo()` (toke
 
 ## Live win probability
 While a week is in progress, ESPN publishes a live win probability and projected final score for each matchup (only for the current week, with no history). `update_data.R` saves them in the schedule file, the Weekly Summary scoreboard shows the leader's win probability, and the current odds (`data/playoff_odds/current_odds_YYYY.csv`, used by the Stats and Season Simulations tabs) simulate games in progress from them instead of from team strength. The odds-over-time history only uses completed weeks.
+
+Each run that has games in progress also saves a snapshot of the live odds to `data/playoff_odds/live_odds_snapshots_YYYY.csv` (skipped if nothing changed). The odds-over-time chart plots them as hollow points between the completed weeks, placed by how far through the week the games are.
