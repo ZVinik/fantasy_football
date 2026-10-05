@@ -6,7 +6,8 @@ Scrapes our public ESPN fantasy football league (ID 1938674641) to build advance
 - [x] Phase 1: data build (teams, schedule, weekly and positional points, expected standings)
 - [x] Phase 2: playoff/season simulations
 - [x] Phase 3: Shiny app (Stats, Season Simulations, Weekly Summary, MVPs)
-- [ ] Phase 4: automation and shinyapps.io deploy
+- [x] Phase 4a: shinyapps.io deploy: https://noname1101.shinyapps.io/tmt_fantasy_football/
+- [ ] Phase 4b: automation (scheduled data build + redeploy in GitHub Actions)
 
 ## Running it
 ```r
@@ -29,3 +30,10 @@ source('figures/weekly_summary.R'); make_weekly_summary(week = 3)   # export the
 
 ## Simulations
 Each team's weekly score is a normal draw. The mean blends a shrunk season average with ESPN's projection for the team's current starters (projection weight goes from 100% before week 1 down to 20% after week 10); the SD is pooled across the league. See `data/simulate.R` and `config$sim`.
+
+## Deploying
+```r
+source('update_data.R')                       # refresh the data in app/data/
+rsconnect::deployApp('app', appName = 'tmt_fantasy_football', account = 'noname1101', forceUpdate = TRUE)
+```
+Needs a shinyapps.io account configured with `rsconnect::setAccountInfo()` (token and secret from shinyapps.io > Account > Tokens).
