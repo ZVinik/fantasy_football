@@ -1,277 +1,41 @@
-team,team_id,playoffs,last_place,champ,matchup_id,mean_pts,mean_wins
-The Talmudic Tunnelers,1,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-Tucker? I hardly know her,2,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-All That is Wright,4,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-The Traveling Secretaries,5,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-The Novaks,6,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-Bibee-di-Bobbidi-Boo,7,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-Mt. Everest Taquito Farmers,8,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-Book of Bob,9,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-The West Bank Occupiers,11,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-Blasphemous Hot Takes,12,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-Ketel Bells,13,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-Top Gunner: Henderson,14,0.3333333333333333,0.08333333333333333,0.08333333333333333,0,NA,NA
-All That is Wright,4,0.3244,0.0876,0.082,1,6889,9.9
-Bibee-di-Bobbidi-Boo,7,0.2714,0.1089,0.0688,1,6834,9.7
-Blasphemous Hot Takes,12,0.3497,0.0782,0.0884,1,6926,10.1
-Book of Bob,9,0.4238,0.0493,0.1059,1,7002,10.5
-Ketel Bells,13,0.4185,0.0467,0.1049,1,6986,10.5
-Mt. Everest Taquito Farmers,8,0.2411,0.1205,0.0577,1,6796,9.5
-The Novaks,6,0.3138,0.0925,0.0788,1,6863,9.9
-The Talmudic Tunnelers,1,0.2424,0.1181,0.062,1,6803,9.5
-The Traveling Secretaries,5,0.2648,0.11,0.0606,1,6815,9.6
-The West Bank Occupiers,11,0.386,0.063,0.0982,1,6977,10.3
-Top Gunner: Henderson,14,0.3591,0.0729,0.0901,1,6920,10.1
-Tucker? I hardly know her,2,0.405,0.0523,0.1026,1,6964,10.4
-All That is Wright,4,0.5284,0.0254,0.1376,2,5976,11.1
-Bibee-di-Bobbidi-Boo,7,0.2783,0.0898,0.0639,2,5776,9.7
-Blasphemous Hot Takes,12,0.2015,0.1468,0.0507,2,5700,9.1
-Book of Bob,9,0.4775,0.0348,0.1125,2,5858,10.9
-Ketel Bells,13,0.3089,0.0819,0.0758,2,5710,9.9
-Mt. Everest Taquito Farmers,8,0.1534,0.1948,0.0382,2,5551,8.8
-The Novaks,6,0.399,0.049,0.1067,2,6013,10.3
-The Talmudic Tunnelers,1,0.3192,0.084,0.08,2,5788,9.9
-The Traveling Secretaries,5,0.3286,0.0716,0.0759,2,5874,9.9
-The West Bank Occupiers,11,0.4236,0.048,0.1141,2,5926,10.5
-Top Gunner: Henderson,14,0.2734,0.0951,0.0646,2,5624,9.8
-Tucker? I hardly know her,2,0.3082,0.0788,0.08,2,5691,10
-All That is Wright,4,0.5118,0.029,0.1343,3,5906,11
-Bibee-di-Bobbidi-Boo,7,0.3385,0.0709,0.0788,3,5770,10.1
-Blasphemous Hot Takes,12,0.1996,0.1384,0.0453,3,5575,9.2
-Book of Bob,9,0.2371,0.106,0.0578,3,5657,9.5
-Ketel Bells,13,0.3743,0.0459,0.0876,3,5734,10.4
-Mt. Everest Taquito Farmers,8,0.1101,0.2376,0.0251,3,5533,8.4
-The Novaks,6,0.4041,0.0532,0.10780000000000001,3,5994,10.3
-The Talmudic Tunnelers,1,0.4178,0.0455,0.1093,3,5794,10.6
-The Traveling Secretaries,5,0.4062,0.0422,0.0993,3,5898,10.4
-The West Bank Occupiers,11,0.4471,0.0371,0.1174,3,5940,10.6
-Top Gunner: Henderson,14,0.2186,0.1181,0.0529,3,5617,9.4
-Tucker? I hardly know her,2,0.3348,0.0761,0.0844,3,5711,10.1
-All That is Wright,4,0.557,0.0141,0.1429,4,6094,11.2
-Bibee-di-Bobbidi-Boo,7,0.3263,0.0491,0.0805,4,5845,10.2
-Blasphemous Hot Takes,12,0.1522,0.1372,0.0347,4,5697,8.9
-Book of Bob,9,0.161,0.1233,0.043,4,5727,9
-Ketel Bells,13,0.4391,0.025,0.1016,4,5790,10.9
-Mt. Everest Taquito Farmers,8,0.0498,0.3474,0.0122,4,5438,7.7
-The Novaks,6,0.3875,0.0406,0.1025,4,6142,10.2
-The Talmudic Tunnelers,1,0.4077,0.0294,0.097,4,5796,10.7
-The Traveling Secretaries,5,0.4021,0.0373,0.1053,4,5957,10.5
-The West Bank Occupiers,11,0.5255,0.0169,0.1399,4,6071,11.1
-Top Gunner: Henderson,14,0.1431,0.1519,0.036,4,5573,8.9
-Tucker? I hardly know her,2,0.4487,0.0278,0.1044,4,5877,10.8
-All That is Wright,4,0.5265,0.0055,0.1273,5,6824,11.1
-Bibee-di-Bobbidi-Boo,7,0.1688,0.0606,0.0386,5,6574,9.3
-Blasphemous Hot Takes,12,0.084,0.1191,0.0191,5,6583,8.4
-Book of Bob,9,0.1735,0.0578,0.0395,5,6607,9.3
-Ketel Bells,13,0.5005,0.0062,0.1086,5,6610,11.4
-Mt. Everest Taquito Farmers,8,0.0061,0.591,0.0012,5,6234,6.4
-The Novaks,6,0.6885,0.0022,0.204,5,7057,11.7
-The Talmudic Tunnelers,1,0.2948,0.026,0.0657,5,6576,10.3
-The Traveling Secretaries,5,0.502,0.0076,0.1312,5,6808,11
-The West Bank Occupiers,11,0.7407,0.0013,0.2032,5,6898,12.2
-Top Gunner: Henderson,14,0.1507,0.0639,0.0265,5,6358,9.5
-Tucker? I hardly know her,2,0.1639,0.0588,0.0351,5,6579,9.4
-All That is Wright,4,0.6338,0.0022,0.1608,6,6828,11.6
-Bibee-di-Bobbidi-Boo,7,0.2072,0.037,0.042,6,6530,9.8
-Blasphemous Hot Takes,12,0.0309,0.2465,0.0062,6,6450,7.6
-Book of Bob,9,0.1111,0.0818,0.0232,6,6565,8.8
-Ketel Bells,13,0.4017,0.0092,0.0895,6,6587,10.9
-Mt. Everest Taquito Farmers,8,0.0178,0.3648,0.0034,6,6306,7.3
-The Novaks,6,0.5608,0.0043,0.1573,6,7008,11
-The Talmudic Tunnelers,1,0.218,0.0359,0.0452,6,6540,9.8
-The Traveling Secretaries,5,0.7312,0.0014,0.2043,6,6993,12
-The West Bank Occupiers,11,0.8345,4e-4,0.2186,6,6875,12.9
-Top Gunner: Henderson,14,0.1936,0.0487,0.037,6,6293,9.9
-Tucker? I hardly know her,2,0.0594,0.1678,0.0125,6,6378,8.4
-All That is Wright,4,0.7336,8e-4,0.174,7,6803,12.1
-Bibee-di-Bobbidi-Boo,7,0.111,0.0845,0.0203,7,6424,9
-Blasphemous Hot Takes,12,0.0629,0.1292,0.0118,7,6520,8.3
-Book of Bob,9,0.0595,0.1279,0.0118,7,6529,8.2
-Ketel Bells,13,0.2543,0.024,0.0491,7,6513,10.1
-Mt. Everest Taquito Farmers,8,0.011,0.4368,0.0016,7,6328,6.9
-The Novaks,6,0.3958,0.0146,0.1074,7,6944,10.3
-The Talmudic Tunnelers,1,0.3648,0.0128,0.0815,7,6635,10.5
-The Traveling Secretaries,5,0.8826,2e-4,0.2788,7,7195,12.9
-The West Bank Occupiers,11,0.9044,2e-4,0.2265,7,6921,13.4
-Top Gunner: Henderson,14,0.1109,0.0839,0.0148,7,6209,9.3
-Tucker? I hardly know her,2,0.1092,0.0851,0.0224,7,6441,9
-All That is Wright,4,0.8337,1e-4,0.2024,8,6809,12.6
-Bibee-di-Bobbidi-Boo,7,0.1536,0.0403,0.028,8,6418,9.5
-Blasphemous Hot Takes,12,0.1267,0.0557,0.0285,8,6594,9
-Book of Bob,9,0.1231,0.0507,0.0246,8,6586,9.1
-Ketel Bells,13,0.3387,0.0112,0.0656,8,6492,10.6
-Mt. Everest Taquito Farmers,8,0.0037,0.5594,9e-4,8,6299,6.3
-The Novaks,6,0.2829,0.0209,0.0716,8,6899,9.7
-The Talmudic Tunnelers,1,0.2384,0.0227,0.0464,8,6541,10
-The Traveling Secretaries,5,0.9297,0,0.301,8,7140,13.3
-The West Bank Occupiers,11,0.8479,1e-4,0.2105,8,6843,12.7
-Top Gunner: Henderson,14,0.0542,0.1356,0.0076,8,6129,8.7
-Tucker? I hardly know her,2,0.0674,0.1033,0.0129,8,6432,8.5
-All That is Wright,4,0.8885,0,0.2168,9,6882,13.1
-Bibee-di-Bobbidi-Boo,7,0.0727,0.0676,0.0105,9,6450,9
-Blasphemous Hot Takes,12,0.0594,0.08,0.0123,9,6642,8.5
-Book of Bob,9,0.2167,0.0196,0.0487,9,6756,9.7
-Ketel Bells,13,0.2038,0.0161,0.0375,9,6518,10.1
-Mt. Everest Taquito Farmers,8,0.0058,0.3878,0.0012,9,6384,6.9
-The Novaks,6,0.3658,0.0104,0.0857,9,6925,10.2
-The Talmudic Tunnelers,1,0.4021,0.0049,0.0912,9,6747,10.7
-The Traveling Secretaries,5,0.8798,2e-4,0.2734,9,7160,12.7
-The West Bank Occupiers,11,0.8626,1e-4,0.2148,9,6859,13
-Top Gunner: Henderson,14,0.0206,0.2293,0.0035,9,6121,8.1
-Tucker? I hardly know her,2,0.0222,0.184,0.0044,9,6403,7.9
-All That is Wright,4,0.9189,0,0.2195,10,6843,13.4
-Bibee-di-Bobbidi-Boo,7,0.0305,0.121,0.0055,10,6393,8.4
-Blasphemous Hot Takes,12,0.0977,0.0416,0.0193,10,6664,9
-Book of Bob,9,0.1139,0.0368,0.0247,10,6707,9.1
-Ketel Bells,13,0.3541,0.0048,0.0667,10,6581,10.8
-Mt. Everest Taquito Farmers,8,0.0131,0.2223,0.0028,10,6447,7.6
-The Novaks,6,0.4395,0.005,0.1082,10,6885,10.6
-The Talmudic Tunnelers,1,0.2871,0.0098,0.0637,10,6717,10.2
-The Traveling Secretaries,5,0.9389,0,0.3082,10,7229,13.2
-The West Bank Occupiers,11,0.7808,1e-4,0.1781,10,6821,12.3
-Top Gunner: Henderson,14,0.0185,0.2208,0.0025,10,6221,8.1
-Tucker? I hardly know her,2,0.007,0.3378,8e-4,10,6330,7.3
-All That is Wright,4,0.9105,0,0.2145,11,6844,12.8
-Bibee-di-Bobbidi-Boo,7,0.074,0.081,0.0138,11,6437,9
-Blasphemous Hot Takes,12,0.0423,0.1406,0.0083,11,6578,8.3
-Book of Bob,9,0.0605,0.1048,0.0139,11,6656,8.4
-Ketel Bells,13,0.3556,0.0086,0.0629,11,6596,10.5
-Mt. Everest Taquito Farmers,8,0.053,0.1311,0.0093,11,6560,8.4
-The Novaks,6,0.3832,0.0098,0.0941,11,6922,10
-The Talmudic Tunnelers,1,0.1875,0.0323,0.0378,11,6675,9.5
-The Traveling Secretaries,5,0.9875,0,0.3393,11,7373,13.9
-The West Bank Occupiers,11,0.8869,2e-4,0.1986,11,6789,12.7
-Top Gunner: Henderson,14,0.0438,0.1651,0.0055,11,6255,8.7
-Tucker? I hardly know her,2,0.0152,0.3265,0.002,11,6314,7.7
-All That is Wright,4,0.9659,0,0.2391,12,6900,13.4
-Bibee-di-Bobbidi-Boo,7,0.0331,0.1161,0.0049,12,6431,8.6
-Blasphemous Hot Takes,12,0.0208,0.1815,0.0043,12,6614,7.9
-Book of Bob,9,0.1241,0.038,0.0247,12,6774,9.1
-Ketel Bells,13,0.1729,0.0219,0.0278,12,6545,9.8
-Mt. Everest Taquito Farmers,8,0.0176,0.2172,0.0025,12,6526,7.9
-The Novaks,6,0.5353,0.0024,0.1456,12,7038,10.6
-The Talmudic Tunnelers,1,0.1924,0.0163,0.039,12,6623,9.9
-The Traveling Secretaries,5,0.9459,0,0.3001,12,7238,12.8
-The West Bank Occupiers,11,0.9293,0,0.2033,12,6784,13.1
-Top Gunner: Henderson,14,0.0157,0.2813,0.0014,12,6181,8.1
-Tucker? I hardly know her,2,0.047,0.1253,0.0073,12,6423,8.7
-All That is Wright,4,0.9902,0,0.2688,13,6954,14
-Bibee-di-Bobbidi-Boo,7,0.0999,0.0326,0.0203,13,6551,9.2
-Blasphemous Hot Takes,12,0.0076,0.2909,0.0013,13,6571,7.4
-Book of Bob,9,0.2242,0.0098,0.0501,13,6819,9.6
-Ketel Bells,13,0.2966,0.0069,0.0497,13,6550,10.4
-Mt. Everest Taquito Farmers,8,0.0322,0.1383,0.0057,13,6481,8.4
-The Novaks,6,0.3436,0.0057,0.092,13,6984,9.9
-The Talmudic Tunnelers,1,0.1117,0.0322,0.0219,13,6614,9.3
-The Traveling Secretaries,5,0.8804,0,0.2593,13,7126,12
-The West Bank Occupiers,11,0.911,0,0.2123,13,6809,12.7
-Top Gunner: Henderson,14,0.0035,0.4377,5e-4,13,6175,7.6
-Tucker? I hardly know her,2,0.0991,0.0459,0.0181,13,6500,9.3
-All That is Wright,4,0.9993,0,0.2927,14,7061,14.6
-Bibee-di-Bobbidi-Boo,7,0.0387,0.0538,0.0061,14,6587,8.7
-Blasphemous Hot Takes,12,8e-4,0.4795,2e-4,14,6530,6.9
-Book of Bob,9,0.3555,0.0019,0.0778,14,6842,10.1
-Ketel Bells,13,0.1301,0.0146,0.0202,14,6493,9.8
-Mt. Everest Taquito Farmers,8,0.0609,0.0587,0.0106,14,6569,9
-The Novaks,6,0.4761,0.0012,0.1206,14,6968,10.3
-The Talmudic Tunnelers,1,0.0706,0.0376,0.0143,14,6669,8.9
-The Traveling Secretaries,5,0.9415,0,0.2693,14,7175,12.4
-The West Bank Occupiers,11,0.8807,0,0.1813,14,6796,12.3
-Top Gunner: Henderson,14,0.0084,0.2747,0.0012,14,6157,8.1
-Tucker? I hardly know her,2,0.0374,0.078,0.0057,14,6451,8.9
-All That is Wright,4,1,0,0.2964,15,7399,15.1
-Bibee-di-Bobbidi-Boo,7,0.0135,0.0896,0.0021,15,6728,8.3
-Blasphemous Hot Takes,12,0,0.5431,0,15,6802,6.6
-Book of Bob,9,0.2007,0.0034,0.0451,15,7026,9.7
-Ketel Bells,13,0.2068,0.0014,0.0337,15,6703,10.2
-Mt. Everest Taquito Farmers,8,0.0156,0.0952,0.0027,15,6665,8.6
-The Novaks,6,0.5952,1e-4,0.1485,15,7179,10.6
-The Talmudic Tunnelers,1,0.1005,0.008,0.021,15,6909,9.3
-The Traveling Secretaries,5,0.8979,0,0.2624,15,7334,11.8
-The West Bank Occupiers,11,0.952,0,0.1858,15,6967,12.8
-Top Gunner: Henderson,14,0.0129,0.1015,0.0014,15,6330,8.7
-Tucker? I hardly know her,2,0.0049,0.1577,9e-4,15,6563,8.3
-All That is Wright,4,1,0,0.3022,16,7389,15.6
-Bibee-di-Bobbidi-Boo,7,0.0246,0.0164,0.0047,16,6753,8.9
-Blasphemous Hot Takes,12,0,0.6347,0,16,6822,6.2
-Book of Bob,9,0.0598,0.007,0.0111,16,6944,9
-Ketel Bells,13,0.3426,0,0.0547,16,6677,10.7
-Mt. Everest Taquito Farmers,8,0.0247,0.0234,0.0026,16,6624,9
-The Novaks,6,0.7493,0,0.1893,16,7198,11.1
-The Talmudic Tunnelers,1,0.0403,0.0059,0.0075,16,6952,8.9
-The Traveling Secretaries,5,0.8286,0,0.2386,16,7300,11.3
-The West Bank Occupiers,11,0.9277,0,0.1891,16,6970,12.3
-Top Gunner: Henderson,14,0.0023,0.1002,2e-4,16,6295,8.3
-Tucker? I hardly know her,2,1e-4,0.2124,0,16,6461,7.7
-All That is Wright,4,1,0,0.3066,17,7416,15
-Bibee-di-Bobbidi-Boo,7,7e-4,0.0467,2e-4,17,6756,8.3
-Blasphemous Hot Takes,12,0,0.6172,0,17,6814,6.6
-Book of Bob,9,0.0097,0.0185,0.0018,17,6950,8.6
-Ketel Bells,13,0.1338,0,0.0191,17,6668,10.2
-Mt. Everest Taquito Farmers,8,0.03,0.003,0.0053,17,6670,9.5
-The Novaks,6,0.8941,0,0.2161,17,7169,11.5
-The Talmudic Tunnelers,1,0.1004,0,0.0195,17,7036,9.5
-The Traveling Secretaries,5,0.9475,0,0.2698,17,7355,11.7
-The West Bank Occupiers,11,0.8835,0,0.1616,17,6868,11.8
-Top Gunner: Henderson,14,0,0.2269,0,17,6213,7.9
-Tucker? I hardly know her,2,3.0000000000000003e-4,0.0877,0,17,6542,8.4
-All That is Wright,4,1,0,0.3053,18,7421,15.5
-Bibee-di-Bobbidi-Boo,7,0,0.0022,0,18,6762,8.9
-Blasphemous Hot Takes,12,0,0.4413,0,18,6841,7.6
-Book of Bob,9,0.0285,0.001,0.0056,18,6995,9.2
-Ketel Bells,13,0.0618,0,0.0079,18,6670,9.7
-Mt. Everest Taquito Farmers,8,0,0.006,0,18,6637,8.9
-The Novaks,6,0.8807,0,0.2151,18,7147,11
-The Talmudic Tunnelers,1,0.1573,0,0.0307,18,7066,9.5
-The Traveling Secretaries,5,0.8726,0,0.254,18,7294,11.1
-The West Bank Occupiers,11,0.9991,0,0.1814,18,6896,12.1
-Top Gunner: Henderson,14,0,0.5407,0,18,6237,7.5
-Tucker? I hardly know her,2,0,0.0088,0,18,6616,8.9
-All That is Wright,4,1,0,0.313,19,7443,15.7
-Bibee-di-Bobbidi-Boo,7,0,0,0,19,6746,9.4
-Blasphemous Hot Takes,12,0,0.618,0,19,6824,7
-Book of Bob,9,0.0319,0,0.007,19,7048,9.7
-Ketel Bells,13,0,0,0,19,6682,9.3
-Mt. Everest Taquito Farmers,8,0,0,0,19,6588,8.5
-The Novaks,6,0.6646,0,0.1703,19,7152,10.5
-The Talmudic Tunnelers,1,0.6006,0,0.1286,19,7099,10.1
-The Traveling Secretaries,5,0.7029,0,0.1938,19,7218,10.5
-The West Bank Occupiers,11,1,0,0.1873,19,6928,12.6
-Top Gunner: Henderson,14,0,0.382,0,19,6250,7.3
-Tucker? I hardly know her,2,0,0,0,19,6618,9.4
-All That is Wright,4,1,0,0.3145,20,7410,15
-Bibee-di-Bobbidi-Boo,7,0,0,0,20,6802,10
-Blasphemous Hot Takes,12,0,1,0,20,6832,7.5
-Book of Bob,9,0,0,0,20,6958,9
-Ketel Bells,13,0,0,0,20,6687,10
-Mt. Everest Taquito Farmers,8,0,0,0,20,6590,8
-The Novaks,6,1,0,0.2598,20,7144,11
-The Talmudic Tunnelers,1,0,0,0,20,7104,9.5
-The Traveling Secretaries,5,1,0,0.2512,20,7174,10
-The West Bank Occupiers,11,1,0,0.1745,20,6858,12
-Top Gunner: Henderson,14,0,0,0,20,6362,8
-Tucker? I hardly know her,2,0,0,0,20,6660,10
-All That is Wright,4,1,0,0.3906,21,7410,15
-Bibee-di-Bobbidi-Boo,7,0,0,0,21,6802,10
-Blasphemous Hot Takes,12,0,1,0,21,6832,7.5
-Book of Bob,9,0,0,0,21,6958,9
-Ketel Bells,13,0,0,0,21,6687,10
-Mt. Everest Taquito Farmers,8,0,0,0,21,6590,8
-The Novaks,6,1,0,1e-4,21,7144,11
-The Talmudic Tunnelers,1,0,0,0,21,7104,9.5
-The Traveling Secretaries,5,1,0,0.2094,21,7174,10
-The West Bank Occupiers,11,1,0,0.3999,21,6858,12
-Top Gunner: Henderson,14,0,0,0,21,6362,8
-Tucker? I hardly know her,2,0,0,0,21,6660,10
-All That is Wright,4,1,0,0.6197,22,7410,15
-Bibee-di-Bobbidi-Boo,7,0,0,0,22,6802,10
-Blasphemous Hot Takes,12,0,1,0,22,6832,7.5
-Book of Bob,9,0,0,0,22,6958,9
-Ketel Bells,13,0,0,0,22,6687,10
-Mt. Everest Taquito Farmers,8,0,0,0,22,6590,8
-The Novaks,6,1,0,0,22,7144,11
-The Talmudic Tunnelers,1,0,0,0,22,7104,9.5
-The Traveling Secretaries,5,1,0,0,22,7174,10
-The West Bank Occupiers,11,1,0,0.3803,22,6858,12
-Top Gunner: Henderson,14,0,0,0,22,6362,8
-Tucker? I hardly know her,2,0,0,0,22,6660,10
+team_id,team,mean_wins,mean_pts,playoffs,last_place,champ,as_of_week
+1,Hididdlyho Naberino,NA,NA,0.4,0.1,0.1,0
+2,Brian's Best Team,NA,NA,0.4,0.1,0.1,0
+3,Rebecca's Recurringly Rad Team,NA,NA,0.4,0.1,0.1,0
+4,Team Building Exercise,NA,NA,0.4,0.1,0.1,0
+5,Thomas 's Tenacious Team,NA,NA,0.4,0.1,0.1,0
+7,The Substation,NA,NA,0.4,0.1,0.1,0
+8,Drav's Dawgs,NA,NA,0.4,0.1,0.1,0
+9,JD,NA,NA,0.4,0.1,0.1,0
+11,ro-ro-ro ur boat,NA,NA,0.4,0.1,0.1,0
+12,Everything Hurts,NA,NA,0.4,0.1,0.1,0
+1,Hididdlyho Naberino,7.479,1841.3628160743342,0.4996,0.0502,0.143,1
+2,Brian's Best Team,7.4686,1852.3697464359561,0.4986,0.0471,0.1497,1
+3,Rebecca's Recurringly Rad Team,6.2498,1679.4293668639655,0.2486,0.1442,0.0421,1
+4,Team Building Exercise,8.8613,1870.3348811021392,0.6936,0.0184,0.1939,1
+5,Thomas 's Tenacious Team,6.4404,1746.2667099178527,0.3097,0.1142,0.0789,1
+7,The Substation,7.8415,1816.2120814914906,0.5275,0.0407,0.1233,1
+8,Drav's Dawgs,6.5565,1773.50673598446,0.3382,0.0994,0.081,1
+9,JD,4.9979,1568.5649157366151,0.1025,0.3308,0.0123,1
+11,ro-ro-ro ur boat,6.7458,1783.5244327608757,0.368,0.086,0.0916,1
+12,Everything Hurts,7.3592,1727.3511416575218,0.4137,0.069,0.0842,1
+1,Hididdlyho Naberino,6.3143,1693.4336693691434,0.2816,0.099,0.072,2
+2,Brian's Best Team,7.2312,1719.908239754584,0.4291,0.0519,0.1001,2
+3,Rebecca's Recurringly Rad Team,8.2773,1765.053048768352,0.6104,0.0188,0.136,2
+4,Team Building Exercise,8.9748,1761.5153576960681,0.7142,0.0104,0.1983,2
+5,Thomas 's Tenacious Team,5.1394,1590.0314292304329,0.1237,0.255,0.026,2
+7,The Substation,8.4839,1822.28255012664,0.6853,0.0161,0.2197,2
+8,Drav's Dawgs,5.8549,1681.200137812682,0.2257,0.1338,0.0564,2
+9,JD,5.0539,1513.886803007673,0.0895,0.3012,0.0123,2
+11,ro-ro-ro ur boat,6.7471,1681.25312467764,0.3334,0.0829,0.0697,2
+12,Everything Hurts,7.9232,1682.2683196157693,0.5071,0.0309,0.1095,2
+1,Hididdlyho Naberino,6.1032,1679.7537659555296,0.2191,0.0798,0.0626,3
+2,Brian's Best Team,6.7227,1714.9215332690242,0.3326,0.0512,0.0759,3
+3,Rebecca's Recurringly Rad Team,9.5442,1807.129768796078,0.8207,0.0012,0.21560000000000001,3
+4,Team Building Exercise,6.6201,1592.1525576002505,0.2379,0.0704,0.0371,3
+5,Thomas 's Tenacious Team,4.1061,1536.1626579980457,0.0369,0.3986,0.0064,3
+7,The Substation,8.795,1820.2094139957376,0.7366,0.0041,0.2391,3
+8,Drav's Dawgs,7.2324,1770.6418563596526,0.4499,0.0255,0.1281,3
+9,JD,4.6494,1461.1496349418137,0.0446,0.3406,0.0058,3
+11,ro-ro-ro ur boat,7.6748,1711.1756809392396,0.4831,0.0224,0.1054,3
+12,Everything Hurts,8.5521,1728.5553147928067,0.6386,0.0062,0.124,3

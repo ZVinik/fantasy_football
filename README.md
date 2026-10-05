@@ -1,42 +1,39 @@
-# ESPN Fantasy Baseball
-A repository of code for scraping data for my ESPN fantasy baseball league in order to aggregate advanced stats in an R Shiny App, fit win probability models, and make graphics.
+# TMT Fantasy Football
+Scrapes our public ESPN fantasy football league (ID 1938674641) to build advanced stats, playoff simulations, weekly summaries and MVP graphics in an R Shiny app. Forked from [lbenz730/fantasy_baseball](https://github.com/lbenz730/fantasy_baseball) and ported to football.
 
+## Status
+- [x] Phase 0: strip baseball-specific code, add `config.R`
+- [x] Phase 1: data build (teams, schedule, weekly and positional points, expected standings)
+- [x] Phase 2: playoff/season simulations
+- [x] Phase 3: Shiny app (Stats, Season Simulations, Weekly Summary, MVPs)
+- [x] Phase 4a: shinyapps.io deploy: https://noname1101.shinyapps.io/tmt_fantasy_football/
+- [x] Phase 4b: daily refresh (Sep-Jan) in `.github/workflows/refresh.yml`: rebuild data, commit, redeploy. Needs repo secrets NAME, TOKEN, SECRET
 
+## Running it
+```r
+source('update_data.R')   # scrape ESPN, run simulations, write data/ and copy what the app needs to app/data/
+shiny::runApp('app')      # view the app
+source('figures/weekly_summary.R'); make_weekly_summary(week = 3)   # export the weekly summary tables as PNGs
+```
 
-## Data
-
+## Layout
+* __config.R__: League constants (league ID, team count, playoff format, lineup slots, simulation settings)
 * __update_data.R__: Data build
-* __deploy.R__: Deploy Shiny app
-* __daily_stats.R__: Script w/ functions to scrape daily player statlines
-* __scrape_daily_stats.R__: Wrapper to execute scraping of daily player statlines for entire season(s)
-* __trades.R__: Script to find trades and parse trades for tracking of player stats before and after trades
-* __define_starts.R__: Outlines matchup boundaries and start caps for each matchup (to csv file) 
-* __df_start.csv__: Outlines matchup boundaries and start caps for each matchup
-* __stats/__: Folder of statistics for each available season with each of the following files:
-    * __teams_YYYY.csv__: Information on teams, including name, logo, owner, record
-    * __schedule_YYYY.csv__: Schedule and results for season
-    * __trades_YYYY.csv__: Date of trade and team accepting the trade
-    * __traded_players_YYYY.csv__: Players involved in the trades and direction of their movement in the trade
-    * __sp_weekly_YYYY.csv__: Starting pitcher stats aggregated over each matchup
-    * __rp_weekly_YYYY.csv__: Relief pitcher stats aggregated over each matchup
-    * __batting_weekly_YYYY.csv__: Batting stats aggregated over each matchup
-    * __daily_stats_YYYY.csv__: Daily level statistics
-* __playoff_odds/__: Folder containing files on historical playoff odds from simulations
-    * __historical_playoff_odds.R:__ Old script used to back compute old playoff odds for 2021
-    * __historical_playoff_odds_YYYY.csv__
+* __helpers.R__: Helper functions for the build
+* __data/__: Build functions (`scrape_espn.R`, `simulate.R`, `lineups.R`); build output goes to `data/stats/` and `data/playoff_odds/`
+* __app/__: Shiny app (`ui.R`, `server.R`, `global.R`, `tables.R` for all tables/plots). Self-contained for deploy: `app/data/` and `app/config.R` are copies written by `update_data.R`
+* __figures/weekly_summary.R__: Exports the weekly summary tables as PNGs
+* __archive/__: Parked code not in use (`chat_bot/`, `win_probability/` for in-matchup win probability models)
 
+## League
+10 teams, one division, H2H PPR points. 14-week regular season, 4-team playoff (weeks 15-16), seeded by record then points for.
 
-## App
-* __server.R__: Server file for shiny app
-* __ui.R__: UI file for shiny app
-* __global.R__: Load constants/data for shiny app
-* __helpers.R__: Helper functions
+## Simulations
+Each team's weekly score is a normal draw. The mean blends a shrunk season average with ESPN's projection for the team's current starters (projection weight goes from 100% before week 1 down to 20% after week 10); the SD is pooled across the league. See `data/simulate.R` and `config$sim`.
 
-## Models
-
-* __model_calibration.R__: Model Calibration
-* __build_training_set.R__: Function to build historical training set for training win probability model
-* __fit_model.R__: Trains XGBoost model 
-* __recipe.rds__: Pre-processing recipe object 
-* __log_reg.rds__: Logistic regression model object 
-* __xgb_winprob__: XGBoost model object
+## Deploying
+```r
+source('update_data.R')                       # refresh the data in app/data/
+rsconnect::deployApp('app', appName = 'tmt_fantasy_football', account = 'noname1101', forceUpdate = TRUE)
+```
+Needs a shinyapps.io account configured with `rsconnect::setAccountInfo()` (token and secret from shinyapps.io > Account > Tokens).
