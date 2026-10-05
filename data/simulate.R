@@ -156,6 +156,8 @@ get_leverage <- function(sim, teams) {
     l <- sim$win_next[, .x] == 0
     tibble('team_id' = sim$ids[.x],
            'win_prob' = mean(w),
+           'n_W' = sum(w),
+           'n_L' = sum(l),
            'playoffs_W' = mean(sim$playoffs[w, .x]),
            'playoffs_L' = mean(sim$playoffs[l, .x]),
            'playoffs_baseline' = mean(sim$playoffs[, .x]),

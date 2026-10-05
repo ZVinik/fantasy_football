@@ -345,29 +345,61 @@ make_odds_plot <- function(historical_odds, teams, metric = 'playoffs', snapshot
           legend.text = element_text(size = 14))
 }
 
-make_leverage_table <- function(leverage, teams, week, season) {
-  df <-
-    leverage %>%
-    left_join(select(teams, team_id, logo), by = 'team_id') %>%
-    arrange(desc(playoff_leverage)) %>%
-    select(logo, team, win_prob, playoffs_W, playoffs_L, playoff_leverage, ferry_W, ferry_L, last_place_leverage)
+### Dumbbell chart of how this week's result moves each team's playoff and last place odds
+### (after Luke's leverage chart). Wrap in plotly::ggplotly(p, tooltip = 'text') for hover details.
+make_leverage_plot <- function(leverage, week) {
+  event_labels <- c('playoffs' = 'Make Playoffs', 'ferry' = 'Finish Last')
+  odds_names <- c('playoffs' = 'Playoff Odds', 'ferry' = 'Last Place Odds')
+  pct <- function(x) sprintf('%0.1f%%', 100 * x)
 
-  gt(df) %>%
-    show_logo('logo') %>%
-    fmt_percent(columns = c(win_prob, playoffs_W, playoffs_L, ferry_W, ferry_L), decimals = 1) %>%
-    fmt_percent(columns = c(playoff_leverage, last_place_leverage), decimals = 1, force_sign = T) %>%
-    heat(c('win_prob', 'playoffs_W', 'playoffs_L'), domain = c(0, 1)) %>%
-    heat(c('ferry_W', 'ferry_L'), domain = c(0, 1)) %>%
-    tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
-              locations = cells_body(columns = c(team, win_prob, playoff_leverage))) %>%
-    cols_label(logo = '', team = 'Team', win_prob = 'Win Prob.', playoffs_W = 'If Win', playoffs_L = 'If Loss',
-               playoff_leverage = 'Swing', ferry_W = 'If Win', ferry_L = 'If Loss', last_place_leverage = 'Swing') %>%
-    tab_spanner(label = 'Make Playoffs', columns = c(playoffs_W, playoffs_L, playoff_leverage)) %>%
-    tab_spanner(label = 'Finish Last', columns = c(ferry_W, ferry_L, last_place_leverage)) %>%
-    tab_header(title = md('**Matchup Leverage**'),
-               subtitle = md(glue('**Week {week}  •  {season} Season**'))) %>%
-    tab_footnote(footnote = 'How much winning this week changes each team\'s odds.', placement = 'left') %>%
-    apply_gt_style()
+  long <-
+    leverage %>%
+    ### Need enough simulated wins and losses for the conditional odds to be meaningful
+    filter(n_W >= 50, n_L >= 50) %>%
+    select(-n_W, -n_L) %>%
+    pivot_longer(cols = c(ends_with('_L', ignore.case = F), ends_with('_W', ignore.case = F), ends_with('_baseline')),
+                 names_to = c('event', 'win_loss'),
+                 values_to = 'prob',
+                 names_sep = '_') %>%
+    ### Positive leverage = winning helps (for last place, winning lowers the odds)
+    mutate('leverage' = ifelse(event == 'playoffs', playoff_leverage, -last_place_leverage),
+           'label' = glue('{team} ({sprintf("%0.1f", 100 * leverage)}%)'),
+           'odds_name' = odds_names[event],
+           'text' = case_when(win_loss == 'W' ~ glue('{odds_name} w/ Win: {pct(prob)}'),
+                              win_loss == 'L' ~ glue('{odds_name} w/ Loss: {pct(prob)}'),
+                              T ~ paste(glue('Current {odds_name}: {pct(prob)}'),
+                                        glue('Matchup Win Probability: {pct(win_prob)}'),
+                                        sep = '\n')),
+           'win_loss' = factor(win_loss, levels = c('baseline', 'L', 'W')),
+           'event' = factor(event_labels[event], levels = event_labels))
+
+  if(nrow(long) == 0) {
+    return(ggplot() +
+             annotate('text', x = 0, y = 0, size = 8, label = 'Every matchup this week is already decided.') +
+             theme_void())
+  }
+
+  n_hidden <- nrow(leverage) - n_distinct(long$team)
+  caption <- if(n_hidden > 0) glue('{n_hidden} team(s) hidden: their matchup is already decided, so there is no meaningful "if they lose" or "if they win" odds.') else NULL
+
+  ggplot(long, aes(x = prob, y = forcats::fct_reorder(label, leverage))) +
+    facet_wrap(~event, ncol = 1, scales = 'free_y') +
+    geom_line(aes(group = label)) +
+    geom_point(aes(color = win_loss, alpha = win_loss, text = text), size = 4) +
+    scale_x_continuous(limits = c(0, 1), labels = scales::percent) +
+    scale_color_manual(values = c('darkgrey', 'red', 'seagreen'), labels = c('Current', 'Loss', 'Win')) +
+    scale_alpha_manual(values = c(0.6, 1, 1), guide = 'none') +
+    labs(x = 'Probability',
+         y = '',
+         title = glue('Week {week} Leverage: Playoffs + Last Place'),
+         subtitle = 'Grey = current odds, red = if they lose, green = if they win. Teams sorted by swing (shown in label).',
+         caption = caption) +
+    theme(legend.position = 'none',
+          axis.title = element_text(size = 16),
+          axis.text = element_text(size = 13),
+          strip.text = element_text(size = 15, face = 'bold'),
+          plot.title = element_text(hjust = 0.5, size = 22),
+          plot.subtitle = element_text(hjust = 0.5, size = 12))
 }
 
 make_win_dist_table <- function(distributions, teams, season) {
