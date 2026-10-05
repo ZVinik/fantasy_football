@@ -48,7 +48,9 @@ get_team_strength <- function(team_points, as_of, sim = config$sim) {
 
 ### Simulates the rest of the regular season and the 4 team playoff.
 ### `schedule` is the full regular season schedule with points/complete filled in for played games.
-simulate_season <- function(schedule, strength, as_of, nsims = config$nsims, seed = 12) {
+### If `live`, games in the week after `as_of` that have ESPN win probabilities (the week in progress) are
+### simulated from those instead of from team strength.
+simulate_season <- function(schedule, strength, as_of, nsims = config$nsims, seed = 12, live = FALSE) {
   set.seed(seed)
   ids <- strength$team_id
   nt <- length(ids)
@@ -74,6 +76,21 @@ simulate_season <- function(schedule, strength, as_of, nsims = config$nsims, see
     if(games$matchup_id[g] <= as_of & isTRUE(games$complete[g])) {
       hs <- rep(games$home_total_points[g], nsims)
       as <- rep(games$away_total_points[g], nsims)
+    } else if(live & games$matchup_id[g] == as_of + 1 & isTRUE(!is.na(games$home_win_prob[g]))) {
+      ### Game in progress: the winner comes from ESPN's live win probability and the scores from ESPN's
+      ### projected finals, with noise that shrinks as the game finishes
+      frac_left <-
+        mean(pmax(0, c((games$home_proj_live[g] - games$home_live_points[g])/games$home_proj_live[g],
+                       (games$away_proj_live[g] - games$away_live_points[g])/games$away_proj_live[g])))
+      sd_left <- sigma * sqrt(frac_left)
+      hs <- rnorm(nsims, games$home_proj_live[g], sd_left)
+      as <- rnorm(nsims, games$away_proj_live[g], sd_left)
+      home_wins_draw <- runif(nsims) < games$home_win_prob[g]
+      ### Swap scores where they disagree with the drawn winner (only affects points for tiebreaks)
+      flip <- (hs > as) != home_wins_draw
+      swap <- hs[flip]
+      hs[flip] <- as[flip]
+      as[flip] <- swap
     } else {
       hs <- rnorm(nsims, mu_sim[, h], sigma)
       as <- rnorm(nsims, mu_sim[, a], sigma)
