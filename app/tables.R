@@ -1,0 +1,601 @@
+### gt tables and plots for the app. Also used by figures/weekly_summary.R to export PNGs.
+### Every function takes plain data frames (see global.R) so it can be called outside of Shiny.
+
+amber_pal <- function(n = 100) ggsci::rgb_material('amber', n = n)
+
+apply_gt_style <- function(gt_tbl) {
+  gt_tbl %>%
+    tab_options(column_labels.font.size = 20,
+                heading.title.font.size = 40,
+                heading.subtitle.font.size = 40,
+                heading.title.font.weight = 'bold',
+                heading.subtitle.font.weight = 'bold',
+                column_labels.font.weight = 'bold') %>%
+    tab_style(style = cell_borders(sides = 'bottom', color = 'black', weight = px(3)),
+              locations = cells_column_labels(columns = everything())) %>%
+    cols_align(align = 'center', columns = everything())
+}
+
+### Heat map each column separately
+heat <- function(gt_tbl, cols, domain = NULL, palette = amber_pal()) {
+  for(col in cols) {
+    gt_tbl <-
+      data_color(gt_tbl,
+                 columns = all_of(col),
+                 fn = scales::col_numeric(palette, domain = domain),
+                 autocolor_text = FALSE)
+  }
+  gt_tbl
+}
+
+show_logo <- function(gt_tbl, cols, height = 40) {
+  text_transform(gt_tbl,
+                 locations = cells_body(columns = all_of(cols)),
+                 fn = function(x) web_image(url = x, height = height))
+}
+
+### ESPN pro team ids -> abbreviations used in ESPN's logo urls
+pro_team_abbr <-
+  c('1' = 'atl', '2' = 'buf', '3' = 'chi', '4' = 'cin', '5' = 'cle', '6' = 'dal', '7' = 'den', '8' = 'det',
+    '9' = 'gb', '10' = 'ten', '11' = 'ind', '12' = 'kc', '13' = 'lv', '14' = 'lar', '15' = 'mia', '16' = 'min',
+    '17' = 'ne', '18' = 'no', '19' = 'nyg', '20' = 'nyj', '21' = 'phi', '22' = 'ari', '23' = 'pit', '24' = 'lac',
+    '25' = 'sf', '26' = 'sea', '27' = 'tb', '28' = 'wsh', '29' = 'car', '30' = 'jax', '33' = 'bal', '34' = 'hou')
+
+### Headshot for players, NFL team logo for defenses
+player_image <- function(player_id, position, pro_team_id) {
+  ifelse(position == 'D/ST',
+         paste0('https://a.espncdn.com/i/teamlogos/nfl/500/', unname(pro_team_abbr[as.character(pro_team_id)]), '.png'),
+         paste0('https://a.espncdn.com/i/headshots/nfl/players/full/', player_id, '.png'))
+}
+
+fmt_chg <- function(x) {
+  ifelse(is.na(x), '---', paste0(ifelse(x >= 0, '+', ''), formatC(100 * x, digits = 1, format = 'f'), '%'))
+}
+
+### Color a change column. `good` is the direction that is an improvement (1 = up, -1 = down)
+color_chg <- function(gt_tbl, col, chg, good = 1) {
+  gt_tbl %>%
+    tab_style(style = cell_text(color = 'seagreen', weight = 'bold'),
+              locations = cells_body(columns = all_of(col), rows = good * chg > 0)) %>%
+    tab_style(style = cell_text(color = 'red', weight = 'bold'),
+              locations = cells_body(columns = all_of(col), rows = good * chg < 0))
+}
+
+### Draws a line under the last playoff spot
+playoff_line <- function(gt_tbl) {
+  tab_style(gt_tbl,
+            style = cell_borders(sides = 'bottom', color = 'black', weight = px(3)),
+            locations = cells_body(rows = config$n_playoff_teams, columns = everything()))
+}
+
+### Stats tab ---------------------------------------------------------------------------------------------
+
+make_standings_table <- function(exp_standings, season) {
+  df <-
+    exp_standings %>%
+    transmute(rank, logo, team, 'record' = paste0(win, '-', loss), points_for, points_against, avg_points, exp_win, luck)
+
+  lim <- max(abs(df$luck), 1)
+
+  gt(df) %>%
+    show_logo('logo') %>%
+    fmt_number(columns = c(points_for, points_against, avg_points), decimals = 1, sep_mark = '') %>%
+    fmt_number(columns = exp_win, decimals = 1) %>%
+    fmt_number(columns = luck, decimals = 1, force_sign = T) %>%
+    heat(c('points_for', 'avg_points')) %>%
+    data_color(columns = luck,
+               fn = scales::col_numeric(c('#e57373', 'white', '#81c784'), domain = c(-lim, lim)),
+               autocolor_text = FALSE) %>%
+    playoff_line() %>%
+    tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
+              locations = cells_body(columns = c(record, avg_points))) %>%
+    cols_label(rank = '#', logo = '', team = 'Team', record = 'W-L', points_for = 'PF', points_against = 'PA',
+               avg_points = 'Pts/Game', exp_win = 'Exp. W', luck = 'Luck') %>%
+    tab_header(title = md('**League Standings**'),
+               subtitle = md(glue('**{season} Season**'))) %>%
+    tab_footnote(footnote = 'Exp. W = wins if each week were played against all other teams. Luck = W - Exp. W.',
+                 placement = 'left') %>%
+    apply_gt_style()
+}
+
+make_position_table <- function(team_points, teams, season) {
+  df <-
+    team_points %>%
+    filter(complete) %>%
+    group_by(team_id) %>%
+    ### efficiency first, before total_points is replaced by its mean
+    summarise('efficiency' = sum(total_points)/sum(optimal_points),
+              across(c(pts_QB, pts_RB, pts_WR, pts_TE, pts_FLEX, pts_K, pts_DST, bench_points, total_points), mean)) %>%
+    left_join(select(teams, team_id, team, logo), by = 'team_id') %>%
+    arrange(desc(total_points)) %>%
+    select(logo, team, total_points, starts_with('pts_'), bench_points, efficiency)
+
+  gt(df) %>%
+    show_logo('logo') %>%
+    fmt_number(columns = -c(logo, team, efficiency), decimals = 1, sep_mark = '') %>%
+    fmt_percent(columns = efficiency, decimals = 1) %>%
+    heat(setdiff(names(df), c('logo', 'team', 'bench_points'))) %>%
+    tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
+              locations = cells_body(columns = c(team, total_points, pts_DST, bench_points))) %>%
+    cols_label(logo = '', team = 'Team', total_points = 'Total', pts_QB = 'QB', pts_RB = 'RB', pts_WR = 'WR',
+               pts_TE = 'TE', pts_FLEX = 'FLEX', pts_K = 'K', pts_DST = 'D/ST', bench_points = 'Bench',
+               efficiency = 'Lineup Eff.') %>%
+    tab_spanner(label = 'Starters (avg points per week)', columns = c(total_points, starts_with('pts_'))) %>%
+    tab_header(title = md('**Scoring by Position**'),
+               subtitle = md(glue('**{season} Season**'))) %>%
+    tab_footnote(footnote = 'Lineup Eff. = points scored as a share of the best possible lineup.',
+                 placement = 'left') %>%
+    apply_gt_style()
+}
+
+make_points_plot <- function(team_points, teams) {
+  df <-
+    team_points %>%
+    filter(complete) %>%
+    left_join(select(teams, team_id, abbreviation), by = 'team_id') %>%
+    mutate('result' = ifelse(total_points > opp_points, 'Win', 'Loss')) %>%
+    mutate('abbreviation' = reorder(abbreviation, total_points, mean))
+
+  ggplot(df, aes(x = abbreviation, y = total_points)) +
+    geom_point(aes(color = result), size = 4, alpha = 0.8) +
+    stat_summary(fun = mean, geom = 'point', shape = 95, size = 14, color = 'darkorange') +
+    scale_color_manual(values = c('Win' = 'seagreen', 'Loss' = 'firebrick')) +
+    coord_flip() +
+    labs(x = NULL,
+         y = 'Points',
+         color = NULL,
+         title = 'Weekly Scores',
+         subtitle = 'Orange line = team average') +
+    theme(legend.position = 'bottom')
+}
+
+make_whatif_table <- function(team_points, teams, season) {
+  tp <- filter(team_points, complete, matchup_id <= config$reg_season_weeks)
+
+  wins <-
+    crossing('team_id' = teams$team_id, 'sched_id' = teams$team_id) %>%
+    left_join(select(tp, team_id, matchup_id, 'pts' = total_points), by = 'team_id', relationship = 'many-to-many') %>%
+    left_join(select(tp, 'sched_id' = team_id, matchup_id, 's_opp' = opp_id, 's_pts' = total_points, 's_opp_pts' = opp_points),
+              by = c('sched_id', 'matchup_id')) %>%
+    ### Facing a schedule where that team played you means you play them
+    mutate('opp_pts' = ifelse(s_opp == team_id, s_pts, s_opp_pts)) %>%
+    group_by(team_id, sched_id) %>%
+    summarise('wins' = sum(pts > opp_pts) + 0.5 * sum(pts == opp_pts)) %>%
+    ungroup() %>%
+    left_join(select(teams, 'sched_id' = team_id, 'sched' = abbreviation), by = 'sched_id') %>%
+    select(-sched_id) %>%
+    pivot_wider(names_from = sched, values_from = wins) %>%
+    left_join(select(teams, team_id, team, logo, abbreviation), by = 'team_id')
+
+  wins <-
+    wins %>%
+    mutate('avg_wins' = rowMeans(across(all_of(teams$abbreviation)))) %>%
+    arrange(desc(avg_wins))
+
+  ### Columns in the same order as the rows, so the actual schedule is the diagonal
+  tbl <-
+    wins %>%
+    select(logo, team, all_of(wins$abbreviation), avg_wins) %>%
+    gt() %>%
+    show_logo('logo') %>%
+    fmt_number(columns = all_of(wins$abbreviation), decimals = 1, drop_trailing_zeros = T) %>%
+    fmt_number(columns = avg_wins, decimals = 1) %>%
+    heat(wins$abbreviation, domain = c(0, max(tp$matchup_id))) %>%
+    cols_label(logo = '', team = 'Team', avg_wins = 'Avg') %>%
+    tab_spanner(label = 'Wins with this team\'s schedule', columns = all_of(wins$abbreviation)) %>%
+    tab_header(title = md('**Schedule Luck**'),
+               subtitle = md(glue('**{season} Season**'))) %>%
+    tab_footnote(footnote = 'Bold = actual schedule. Each row is a team; each column is whose schedule they play.',
+                 placement = 'left')
+
+  for(i in seq_len(nrow(wins))) {
+    tbl <-
+      tab_style(tbl,
+                style = cell_text(weight = 'bold', decorate = 'underline'),
+                locations = cells_body(columns = all_of(wins$abbreviation[i]), rows = i))
+  }
+
+  apply_gt_style(tbl)
+}
+
+### Season Simulations tab -----------------------------------------------------------------------------------
+
+make_odds_table <- function(historical_odds, team_strength, exp_standings, teams, as_of, season) {
+  df <-
+    historical_odds %>%
+    filter(as_of_week == as_of) %>%
+    left_join(select(team_strength, team_id, mu), by = 'team_id') %>%
+    left_join(select(exp_standings, team_id, win, loss), by = 'team_id') %>%
+    left_join(select(teams, team_id, logo), by = 'team_id') %>%
+    arrange(desc(playoffs), desc(champ)) %>%
+    mutate('rank' = row_number(),
+           'record' = paste0(replace_na(win, 0), '-', replace_na(loss, 0))) %>%
+    select(rank, logo, team, record, mu, mean_wins, playoffs, last_place, champ)
+
+  gt(df) %>%
+    show_logo('logo') %>%
+    fmt_number(columns = c(mu, mean_wins), decimals = 1, sep_mark = '') %>%
+    fmt_percent(columns = c(playoffs, last_place, champ), decimals = 1) %>%
+    sub_missing(columns = everything(), missing_text = '---') %>%
+    heat(c('mu', 'mean_wins')) %>%
+    heat(c('playoffs', 'last_place', 'champ'), domain = c(0, 1)) %>%
+    tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
+              locations = cells_body(columns = c(record, mean_wins))) %>%
+    cols_label(rank = '#', logo = '', team = 'Team', record = 'W-L', mu = 'Proj. Pts/Game', mean_wins = 'Proj. Wins',
+               playoffs = 'Playoffs', last_place = 'Last Place', champ = 'Champion') %>%
+    tab_header(title = md('**Playoff Odds**'),
+               subtitle = md(glue('**{season} Season  •  After Week {as_of}**'))) %>%
+    apply_gt_style()
+}
+
+make_odds_plot <- function(historical_odds, teams, metric = 'playoffs') {
+  labels <- c('playoffs' = 'Playoff Odds', 'champ' = 'Championship Odds', 'last_place' = 'Last Place Odds')
+  df <-
+    historical_odds %>%
+    left_join(select(teams, team_id, abbreviation), by = 'team_id') %>%
+    mutate('odds' = .data[[metric]])
+
+  pal <- setNames(ggsci::pal_d3('category20')(nrow(teams)), teams$abbreviation)
+
+  ggplot(df, aes(x = as_of_week, y = odds, color = abbreviation)) +
+    geom_line(linewidth = 1.2) +
+    geom_point(size = 2.5) +
+    scale_color_manual(values = pal) +
+    scale_x_continuous(breaks = unique(df$as_of_week)) +
+    scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+    labs(x = 'Weeks Played',
+         y = labels[[metric]],
+         color = NULL,
+         title = labels[[metric]],
+         subtitle = 'Updated after each completed week') +
+    theme(legend.position = 'right',
+          legend.text = element_text(size = 14))
+}
+
+make_leverage_table <- function(leverage, teams, week, season) {
+  df <-
+    leverage %>%
+    left_join(select(teams, team_id, logo), by = 'team_id') %>%
+    arrange(desc(playoff_leverage)) %>%
+    select(logo, team, win_prob, playoffs_W, playoffs_L, playoff_leverage, ferry_W, ferry_L, last_place_leverage)
+
+  gt(df) %>%
+    show_logo('logo') %>%
+    fmt_percent(columns = c(win_prob, playoffs_W, playoffs_L, ferry_W, ferry_L), decimals = 1) %>%
+    fmt_percent(columns = c(playoff_leverage, last_place_leverage), decimals = 1, force_sign = T) %>%
+    heat(c('win_prob', 'playoffs_W', 'playoffs_L'), domain = c(0, 1)) %>%
+    heat(c('ferry_W', 'ferry_L'), domain = c(0, 1)) %>%
+    tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
+              locations = cells_body(columns = c(team, win_prob, playoff_leverage))) %>%
+    cols_label(logo = '', team = 'Team', win_prob = 'Win Prob.', playoffs_W = 'If Win', playoffs_L = 'If Loss',
+               playoff_leverage = 'Swing', ferry_W = 'If Win', ferry_L = 'If Loss', last_place_leverage = 'Swing') %>%
+    tab_spanner(label = 'Make Playoffs', columns = c(playoffs_W, playoffs_L, playoff_leverage)) %>%
+    tab_spanner(label = 'Finish Last', columns = c(ferry_W, ferry_L, last_place_leverage)) %>%
+    tab_header(title = md('**Matchup Leverage**'),
+               subtitle = md(glue('**Week {week}  •  {season} Season**'))) %>%
+    tab_footnote(footnote = 'How much winning this week changes each team\'s odds.', placement = 'left') %>%
+    apply_gt_style()
+}
+
+make_win_dist_table <- function(distributions, teams, season) {
+  dist <-
+    distributions %>%
+    mutate('wins' = round(wins)) %>%
+    count(team_id, wins) %>%
+    group_by(team_id) %>%
+    mutate('pct' = n/sum(n)) %>%
+    ungroup()
+
+  ### Only show win totals that are reasonably possible
+  shown <- sort(unique(dist$wins[dist$pct >= 0.005]))
+
+  df <-
+    dist %>%
+    filter(wins %in% shown) %>%
+    select(team_id, wins, pct) %>%
+    pivot_wider(names_from = wins, values_from = pct, values_fill = 0, names_prefix = 'w') %>%
+    left_join(distributions %>% group_by(team_id) %>% summarise('mean_wins' = mean(wins)), by = 'team_id') %>%
+    left_join(select(teams, team_id, team, logo), by = 'team_id') %>%
+    arrange(desc(mean_wins)) %>%
+    select(logo, team, all_of(paste0('w', shown)))
+
+  gt(df) %>%
+    show_logo('logo') %>%
+    fmt_percent(columns = starts_with('w'), decimals = 0) %>%
+    sub_zero(columns = starts_with('w'), zero_text = '') %>%
+    heat(names(df)[-(1:2)], domain = c(0, max(dist$pct))) %>%
+    cols_label(.list = c(list('logo' = '', 'team' = 'Team'), setNames(as.list(shown), paste0('w', shown)))) %>%
+    tab_spanner(label = 'Final Regular Season Wins', columns = starts_with('w')) %>%
+    tab_header(title = md('**Win Total Distribution**'),
+               subtitle = md(glue('**{season} Season**'))) %>%
+    apply_gt_style()
+}
+
+### Weekly Summary tab ------------------------------------------------------------------------------------
+
+make_scoreboard_table <- function(team_points, teams, week, season, close_thresh_pct = 0.03) {
+  df <-
+    team_points %>%
+    filter(matchup_id == week) %>%
+    mutate('score' = coalesce(total_points, live_points))
+
+  in_progress <- any(!df$complete)
+
+  games <-
+    df %>%
+    filter(team_id < opp_id) %>%
+    left_join(select(df, 'opp_id' = team_id, 'opp_score' = score), by = 'opp_id') %>%
+    mutate('win_id' = ifelse(score >= opp_score, team_id, opp_id),
+           'los_id' = ifelse(score >= opp_score, opp_id, team_id),
+           'win_score' = pmax(score, opp_score),
+           'los_score' = pmin(score, opp_score),
+           'margin' = win_score - los_score,
+           'close_game' = margin/((win_score + los_score)/2) <= close_thresh_pct) %>%
+    left_join(select(teams, 'win_id' = team_id, 'win_team' = team, 'logo_win' = logo), by = 'win_id') %>%
+    left_join(select(teams, 'los_id' = team_id, 'los_team' = team, 'logo_los' = logo), by = 'los_id') %>%
+    arrange(margin)
+
+  score_range <- range(c(games$win_score, games$los_score))
+
+  gt(select(games, logo_win, win_team, win_score, los_score, los_team, logo_los, margin)) %>%
+    show_logo(c('logo_win', 'logo_los'), height = 50) %>%
+    fmt_number(columns = c(win_score, los_score, margin), decimals = 1, sep_mark = '') %>%
+    data_color(columns = c(win_score, los_score),
+               fn = scales::col_numeric(palette = amber_pal(), domain = score_range),
+               autocolor_text = FALSE) %>%
+    tab_style(style = cell_fill(color = 'lightgreen'),
+              locations = cells_body(columns = c(logo_win, win_team, win_score))) %>%
+    tab_style(style = cell_fill(color = 'pink'),
+              locations = cells_body(columns = c(los_score, los_team, logo_los))) %>%
+    tab_style(style = cell_fill(color = '#fff3cd'),
+              locations = cells_body(columns = margin, rows = games$close_game)) %>%
+    tab_style(style = cell_text(weight = 'bold', color = 'darkorange'),
+              locations = cells_body(columns = margin, rows = games$close_game)) %>%
+    tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
+              locations = cells_body(columns = c(logo_los, win_score, margin))) %>%
+    cols_label(logo_win = '',
+               win_team = ifelse(in_progress, '\U0001F4C8 Leader', '\U0001F3C6 Winner'),
+               win_score = '',
+               margin = 'Margin',
+               los_score = '',
+               los_team = ifelse(in_progress, 'Trailing', 'Loser'),
+               logo_los = '') %>%
+    tab_header(title = md('**Week Results**'),
+               subtitle = md(glue('**Week {week}  •  {season} Season{ifelse(in_progress, "  •  In Progress", "")}**'))) %>%
+    tab_footnote(footnote = 'Sorted by margin (closest games first). Highlighted margin = within 3% of avg score.',
+                 placement = 'left') %>%
+    apply_gt_style()
+}
+
+make_week_standings_table <- function(team_points, historical_odds, teams, week, season) {
+  as_of_max <- max(historical_odds$as_of_week)
+  cur_week <- min(week, as_of_max)
+
+  curr <- filter(historical_odds, as_of_week == cur_week)
+  prev <- filter(historical_odds, as_of_week == max(cur_week - 1, 0))
+
+  thru_week <-
+    team_points %>%
+    filter(complete, matchup_id <= min(week, config$reg_season_weeks)) %>%
+    group_by(team_id) %>%
+    summarise('record' = paste0(sum(total_points > opp_points), '-', sum(total_points < opp_points)),
+              'points_for' = sum(total_points))
+
+  this_week <-
+    team_points %>%
+    filter(matchup_id == week) %>%
+    transmute(team_id, 'week_points' = coalesce(total_points, live_points))
+
+  df <-
+    curr %>%
+    select(team_id, 'playoff_prob' = playoffs, 'ferry_prob' = last_place, 'champ_prob' = champ) %>%
+    left_join(select(prev, team_id, 'prev_playoff' = playoffs, 'prev_ferry' = last_place), by = 'team_id') %>%
+    left_join(thru_week, by = 'team_id') %>%
+    left_join(this_week, by = 'team_id') %>%
+    left_join(select(teams, team_id, team, logo), by = 'team_id') %>%
+    arrange(desc(playoff_prob), desc(champ_prob)) %>%
+    mutate('rank' = row_number(),
+           'playoff_chg' = playoff_prob - prev_playoff,
+           'ferry_chg' = ferry_prob - prev_ferry,
+           'playoff_chg_label' = fmt_chg(playoff_chg),
+           'ferry_chg_label' = fmt_chg(ferry_chg),
+           'record' = replace_na(record, '0-0'))
+
+  gt(select(df, rank, logo, team, record, points_for, week_points, playoff_prob, playoff_chg_label, ferry_prob,
+            ferry_chg_label, champ_prob)) %>%
+    show_logo('logo') %>%
+    fmt_number(columns = c(points_for, week_points), decimals = 1, sep_mark = '') %>%
+    fmt_percent(columns = c(playoff_prob, ferry_prob, champ_prob), decimals = 1) %>%
+    sub_missing(columns = everything(), missing_text = '---') %>%
+    heat(c('points_for', 'week_points')) %>%
+    heat(c('playoff_prob', 'ferry_prob', 'champ_prob'), domain = c(0, 1)) %>%
+    color_chg('playoff_chg_label', df$playoff_chg, good = 1) %>%
+    color_chg('ferry_chg_label', df$ferry_chg, good = -1) %>%
+    tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
+              locations = cells_body(columns = c(record, week_points, champ_prob))) %>%
+    tab_spanner(label = 'Points', columns = c(points_for, week_points)) %>%
+    tab_spanner(label = 'Season Simulations', columns = c(playoff_prob, playoff_chg_label, ferry_prob, ferry_chg_label, champ_prob)) %>%
+    cols_label(rank = '#', logo = '', team = 'Team', record = 'W-L', points_for = 'Season', week_points = glue('Wk {week}'),
+               playoff_prob = 'Playoffs', playoff_chg_label = 'Δ', ferry_prob = 'Last', ferry_chg_label = 'Δ',
+               champ_prob = 'Champion') %>%
+    tab_header(title = md('**Standings & Odds**'),
+               subtitle = md(glue('**Week {week}  •  {season} Season**'))) %>%
+    tab_footnote(footnote = glue('Δ = change in odds vs. after week {max(cur_week - 1, 0)}. Odds shown are after week {cur_week}.'),
+                 placement = 'left') %>%
+    apply_gt_style()
+}
+
+### Table of individual player performances. `df` needs player_id, player, position, pro_team_id, team_id, points
+player_table <- function(df, teams) {
+  df %>%
+    left_join(select(teams, team_id, 'team' = team, 'logo' = logo), by = 'team_id') %>%
+    mutate('image' = player_image(player_id, position, pro_team_id))
+}
+
+make_top_performers_table <- function(player_weeks, teams, week, season, top_n = 10) {
+  ### player_weeks has its own `week` column, so don't refer to the argument by name inside filter()
+  wk <- week
+
+  df <-
+    player_weeks %>%
+    filter(matchup_id == wk, lineup_slot != 'IR') %>%
+    arrange(desc(points)) %>%
+    slice_head(n = top_n) %>%
+    player_table(teams) %>%
+    mutate('status' = ifelse(starter, 'Started', 'Bench'),
+           'vs_proj' = points - proj_points) %>%
+    select(image, player, position, logo, team, status, points, proj_points, vs_proj)
+
+  gt(df) %>%
+    show_logo('image', height = 50) %>%
+    show_logo('logo', height = 40) %>%
+    fmt_number(columns = c(points, proj_points), decimals = 1, sep_mark = '') %>%
+    fmt_number(columns = vs_proj, decimals = 1, force_sign = T) %>%
+    heat('points') %>%
+    tab_style(style = cell_text(color = 'firebrick', weight = 'bold'),
+              locations = cells_body(columns = status, rows = status == 'Bench')) %>%
+    tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
+              locations = cells_body(columns = c(team, status))) %>%
+    cols_label(image = '', player = 'Player', position = 'Pos', logo = '', team = 'Team', status = '',
+               points = 'Points', proj_points = 'ESPN Proj.', vs_proj = '+/-') %>%
+    tab_header(title = md('**Top Performances**'),
+               subtitle = md(glue('**Week {week}  •  {season} Season**'))) %>%
+    apply_gt_style()
+}
+
+### MVPs tab ------------------------------------------------------------------------------------------------
+
+make_all_stars_table <- function(all_stars, teams, week = NA, season) {
+  scope <- ifelse(is.na(week), 'Season', glue('Week {week}'))
+  ### Not used by name inside filter(), where `week` would refer to the column
+  wk <- week
+
+  df <-
+    all_stars %>%
+    filter(if(is.na(wk)) is.na(.data$week) else .data$week == wk) %>%
+    left_join(select(teams, team_id, 'logo' = logo), by = 'team_id') %>%
+    mutate('image' = player_image(player_id, position, pro_team_id))
+
+  if(is.na(week)) {
+    df <- select(df, slot, image, player, position, logo, team, games, points, ppg)
+  } else {
+    df <- select(df, slot, image, player, position, logo, team, points)
+  }
+
+  tbl <-
+    gt(df) %>%
+    show_logo('image', height = 50) %>%
+    show_logo('logo', height = 40) %>%
+    fmt_number(columns = any_of(c('points', 'ppg')), decimals = 1, sep_mark = '') %>%
+    heat('points') %>%
+    tab_style(style = cell_text(weight = 'bold'),
+              locations = cells_body(columns = slot)) %>%
+    cols_label(slot = '', image = '', player = 'Player', position = 'Pos', logo = '', team = 'Team',
+               points = 'Points') %>%
+    tab_header(title = md(glue('**{scope} All-Stars**')),
+               subtitle = md(glue('**{season} Season**'))) %>%
+    tab_footnote(footnote = 'Best possible lineup from every player on a roster that week(s), whether started or not.',
+                 placement = 'left')
+
+  if(is.na(week)) {
+    tbl <- cols_label(tbl, games = 'Games', ppg = 'Pts/Game')
+  }
+  apply_gt_style(tbl)
+}
+
+make_best_games_table <- function(player_weeks, teams, season, top_n = 15) {
+  df <-
+    player_weeks %>%
+    filter(lineup_slot != 'IR') %>%
+    arrange(desc(points)) %>%
+    slice_head(n = top_n) %>%
+    player_table(teams) %>%
+    mutate('status' = ifelse(starter, 'Started', 'Bench')) %>%
+    select(image, player, position, logo, team, matchup_id, status, points)
+
+  gt(df) %>%
+    show_logo('image', height = 50) %>%
+    show_logo('logo', height = 40) %>%
+    fmt_number(columns = points, decimals = 1, sep_mark = '') %>%
+    heat('points') %>%
+    tab_style(style = cell_text(color = 'firebrick', weight = 'bold'),
+              locations = cells_body(columns = status, rows = status == 'Bench')) %>%
+    cols_label(image = '', player = 'Player', position = 'Pos', logo = '', team = 'Team', matchup_id = 'Week',
+               status = '', points = 'Points') %>%
+    tab_header(title = md('**Best Individual Games**'),
+               subtitle = md(glue('**{season} Season**'))) %>%
+    apply_gt_style()
+}
+
+make_position_leaders_table <- function(player_weeks, teams, pos, season, top_n = 10) {
+  df <-
+    player_weeks %>%
+    filter(position == pos, lineup_slot != 'IR') %>%
+    arrange(matchup_id) %>%
+    group_by(player_id, player, position) %>%
+    ### points last, since it replaces the player-week points used by the others
+    summarise('games' = n(),
+              'started_points' = sum(points[starter]),
+              'best_game' = max(points),
+              'points' = sum(points),
+              'pro_team_id' = last(pro_team_id),
+              'team_id' = last(team_id)) %>%
+    ungroup() %>%
+    mutate('ppg' = points/games) %>%
+    arrange(desc(points)) %>%
+    slice_head(n = top_n) %>%
+    player_table(teams) %>%
+    select(image, player, logo, team, games, points, ppg, started_points, best_game)
+
+  gt(df) %>%
+    show_logo('image', height = 50) %>%
+    show_logo('logo', height = 40) %>%
+    fmt_number(columns = c(points, ppg, started_points, best_game), decimals = 1, sep_mark = '') %>%
+    heat(c('points', 'ppg')) %>%
+    cols_label(image = '', player = 'Player', logo = '', team = 'Current Team', games = 'Games', points = 'Points',
+               ppg = 'Pts/Game', started_points = 'Started Pts', best_game = 'Best Game') %>%
+    tab_header(title = md(glue('**{pos} Leaders**')),
+               subtitle = md(glue('**{season} Season**'))) %>%
+    apply_gt_style()
+}
+
+make_efficiency_table <- function(team_points, teams, season) {
+  tp <- filter(team_points, complete)
+
+  worst <-
+    tp %>%
+    mutate('left_on_bench' = optimal_points - total_points) %>%
+    group_by(team_id) %>%
+    slice_max(left_on_bench, n = 1, with_ties = F) %>%
+    ungroup() %>%
+    select(team_id, 'worst_week' = matchup_id, 'worst_left' = left_on_bench)
+
+  df <-
+    tp %>%
+    group_by(team_id) %>%
+    summarise('actual' = sum(total_points),
+              'optimal' = sum(optimal_points)) %>%
+    mutate('left_on_bench' = optimal - actual,
+           'efficiency' = actual/optimal) %>%
+    left_join(worst, by = 'team_id') %>%
+    left_join(select(teams, team_id, team, logo), by = 'team_id') %>%
+    arrange(desc(efficiency)) %>%
+    select(logo, team, actual, optimal, left_on_bench, efficiency, worst_week, worst_left)
+
+  gt(df) %>%
+    show_logo('logo') %>%
+    fmt_number(columns = c(actual, optimal, left_on_bench, worst_left), decimals = 1, sep_mark = '') %>%
+    fmt_percent(columns = efficiency, decimals = 1) %>%
+    heat('efficiency') %>%
+    heat('left_on_bench', palette = rev(amber_pal())) %>%
+    tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
+              locations = cells_body(columns = c(team, efficiency))) %>%
+    cols_label(logo = '', team = 'Team', actual = 'Actual', optimal = 'Optimal', left_on_bench = 'Left on Bench',
+               efficiency = 'Efficiency', worst_week = 'Week', worst_left = 'Points Lost') %>%
+    tab_spanner(label = 'Season', columns = c(actual, optimal, left_on_bench, efficiency)) %>%
+    tab_spanner(label = 'Worst Week', columns = c(worst_week, worst_left)) %>%
+    tab_header(title = md('**Lineup Efficiency**'),
+               subtitle = md(glue('**{season} Season**'))) %>%
+    tab_footnote(footnote = 'Optimal = best possible lineup from each week\'s non-IR roster.', placement = 'left') %>%
+    apply_gt_style()
+}
