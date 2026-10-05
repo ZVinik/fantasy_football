@@ -1,0 +1,133 @@
+matchup_id,game_id,home_team_id,home_total_points,home_batting_points,home_pitching_points,away_team_id,away_total_points,away_batting_points,away_pitching_points,home_team,away_team
+1,1,11,542,290,252,7,511,298.5,212.5,The West Bank Occupiers,Bibee-di-Bobbidi-Boo
+1,2,6,467.5,244.5,223,14,506,268.5,237.5,The Novaks,Top Gunner: Henderson
+1,3,12,530.5,274,256.5,4,537.5,363.5,174,Blasphemous Hot Takes,All That is Wright
+1,4,1,470.5,304,166.5,13,512,313.5,198.5,The Talmudic Tunnelers,Ketel Bells
+1,5,8,435.5,206,229.5,9,528,264.5,263.5,Mt. Everest Taquito Farmers,Book of Bob
+1,6,5,489.5,294.5,195,2,500,308.5,191.5,The Traveling Secretaries,Tucker? I hardly know her
+2,7,7,347.5,172,175.5,14,291,174,117,Bibee-di-Bobbidi-Boo,Top Gunner: Henderson
+2,8,4,363,222,141,11,299,159,140,All That is Wright,The West Bank Occupiers
+2,9,13,278.5,187.5,91,6,413,221.5,191.5,Ketel Bells,The Novaks
+2,10,9,253,185,68,12,266,177.5,88.5,Book of Bob,Blasphemous Hot Takes
+2,11,2,299,200.5,98.5,1,324,175.5,148.5,Tucker? I hardly know her,The Talmudic Tunnelers
+2,12,5,358,210.5,147.5,8,287.5,188,99.5,The Traveling Secretaries,Mt. Everest Taquito Farmers
+3,13,4,349,170,179,7,349.5,212.5,137,All That is Wright,Bibee-di-Bobbidi-Boo
+3,14,14,251.5,163,88.5,13,311,216.5,94.5,Top Gunner: Henderson,Ketel Bells
+3,15,11,407,258.5,148.5,9,328.5,197,131.5,The West Bank Occupiers,Book of Bob
+3,16,6,348.5,226,122.5,2,373.5,249,124.5,The Novaks,Tucker? I hardly know her
+3,17,12,336,151.5,184.5,5,390.5,184.5,206,Blasphemous Hot Takes,The Traveling Secretaries
+3,18,1,296.5,195,101.5,8,240.5,182.5,58,The Talmudic Tunnelers,Mt. Everest Taquito Farmers
+4,19,7,253,164,89,13,320.5,195.5,125,Bibee-di-Bobbidi-Boo,Ketel Bells
+4,20,9,313,194.5,118.5,4,356.5,241,115.5,Book of Bob,All That is Wright
+4,21,2,280,183,97,14,299.5,173.5,126,Tucker? I hardly know her,Top Gunner: Henderson
+4,22,5,314.5,209.5,105,11,340.5,216,124.5,The Traveling Secretaries,The West Bank Occupiers
+4,23,8,358.5,262.5,96,6,420.5,265.5,155,Mt. Everest Taquito Farmers,The Novaks
+4,24,1,391,246,145,12,299,200.5,98.5,The Talmudic Tunnelers,Blasphemous Hot Takes
+5,25,9,348,216,132,7,299,201.5,97.5,Book of Bob,Bibee-di-Bobbidi-Boo
+5,26,13,373.5,231.5,142,2,287,164,123,Ketel Bells,Tucker? I hardly know her
+5,27,4,300.5,194,106.5,5,336.5,176,160.5,All That is Wright,The Traveling Secretaries
+5,28,14,288.5,154.5,134,8,239,154,85,Top Gunner: Henderson,Mt. Everest Taquito Farmers
+5,29,11,362.5,200.5,162,1,272.5,140,132.5,The West Bank Occupiers,The Talmudic Tunnelers
+5,30,6,383,250,133,12,336,196,140,The Novaks,Blasphemous Hot Takes
+6,31,7,304,142,162,2,232.5,149,83.5,Bibee-di-Bobbidi-Boo,Tucker? I hardly know her
+6,32,5,444.5,233.5,211,9,319.5,167,152.5,The Traveling Secretaries,Book of Bob
+6,33,8,360,230,130,13,303,166.5,136.5,Mt. Everest Taquito Farmers,Ketel Bells
+6,34,1,312,165.5,146.5,4,342,155.5,186.5,The Talmudic Tunnelers,All That is Wright
+6,35,12,251.5,195.5,56,14,287.5,157,130.5,Blasphemous Hot Takes,Top Gunner: Henderson
+6,36,6,307,186,121,11,322,204.5,117.5,The Novaks,The West Bank Occupiers
+7,37,5,448.5,237.5,211,7,254.5,133.5,121,The Traveling Secretaries,Bibee-di-Bobbidi-Boo
+7,38,2,357,211,146,8,328,224.5,103.5,Tucker? I hardly know her,Mt. Everest Taquito Farmers
+7,39,9,293.5,155,138.5,1,373.5,217,156.5,Book of Bob,The Talmudic Tunnelers
+7,40,13,271,143,128,12,360,251,109,Ketel Bells,Blasphemous Hot Takes
+7,41,4,304,179,125,6,287.5,167,120.5,All That is Wright,The Novaks
+7,42,14,261.5,152.5,109,11,349.5,204,145.5,Top Gunner: Henderson,The West Bank Occupiers
+8,43,7,322,163.5,158.5,8,304,151.5,152.5,Bibee-di-Bobbidi-Boo,Mt. Everest Taquito Farmers
+8,44,1,268.5,160,108.5,5,306,173.5,132.5,The Talmudic Tunnelers,The Traveling Secretaries
+8,45,12,374,192,182,2,315,185.5,129.5,Blasphemous Hot Takes,Tucker? I hardly know her
+8,46,6,304,155.5,148.5,9,361,209.5,151.5,The Novaks,Book of Bob
+8,47,11,286,189,97,13,313.5,183.5,130,The West Bank Occupiers,Ketel Bells
+8,48,14,271,178,93,4,332,190.5,141.5,Top Gunner: Henderson,All That is Wright
+9,49,1,444,274.5,169.5,7,324,233,91,The Talmudic Tunnelers,Bibee-di-Bobbidi-Boo
+9,50,8,358.5,204,154.5,12,337.5,233,104.5,Mt. Everest Taquito Farmers,Blasphemous Hot Takes
+9,51,5,328,212.5,115.5,6,333,200.5,132.5,The Traveling Secretaries,The Novaks
+9,52,2,285,155.5,129.5,11,325.5,216.5,109,Tucker? I hardly know her,The West Bank Occupiers
+9,53,9,420.5,244,176.5,14,294.5,195.5,99,Book of Bob,Top Gunner: Henderson
+9,54,13,328,169.5,158.5,4,362,225,137,Ketel Bells,All That is Wright
+10,55,7,280.5,143.5,137,12,336.5,179,157.5,Bibee-di-Bobbidi-Boo,Blasphemous Hot Takes
+10,56,6,311.5,237,74.5,1,302.5,185.5,117,The Novaks,The Talmudic Tunnelers
+10,57,11,301,226,75,8,360.5,235,125.5,The West Bank Occupiers,Mt. Everest Taquito Farmers
+10,58,14,378.5,215,163.5,5,385,268,117,Top Gunner: Henderson,The Traveling Secretaries
+10,59,4,302,181,121,2,274.5,155.5,119,All That is Wright,Tucker? I hardly know her
+10,60,13,360,252.5,107.5,9,291.5,157.5,134,Ketel Bells,Book of Bob
+11,61,6,346,217,129,7,347.5,192.5,155,The Novaks,Bibee-di-Bobbidi-Boo
+11,62,12,250.5,184.5,66,11,303,176,127,Blasphemous Hot Takes,The West Bank Occupiers
+11,63,1,296,193.5,102.5,14,337.5,215.5,122,The Talmudic Tunnelers,Top Gunner: Henderson
+11,64,8,395.5,234.5,161,4,330.5,202,128.5,Mt. Everest Taquito Farmers,All That is Wright
+11,65,5,433.5,271,162.5,13,333.5,232,101.5,The Traveling Secretaries,Ketel Bells
+11,66,2,300.5,216,84.5,9,288,242.5,45.5,Tucker? I hardly know her,Book of Bob
+12,67,7,312,193,119,11,324.5,210.5,114,Bibee-di-Bobbidi-Boo,The West Bank Occupiers
+12,68,14,260,199.5,60.5,6,412,267.5,144.5,Top Gunner: Henderson,The Novaks
+12,69,4,363,213.5,149.5,12,361,193,168,All That is Wright,Blasphemous Hot Takes
+12,70,13,283.5,154.5,129,1,286.5,171,115.5,Ketel Bells,The Talmudic Tunnelers
+12,71,9,407,228.5,178.5,8,296,144,152,Book of Bob,Mt. Everest Taquito Farmers
+12,72,2,396,239.5,156.5,5,244,179.5,64.5,Tucker? I hardly know her,The Traveling Secretaries
+13,73,14,303.5,177.5,126,7,408.5,232.5,176,Top Gunner: Henderson,Bibee-di-Bobbidi-Boo
+13,74,11,341.5,213,128.5,4,372.5,207.5,165,The West Bank Occupiers,All That is Wright
+13,75,6,293.5,169,124.5,13,322,207,115,The Novaks,Ketel Bells
+13,76,12,288.5,159.5,129,9,359.5,188.5,171,Blasphemous Hot Takes,Book of Bob
+13,77,1,318.5,153.5,165,2,374.5,190.5,184,The Talmudic Tunnelers,Tucker? I hardly know her
+13,78,8,289.5,179.5,110,5,256.5,153,103.5,Mt. Everest Taquito Farmers,The Traveling Secretaries
+14,79,7,362.5,249.5,113,4,392,207.5,184.5,Bibee-di-Bobbidi-Boo,All That is Wright
+14,80,13,268.5,170.5,98,14,297,197,100,Ketel Bells,Top Gunner: Henderson
+14,81,9,336,209,127,11,312.5,197.5,115,Book of Bob,The West Bank Occupiers
+14,82,2,279.5,215.5,64,6,310,203,107,Tucker? I hardly know her,The Novaks
+14,83,5,375.5,233.5,142,12,295,202,93,The Traveling Secretaries,Blasphemous Hot Takes
+14,84,8,398,269,129,1,345.5,196,149.5,Mt. Everest Taquito Farmers,The Talmudic Tunnelers
+15,85,13,523.5,273.5,250,7,444.5,271.5,173,Ketel Bells,Bibee-di-Bobbidi-Boo
+15,86,4,647.5,379.5,268,9,516,262,254,All That is Wright,Book of Bob
+15,87,14,476.5,283,193.5,2,431,231.5,199.5,Top Gunner: Henderson,Tucker? I hardly know her
+15,88,11,499,283,216,5,494.5,283.5,211,The West Bank Occupiers,The Traveling Secretaries
+15,89,6,545.5,304.5,241,8,409,267,142,The Novaks,Mt. Everest Taquito Farmers
+15,90,12,565.5,361,204.5,1,565.5,368,197.5,Blasphemous Hot Takes,The Talmudic Tunnelers
+16,91,7,365.5,230,135.5,9,281.5,142.5,139,Bibee-di-Bobbidi-Boo,Book of Bob
+16,92,2,249.5,187.5,62,13,320,204,116,Tucker? I hardly know her,Ketel Bells
+16,93,5,334,171,163,4,373,191.5,181.5,The Traveling Secretaries,All That is Wright
+16,94,8,308,185,123,14,285,185,100,Mt. Everest Taquito Farmers,Top Gunner: Henderson
+16,95,1,387,229,158,11,355,203,152,The Talmudic Tunnelers,The West Bank Occupiers
+16,96,12,362,207.5,154.5,6,375,205,170,Blasphemous Hot Takes,The Novaks
+17,97,2,378.5,217.5,161,7,320,201,119,Tucker? I hardly know her,Bibee-di-Bobbidi-Boo
+17,98,9,319.5,148,171.5,5,387,176,211,Book of Bob,The Traveling Secretaries
+17,99,13,308,185,123,8,346.5,191.5,155,Ketel Bells,Mt. Everest Taquito Farmers
+17,100,4,361,228,133,1,398,228,170,All That is Wright,The Talmudic Tunnelers
+17,101,14,242.5,158.5,84,12,312,189,123,Top Gunner: Henderson,Blasphemous Hot Takes
+17,102,11,235.5,132.5,103,6,308,204,104,The West Bank Occupiers,The Novaks
+18,103,7,321.5,183,138.5,5,284.5,232,52.5,Bibee-di-Bobbidi-Boo,The Traveling Secretaries
+18,104,8,294.5,171.5,123,2,378.5,218,160.5,Mt. Everest Taquito Farmers,Tucker? I hardly know her
+18,105,1,354.5,208.5,146,9,376,214.5,161.5,The Talmudic Tunnelers,Book of Bob
+18,106,12,341.5,178.5,163,13,314.5,175,139.5,Blasphemous Hot Takes,Ketel Bells
+18,107,6,314.5,156,158.5,4,345,231,114,The Novaks,All That is Wright
+18,108,11,345.5,189,156.5,14,318,168.5,149.5,The West Bank Occupiers,Top Gunner: Henderson
+19,109,8,273,140.5,132.5,7,303,152,151,Mt. Everest Taquito Farmers,Bibee-di-Bobbidi-Boo
+19,110,5,269.5,165.5,104,1,361,212.5,148.5,The Traveling Secretaries,The Talmudic Tunnelers
+19,111,2,313.5,189.5,124,12,313,185.5,127.5,Tucker? I hardly know her,Blasphemous Hot Takes
+19,112,9,377.5,189.5,188,6,337.5,166,171.5,Book of Bob,The Novaks
+19,113,13,323.5,204,119.5,11,352.5,197.5,155,Ketel Bells,The West Bank Occupiers
+19,114,4,364,192,172,14,307.5,209.5,98,All That is Wright,Top Gunner: Henderson
+20,115,7,371.5,203.5,168,1,336,175,161,Bibee-di-Bobbidi-Boo,The Talmudic Tunnelers
+20,116,12,316.5,237.5,79,8,308.5,184,124.5,Blasphemous Hot Takes,Mt. Everest Taquito Farmers
+20,117,6,327,199,128,5,294.5,184,110.5,The Novaks,The Traveling Secretaries
+20,118,11,254.5,175,79.5,2,354.5,229.5,125,The West Bank Occupiers,Tucker? I hardly know her
+20,119,14,404.5,245.5,159,9,241,117.5,123.5,Top Gunner: Henderson,Book of Bob
+20,120,4,313,190.5,122.5,13,319,183,136,All That is Wright,Ketel Bells
+21,121,4,763,451,312,5,719,454,265,All That is Wright,The Traveling Secretaries
+21,122,11,758,396.5,361.5,6,592.5,388.5,204,The West Bank Occupiers,The Novaks
+21,123,7,704.5,432.5,272,13,589,315,274,Bibee-di-Bobbidi-Boo,Ketel Bells
+21,124,2,553,344,209,1,647.5,421,226.5,Tucker? I hardly know her,The Talmudic Tunnelers
+21,125,9,627.5,303,324.5,8,558,413.5,144.5,Book of Bob,Mt. Everest Taquito Farmers
+21,126,14,630.5,328.5,302,12,427.5,322.5,105,Top Gunner: Henderson,Blasphemous Hot Takes
+22,127,4,701.5,445.5,256,11,718,388.5,329.5,All That is Wright,The West Bank Occupiers
+22,128,6,678,409.5,268.5,5,689,404,285,The Novaks,The Traveling Secretaries
+22,129,7,634.5,391,243.5,1,560,391,169,Bibee-di-Bobbidi-Boo,The Talmudic Tunnelers
+22,130,13,553.5,322.5,231,9,488,292,196,Ketel Bells,Book of Bob
+22,131,2,515.5,349,166.5,14,567.5,337.5,230,Tucker? I hardly know her,Top Gunner: Henderson
+22,132,8,499.5,349.5,150,12,527,433.5,93.5,Mt. Everest Taquito Farmers,Blasphemous Hot Takes
