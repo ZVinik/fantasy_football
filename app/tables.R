@@ -533,45 +533,62 @@ make_top_performers_table <- function(player_weeks, teams, week, season, top_n =
 ### MVPs tab ------------------------------------------------------------------------------------------------
 
 make_all_stars_table <- function(all_stars, teams, week = NA, season) {
-  scope <- ifelse(is.na(week), 'Season', glue('Week {week}'))
   ### Not used by name inside filter(), where `week` would refer to the column
   wk <- week
-  tier_labels <- c('1st Team', '2nd Team', '3rd Team')
+  season_scope <- is.na(wk)
+  title <- ifelse(season_scope, glue('{season} Fantasy All-Stars'), glue('Week {wk} Fantasy All-Stars'))
+  tier_names <- c('First Team', 'Second Team', 'Third Team')
 
-  df <-
+  base <-
     all_stars %>%
     filter(if(is.na(wk)) is.na(.data$week) else .data$week == wk) %>%
     left_join(select(teams, team_id, 'logo' = logo), by = 'team_id') %>%
-    mutate('image' = player_image(player_id, position, pro_team_id),
-           'tier_label' = tier_labels[tier])
+    mutate('image' = player_image(player_id, position, pro_team_id))
 
-  if(is.na(wk)) {
-    df <- select(df, tier_label, slot, image, player, logo, team, games, points, ppg)
-  } else {
-    df <- select(df, tier_label, slot, image, player, logo, team, points)
-  }
+  cols <- c('slot', 'player', 'image', 'team', 'logo', 'points', if(season_scope) 'ppg')
+  labels <- c('slot' = 'Position', 'player' = 'Player', 'image' = '', 'team' = 'Team', 'logo' = '', 'points' = 'Points', 'ppg' = 'PPG')
+
+  ### One block of columns per team, side by side
+  df <-
+    map(1:3, ~{
+      d <- select(filter(base, tier == .x), all_of(cols))
+      names(d) <- paste0(names(d), '_', .x)
+      d
+    }) %>%
+    bind_cols()
 
   tbl <-
-    gt(df, groupname_col = 'tier_label') %>%
-    show_logo('image', height = 50) %>%
-    show_logo('logo', height = 40) %>%
-    fmt_number(columns = any_of(c('points', 'ppg')), decimals = 1, sep_mark = '') %>%
-    heat('points') %>%
-    tab_style(style = cell_text(weight = 'bold'),
-              locations = cells_body(columns = slot)) %>%
-    cols_label(slot = 'Pos', image = '', player = 'Player', logo = '', team = 'Team', points = 'Points') %>%
-    tab_header(title = md(glue('**{scope} All-Stars**')),
-               subtitle = md(glue('**{season} Season**'))) %>%
-    tab_footnote(footnote = 'Best players at each position by total points while on a roster, whether started or not. FLEX is not a separate position.',
-                 placement = 'left') %>%
-    tab_options(row_group.font.size = 26,
-                row_group.font.weight = 'bold',
-                row_group.background.color = '#fff3cd')
+    gt(df) %>%
+    heat(paste0('points_', 1:3), domain = range(base$points)) %>%
+    fmt_number(columns = c(starts_with('points_'), any_of(paste0('ppg_', 1:3))), decimals = 1, sep_mark = '') %>%
+    cols_label(.list = as.list(setNames(labels[rep(cols, 3)], paste0(rep(cols, 3), '_', rep(1:3, each = length(cols))))))
 
-  if(is.na(wk)) {
-    tbl <- cols_label(tbl, games = 'Games', ppg = 'Pts/Game')
+  for(i in 1:3) {
+    tbl <-
+      tbl %>%
+      show_logo(paste0(c('image', 'logo'), '_', i), height = 40) %>%
+      tab_spanner(label = tier_names[i], columns = ends_with(paste0('_', i))) %>%
+      tab_style(style = cell_text(weight = 'bold'),
+                locations = cells_body(columns = paste0('slot_', i))) %>%
+      tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
+                locations = cells_body(columns = paste0(cols[length(cols)], '_', i)))
   }
-  apply_gt_style(tbl)
+
+  tbl %>%
+    tab_header(title = md(glue('**{title}**'))) %>%
+    tab_footnote(footnote = 'Ranked within position by total points, whether started or not (FLEX is not a separate position). Team = most recent team to roster the player.',
+                 placement = 'left') %>%
+    apply_gt_style() %>%
+    cols_width(starts_with('slot_') ~ px(68),
+               starts_with('player_') ~ px(125),
+               starts_with('image_') ~ px(45),
+               starts_with('team_') ~ px(135),
+               starts_with('logo_') ~ px(45),
+               starts_with('points_') ~ px(50),
+               starts_with('ppg_') ~ px(45)) %>%
+    tab_options(table.font.size = px(13),
+                column_labels.font.size = 14,
+                heading.title.font.size = 32)
 }
 
 make_best_games_table <- function(player_weeks, teams, season, top_n = 15) {
