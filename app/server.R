@@ -4,7 +4,7 @@ library(gt)
 shinyServer(function(input, output, session) {
 
   ### Stats ---------------------------------------------------------------------------------------------
-  output$standings_table <- render_gt(make_standings_table(exp_standings, season))
+  output$standings_table <- render_gt(make_standings_table(exp_standings, historical_odds, as_of_max, season))
   output$position_table <- render_gt(make_position_table(team_points, teams, season))
   output$points_plot <- renderPlot(make_points_plot(team_points, teams))
   output$whatif_table <- render_gt(make_whatif_table(team_points, teams, season))
