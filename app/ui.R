@@ -70,7 +70,7 @@ shinyUI(navbarPage(tags$span(config$league_name, '\U0001F3C8'),
                    tabPanel('MVPs',
                             value = 'mvps',
                             wide_panel(
-                              fluidRow(column(3, selectInput('mvp_scope', 'All-Star Team',
+                              fluidRow(column(3, selectInput('mvp_scope', 'All-Star Teams',
                                                              choices = c('Season' = 'season', setNames(weeks_avail, paste('Week', weeks_avail)))))),
                               spin(gt_output('all_stars_table')),
                               br(),

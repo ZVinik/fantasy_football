@@ -34,9 +34,10 @@ get_optimal_points <- function(player_weeks) {
     group_modify(~tibble('optimal_points' = sum(best_lineup(.x)$points))) %>%
     ungroup()
 }
-
-### All-star team from whatever player-weeks are passed in (a single week or the whole season)
-get_all_stars <- function(player_weeks, teams) {
+### All-star teams from whatever player-weeks are passed in (a single week or the whole season).
+### Players are ranked within their position by points, whether started or not, and FLEX is not a separate
+### position. Tier 1 is the 1st team (best QB, 2 RB, 2 WR, TE, K, D/ST), tier 2 the next best at each position, etc.
+get_all_stars <- function(player_weeks, teams, n_tiers = 3) {
   player_weeks %>%
     arrange(matchup_id) %>%
     group_by(player_id, player, position) %>%
@@ -48,6 +49,13 @@ get_all_stars <- function(player_weeks, teams) {
               'team_id' = last(team_id)) %>%
     ungroup() %>%
     mutate('ppg' = points/games) %>%
-    best_lineup() %>%
+    group_by(position) %>%
+    arrange(desc(points), .by_group = T) %>%
+    mutate('tier' = ceiling(row_number()/lineup_counts[[first(position)]])) %>%
+    ungroup() %>%
+    filter(tier <= n_tiers) %>%
+    mutate('slot' = factor(position, levels = names(lineup_counts))) %>%
+    arrange(tier, slot, desc(points)) %>%
+    mutate('slot' = as.character(slot)) %>%
     left_join(select(teams, team_id, team), by = 'team_id')
 }
