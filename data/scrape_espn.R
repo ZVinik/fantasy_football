@@ -77,6 +77,16 @@ get_week <- function(week, season = config$season) {
        'players' = players)
 }
 
+### Full regular season matchups (ids only), including weeks not yet played
+get_full_schedule <- function(season = config$season) {
+  x <- robust_scrape(paste0(espn_url(season), '?view=mMatchupScore'))
+  sched <- x$schedule
+  tibble('matchup_id' = sched$matchupPeriodId,
+         'game_id' = sched$id,
+         'home_team_id' = sched$home$teamId,
+         'away_team_id' = sched$away$teamId)
+}
+
 get_current_week <- function(season = config$season) {
   y <- robust_scrape(paste0(espn_url(season), '?view=mSettings'))
   min(y$status$currentMatchupPeriod, config$reg_season_weeks + length(config$playoff_weeks))

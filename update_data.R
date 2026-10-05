@@ -6,6 +6,7 @@ library(lubridate)
 source('config.R')
 source('helpers.R')
 source('data/scrape_espn.R')
+source('data/simulate.R')
 
 params <-
   list('season' = config$season,
@@ -105,3 +106,47 @@ exp_standings <-
   mutate('rank' = row_number())
 
 write_csv(exp_standings, glue('{stats_dir}/exp_standings_{params$season}.csv'))
+
+### Playoff simulations
+### Full regular season schedule, with points filled in for games already played
+sched_all <-
+  get_full_schedule(params$season) %>%
+  left_join(select(schedule, game_id, home_total_points, away_total_points, complete), by = 'game_id') %>%
+  mutate('complete' = replace_na(complete, F))
+
+weeks_done <- schedule$matchup_id[schedule$complete & schedule$matchup_id <= reg_season]
+as_of_max <- ifelse(length(weeks_done) == 0, 0, max(weeks_done))
+
+odds_dir <- 'data/playoff_odds'
+if(!dir.exists(odds_dir)) {
+  dir.create(odds_dir, recursive = T)
+}
+
+### Odds as of the end of each completed week, so the history is rebuilt from scratch each run
+historical_odds <- mutate(uniform_odds(teams), 'as_of_week' = 0)
+for(w in seq_len(as_of_max)) {
+  strength <- get_team_strength(team_points, as_of = w)
+  sim <- simulate_season(sched_all, strength, as_of = w, nsims = params$nsims)
+  historical_odds <- bind_rows(historical_odds, mutate(summarise_sims(sim, teams), 'as_of_week' = w))
+}
+write_csv(historical_odds, glue('{odds_dir}/historical_playoff_odds_{params$season}.csv'))
+
+### Current odds, leverage for next matchup and a sample of simulated seasons for the app
+if(as_of_max > 0) {
+  team_strength <- 
+    get_team_strength(team_points, as_of = as_of_max) %>% 
+    left_join(select(teams, team_id, team), by = 'team_id')
+  write_csv(team_strength, glue('{stats_dir}/team_strength_{params$season}.csv'))
+  
+  if(as_of_max < reg_season) {
+    write_csv(get_leverage(sim, teams), glue('{odds_dir}/leverage_{params$season}.csv'))
+  }
+  
+  n_save <- min(1000, params$nsims)
+  tibble('sim_id' = rep(1:n_save, each = length(sim$ids)),
+         'team_id' = rep(sim$ids, n_save),
+         'wins' = as.vector(t(sim$wins[1:n_save, ])),
+         'points' = as.vector(t(sim$pts[1:n_save, ]))) %>% 
+    left_join(select(teams, team_id, team), by = 'team_id') %>% 
+    write_csv(glue('{odds_dir}/distributions.csv'))
+}
