@@ -15,7 +15,10 @@ get_teams <- function(season = config$season) {
          'logo' = teams$logo,
          'owner_id' = map_chr(teams$owners, 1)) %>%
     left_join(members, by = 'owner_id') %>%
-    select(-owner_id)
+    select(-owner_id) %>%
+    ### Logos uploaded to ESPN require a login to view, so use a default one (or override in config.R)
+    mutate('logo' = ifelse(grepl('mystique-api', logo), config$fallback_logo, logo),
+           'logo' = coalesce(unname(config$logo_overrides[as.character(team_id)]), logo))
 }
 
 ### Starting value for one stat source from a player's stats data frame

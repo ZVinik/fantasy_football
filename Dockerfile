@@ -1,5 +1,5 @@
 FROM rocker/shiny:4.2.3
-RUN install2.r rsconnect arrow DT dplyr fs furrr ggbump ggimage ggrepel ggridges ggsci glue gt gtExtras here jsonlite knitr lubridate patchwork plyr purrr rmarkdown rsvg scales shiny splitTools stringr recipes readr shinycssloaders shinythemes truncnorm xgboost zoo devtools forcats plotly withr
+RUN install2.r rsconnect shiny shinythemes shinycssloaders gt dplyr tidyr readr purrr glue ggplot2 ggsci scales
 WORKDIR /home/tmt_fantasy_football
 COPY app app
 COPY deploy.R deploy.R

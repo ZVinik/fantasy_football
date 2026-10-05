@@ -7,6 +7,7 @@ source('config.R')
 source('helpers.R')
 source('data/scrape_espn.R')
 source('data/simulate.R')
+source('data/lineups.R')
 
 params <-
   list('season' = config$season,
@@ -60,7 +61,8 @@ team_week_other <-
   summarise('live_points' = sum(points[starter], na.rm = T),
             'proj_points' = sum(proj_points[starter], na.rm = T),
             'bench_points' = sum(points[lineup_slot == 'Bench'], na.rm = T)) %>%
-  ungroup()
+  ungroup() %>%
+  left_join(get_optimal_points(player_weeks), by = c('team_id', 'matchup_id'))
 
 team_points <-
   bind_rows(
@@ -150,3 +152,21 @@ if(as_of_max > 0) {
     left_join(select(teams, team_id, team), by = 'team_id') %>% 
     write_csv(glue('{odds_dir}/distributions.csv'))
 }
+
+### All-star teams (season and each week)
+all_stars <-
+  bind_rows(
+    get_all_stars(player_weeks, teams) %>% mutate('week' = NA_integer_),
+    map_dfr(unique(player_weeks$matchup_id), ~{
+      get_all_stars(filter(player_weeks, matchup_id == .x), teams) %>% mutate('week' = .x)
+    })
+  )
+write_csv(all_stars, glue('{stats_dir}/all_stars_{params$season}.csv'))
+
+### Copy data the app reads into app/ so it can be deployed on its own
+app_files <- c(fs::dir_ls(stats_dir, glob = '*.csv'), fs::dir_ls(odds_dir, glob = '*.csv'))
+for(f in app_files) {
+  fs::dir_create(file.path('app', dirname(f)))
+  fs::file_copy(f, file.path('app', f), overwrite = T)
+}
+fs::file_copy('config.R', 'app/config.R', overwrite = T)
