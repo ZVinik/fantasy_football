@@ -5,6 +5,7 @@ Description: Data build and Shiny app for the TMT ESPN fantasy football league.
     This file only lists the R packages the project uses, so GitHub Actions can install them.
 License: Unlimited
 Imports:
+    cpp11,
     fs,
     ggplot2,
     ggsci,
@@ -12,6 +13,7 @@ Imports:
     gt,
     jsonlite,
     lubridate,
+    progress,
     purrr,
     readr,
     rsconnect,
