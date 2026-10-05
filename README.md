@@ -37,3 +37,6 @@ source('update_data.R')                       # refresh the data in app/data/
 rsconnect::deployApp('app', appName = 'tmt_fantasy_football', account = 'noname1101', forceUpdate = TRUE)
 ```
 Needs a shinyapps.io account configured with `rsconnect::setAccountInfo()` (token and secret from shinyapps.io > Account > Tokens).
+
+## Live win probability
+While a week is in progress, ESPN publishes a live win probability and projected final score for each matchup (only for the current week, with no history). `update_data.R` saves them in the schedule file, the Weekly Summary scoreboard shows the leader's win probability, and the current odds (`data/playoff_odds/current_odds_YYYY.csv`, used by the Stats and Season Simulations tabs) simulate games in progress from them instead of from team strength. The odds-over-time history only uses completed weeks.
