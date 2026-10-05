@@ -171,6 +171,38 @@ if(as_of_max > 0) {
 }
 write_csv(current_odds, glue('{odds_dir}/current_odds_{params$season}.csv'))
 
+### Keep each live snapshot of the odds (ESPN doesn't keep past win probabilities), so the odds-over-time chart
+### can show movement within a week. A snapshot is skipped if nothing has changed since the last one.
+snapshot_file <- glue('{odds_dir}/live_odds_snapshots_{params$season}.csv')
+snapshots <- if(file.exists(snapshot_file)) read_csv(snapshot_file, show_col_types = F) else NULL
+if(live_used) {
+  week_games <- filter(sched_all, matchup_id == live_week)
+  new_snapshot <-
+    current_odds %>%
+    mutate('snapshot_time' = format(Sys.time(), tz = 'UTC', '%Y-%m-%d %H:%M:%S'),
+           'week_progress' = sum(week_games$home_live_points + week_games$away_live_points)/
+             sum(week_games$home_proj_live + week_games$away_proj_live)) %>%
+    select(snapshot_time, as_of_week, live_week, week_progress, team_id, team, mean_wins, playoffs, last_place, champ)
+  
+  unchanged <- FALSE
+  if(!is.null(snapshots)) {
+    last_snapshot <-
+      snapshots %>%
+      filter(snapshot_time == max(snapshot_time), live_week == .env$live_week) %>%
+      arrange(team_id)
+    unchanged <-
+      nrow(last_snapshot) == nrow(new_snapshot) &&
+      isTRUE(all.equal(last_snapshot$playoffs, arrange(new_snapshot, team_id)$playoffs, tolerance = 1e-6)) &&
+      isTRUE(all.equal(last_snapshot$champ, arrange(new_snapshot, team_id)$champ, tolerance = 1e-6))
+  }
+  if(!unchanged) {
+    snapshots <- bind_rows(snapshots, new_snapshot)
+  }
+}
+if(!is.null(snapshots)) {
+  write_csv(snapshots, snapshot_file)
+}
+
 ### All-star teams (season and each week)
 all_stars <-
   bind_rows(

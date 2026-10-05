@@ -303,26 +303,44 @@ make_odds_table <- function(current_odds, team_strength, exp_standings, teams, s
     apply_gt_style()
 }
 
-make_odds_plot <- function(historical_odds, teams, metric = 'playoffs') {
+### `snapshots` are the saved live odds from games in progress. Each is placed between the weeks played
+### by how far through the week the games were.
+make_odds_plot <- function(historical_odds, teams, metric = 'playoffs', snapshots = NULL) {
   labels <- c('playoffs' = 'Playoff Odds', 'champ' = 'Championship Odds', 'last_place' = 'Last Place Odds')
+
   df <-
     historical_odds %>%
+    transmute(team_id, 'x' = as_of_week, 'odds' = .data[[metric]], 'live' = FALSE)
+
+  has_live <- !is.null(snapshots) && nrow(snapshots) > 0
+  if(has_live) {
+    df <-
+      bind_rows(df,
+                snapshots %>%
+                  transmute(team_id, 'x' = as_of_week + week_progress, 'odds' = .data[[metric]], 'live' = TRUE))
+  }
+
+  df <-
+    df %>%
     left_join(select(teams, team_id, abbreviation), by = 'team_id') %>%
-    mutate('odds' = .data[[metric]])
+    arrange(team_id, x)
 
   pal <- setNames(ggsci::pal_d3('category20')(nrow(teams)), teams$abbreviation)
 
-  ggplot(df, aes(x = as_of_week, y = odds, color = abbreviation)) +
+  ggplot(df, aes(x = x, y = odds, color = abbreviation)) +
     geom_line(linewidth = 1.2) +
-    geom_point(size = 2.5) +
+    geom_point(aes(shape = live), size = 2.8, stroke = 1.3, fill = 'white') +
+    scale_shape_manual(values = c('FALSE' = 19, 'TRUE' = 21), guide = 'none') +
     scale_color_manual(values = pal) +
-    scale_x_continuous(breaks = unique(df$as_of_week)) +
+    scale_x_continuous(breaks = 0:ceiling(max(df$x))) +
     scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
     labs(x = 'Weeks Played',
          y = labels[[metric]],
          color = NULL,
          title = labels[[metric]],
-         subtitle = 'Updated after each completed week') +
+         subtitle = ifelse(has_live,
+                           'Solid points = after each completed week. Hollow points = live updates while games are in progress.',
+                           'Updated after each completed week')) +
     theme(legend.position = 'right',
           legend.text = element_text(size = 14))
 }
