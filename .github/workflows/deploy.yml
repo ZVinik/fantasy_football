@@ -1,8 +1,9 @@
 name: Deploy
 # Controls when the action will run. 
 on:
-  schedule:
-    - cron: "30 10 * 3-9 *"
+  # Cron disabled during the football port; re-enable (Sep-Jan) in Phase 4.
+  # schedule:
+  #   - cron: "30 10 * 9-12,1 *"
   workflow_dispatch:
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:

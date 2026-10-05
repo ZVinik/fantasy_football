@@ -1,7 +1,8 @@
 name: Databuild
 on:
-  schedule:
-    - cron: "0 10 * 3-9 *"
+  # Cron disabled during the football port; re-enable (Sep-Jan) in Phase 4.
+  # schedule:
+  #   - cron: "0 10 * 9-12,1 *"
   workflow_dispatch:
     
 jobs:
