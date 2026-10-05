@@ -11,9 +11,9 @@ shinyServer(function(input, output, session) {
 
   ### Season Simulations --------------------------------------------------------------------------------
   output$odds_table <- render_gt(make_odds_table(current_odds, team_strength, exp_standings, teams, season))
-  output$odds_plot <- renderPlot(make_odds_plot(historical_odds, teams, input$odds_metric, live_snapshots))
+  output$odds_plot <- renderPlot(make_odds_plot(historical_odds, teams, live_snapshots))
   output$leverage_plot <- plotly::renderPlotly(plotly::ggplotly(make_leverage_plot(leverage, as_of_max + 1), tooltip = 'text', height = 850))
-  output$win_dist_table <- render_gt(make_win_dist_table(distributions, teams, season))
+  output$win_dist_plot <- renderPlot(make_win_dist_plot(win_counts, teams, current_odds))
 
   ### Weekly Summary ------------------------------------------------------------------------------------
   week <- reactive(as.numeric(input$week))

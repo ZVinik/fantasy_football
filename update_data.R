@@ -159,13 +159,11 @@ if(as_of_max > 0) {
     write_csv(get_leverage(sim_now, teams), glue('{odds_dir}/leverage_{params$season}.csv'))
   }
   
-  n_save <- min(1000, params$nsims)
-  tibble('sim_id' = rep(1:n_save, each = length(sim_now$ids)),
-         'team_id' = rep(sim_now$ids, n_save),
-         'wins' = as.vector(t(sim_now$wins[1:n_save, ])),
-         'points' = as.vector(t(sim_now$pts[1:n_save, ]))) %>%
-    left_join(select(teams, team_id, team), by = 'team_id') %>%
-    write_csv(glue('{odds_dir}/distributions.csv'))
+  ### Number of simulated seasons ending with each win total, for the win distribution chart
+  tibble('team_id' = rep(sim_now$ids, each = nrow(sim_now$wins)),
+         'wins' = round(as.vector(sim_now$wins))) %>%
+    count(team_id, wins) %>%
+    write_csv(glue('{odds_dir}/win_counts_{params$season}.csv'))
 } else {
   current_odds <- mutate(uniform_odds(teams), 'as_of_week' = 0, 'live_week' = NA)
 }
