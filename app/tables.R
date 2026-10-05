@@ -118,7 +118,7 @@ make_position_table <- function(team_points, teams, season) {
     group_by(team_id) %>%
     ### efficiency first, before total_points is replaced by its mean
     summarise('efficiency' = sum(total_points)/sum(optimal_points),
-              across(c(pts_QB, pts_RB, pts_WR, pts_TE, pts_FLEX, pts_K, pts_DST, bench_points, total_points), mean)) %>%
+              across(c(pts_QB, pts_RB, pts_WR, pts_TE, pts_K, pts_DST, bench_points, total_points), mean)) %>%
     left_join(select(teams, team_id, team, logo), by = 'team_id') %>%
     arrange(desc(total_points)) %>%
     select(logo, team, total_points, starts_with('pts_'), bench_points, efficiency)
@@ -131,12 +131,12 @@ make_position_table <- function(team_points, teams, season) {
     tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
               locations = cells_body(columns = c(team, total_points, pts_DST, bench_points))) %>%
     cols_label(logo = '', team = 'Team', total_points = 'Total', pts_QB = 'QB', pts_RB = 'RB', pts_WR = 'WR',
-               pts_TE = 'TE', pts_FLEX = 'FLEX', pts_K = 'K', pts_DST = 'D/ST', bench_points = 'Bench',
+               pts_TE = 'TE', pts_K = 'K', pts_DST = 'D/ST', bench_points = 'Bench',
                efficiency = 'Lineup Eff.') %>%
     tab_spanner(label = 'Starters (avg points per week)', columns = c(total_points, starts_with('pts_'))) %>%
     tab_header(title = md('**Scoring by Position**'),
                subtitle = md(glue('**{season} Season**'))) %>%
-    tab_footnote(footnote = 'Lineup Eff. = points scored as a share of the best possible lineup.',
+    tab_footnote(footnote = 'FLEX points count at the player\'s position. Lineup Eff. = points scored as a share of the best possible lineup.',
                  placement = 'left') %>%
     apply_gt_style()
 }
@@ -536,35 +536,39 @@ make_all_stars_table <- function(all_stars, teams, week = NA, season) {
   scope <- ifelse(is.na(week), 'Season', glue('Week {week}'))
   ### Not used by name inside filter(), where `week` would refer to the column
   wk <- week
+  tier_labels <- c('1st Team', '2nd Team', '3rd Team')
 
   df <-
     all_stars %>%
     filter(if(is.na(wk)) is.na(.data$week) else .data$week == wk) %>%
     left_join(select(teams, team_id, 'logo' = logo), by = 'team_id') %>%
-    mutate('image' = player_image(player_id, position, pro_team_id))
+    mutate('image' = player_image(player_id, position, pro_team_id),
+           'tier_label' = tier_labels[tier])
 
-  if(is.na(week)) {
-    df <- select(df, slot, image, player, position, logo, team, games, points, ppg)
+  if(is.na(wk)) {
+    df <- select(df, tier_label, slot, image, player, logo, team, games, points, ppg)
   } else {
-    df <- select(df, slot, image, player, position, logo, team, points)
+    df <- select(df, tier_label, slot, image, player, logo, team, points)
   }
 
   tbl <-
-    gt(df) %>%
+    gt(df, groupname_col = 'tier_label') %>%
     show_logo('image', height = 50) %>%
     show_logo('logo', height = 40) %>%
     fmt_number(columns = any_of(c('points', 'ppg')), decimals = 1, sep_mark = '') %>%
     heat('points') %>%
     tab_style(style = cell_text(weight = 'bold'),
               locations = cells_body(columns = slot)) %>%
-    cols_label(slot = '', image = '', player = 'Player', position = 'Pos', logo = '', team = 'Team',
-               points = 'Points') %>%
+    cols_label(slot = 'Pos', image = '', player = 'Player', logo = '', team = 'Team', points = 'Points') %>%
     tab_header(title = md(glue('**{scope} All-Stars**')),
                subtitle = md(glue('**{season} Season**'))) %>%
-    tab_footnote(footnote = 'Best possible lineup from every player on a roster that week(s), whether started or not.',
-                 placement = 'left')
+    tab_footnote(footnote = 'Best players at each position by total points while on a roster, whether started or not. FLEX is not a separate position.',
+                 placement = 'left') %>%
+    tab_options(row_group.font.size = 26,
+                row_group.font.weight = 'bold',
+                row_group.background.color = '#fff3cd')
 
-  if(is.na(week)) {
+  if(is.na(wk)) {
     tbl <- cols_label(tbl, games = 'Games', ppg = 'Pts/Game')
   }
   apply_gt_style(tbl)

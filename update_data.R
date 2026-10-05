@@ -45,7 +45,8 @@ write_csv(player_weeks, glue('{stats_dir}/player_weeks_{params$season}.csv'))
 team_week_pos <-
   player_weeks %>%
   filter(starter) %>%
-  mutate('pos_group' = ifelse(lineup_slot == 'FLEX', 'FLEX', position)) %>%
+  ### FLEX points count toward the player's own position
+  mutate('pos_group' = position) %>%
   group_by(team_id, matchup_id, pos_group) %>%
   summarise('points' = sum(points, na.rm = T)) %>%
   ungroup() %>%
