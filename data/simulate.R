@@ -3,7 +3,7 @@
 
 ### Weight on ESPN's projection, ramping down linearly as the season goes on
 get_proj_weight <- function(as_of, sim = config$sim) {
-  frac <- (min(max(as_of, 1), sim$proj_ramp_weeks) - 1)/(sim$proj_ramp_weeks - 1)
+  frac <- min(max(as_of, 0), sim$proj_ramp_weeks)/sim$proj_ramp_weeks
   sim$proj_weight_start + frac * (sim$proj_weight_end - sim$proj_weight_start)
 }
 
