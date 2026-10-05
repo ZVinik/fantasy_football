@@ -1,9 +1,17 @@
 ### Season simulation functions
 ### Requires config.R to be sourced first
 
+### Weight on ESPN's projection, ramping down linearly as the season goes on
+get_proj_weight <- function(as_of, sim = config$sim) {
+  frac <- (min(max(as_of, 1), sim$proj_ramp_weeks) - 1)/(sim$proj_ramp_weeks - 1)
+  sim$proj_weight_start + frac * (sim$proj_weight_end - sim$proj_weight_start)
+}
+
 ### Team scoring model (mean per team, pooled sd) using only games completed through `as_of`.
 ### Team mean blends a shrunk season average with ESPN's projection for the current roster.
 get_team_strength <- function(team_points, as_of, sim = config$sim) {
+  proj_weight <- get_proj_weight(as_of, sim)
+
   played <-
     team_points %>%
     filter(complete, matchup_id <= min(as_of, config$reg_season_weeks))
@@ -30,11 +38,12 @@ get_team_strength <- function(team_points, as_of, sim = config$sim) {
     left_join(filter(team_points, matchup_id == proj_week) %>% select(team_id, proj_points), by = 'team_id') %>%
     mutate('shrunk' = (n * avg + sim$k_shrink * league_mu)/(n + sim$k_shrink),
            'proj_mean' = proj_points + bias,
-           'mu' = (1 - sim$proj_weight) * shrunk + sim$proj_weight * proj_mean,
+           'proj_weight' = proj_weight,
+           'mu' = (1 - proj_weight) * shrunk + proj_weight * proj_mean,
            'sigma' = sigma,
            ### Uncertainty in each team's true mean
            'mean_sd' = sigma/sqrt(n + sim$k_shrink)) %>%
-    select(team_id, n, avg, shrunk, proj_mean, mu, sigma, mean_sd)
+    select(team_id, n, avg, shrunk, proj_mean, proj_weight, mu, sigma, mean_sd)
 }
 
 ### Simulates the rest of the regular season and the 4 team playoff.
