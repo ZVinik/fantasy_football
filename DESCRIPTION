@@ -9,6 +9,7 @@ Imports:
     forcats,
     fs,
     ggplot2,
+    ggridges,
     ggsci,
     glue,
     gt,

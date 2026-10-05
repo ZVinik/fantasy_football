@@ -303,46 +303,55 @@ make_odds_table <- function(current_odds, team_strength, exp_standings, teams, s
     apply_gt_style()
 }
 
-### `snapshots` are the saved live odds from games in progress. Each is placed between the weeks played
-### by how far through the week the games were.
-make_odds_plot <- function(historical_odds, teams, metric = 'playoffs', snapshots = NULL) {
-  labels <- c('playoffs' = 'Playoff Odds', 'champ' = 'Championship Odds', 'last_place' = 'Last Place Odds')
+### Playoff, champion and last place odds over time, one panel per team (after Luke's league odds chart).
+### `snapshots` are the saved live odds from games in progress, drawn as hollow points between the weeks
+### played according to how far through the week the games were.
+make_odds_plot <- function(historical_odds, teams, snapshots = NULL) {
+  type_labels <- c('playoffs' = 'Playoffs', 'champ' = 'Champion', 'last_place' = 'Last Place')
 
   df <-
     historical_odds %>%
-    transmute(team_id, 'x' = as_of_week, 'odds' = .data[[metric]], 'live' = FALSE)
+    transmute(team_id, 'x' = as_of_week, playoffs, champ, last_place, 'live' = FALSE)
 
   has_live <- !is.null(snapshots) && nrow(snapshots) > 0
   if(has_live) {
     df <-
       bind_rows(df,
                 snapshots %>%
-                  transmute(team_id, 'x' = as_of_week + week_progress, 'odds' = .data[[metric]], 'live' = TRUE))
+                  transmute(team_id, 'x' = as_of_week + week_progress, playoffs, champ, last_place, 'live' = TRUE))
   }
+
+  ### Panels ordered by current playoff odds
+  latest <- filter(historical_odds, as_of_week == max(as_of_week))
+  panel_order <- teams$team[match(latest$team_id[order(-latest$playoffs)], teams$team_id)]
 
   df <-
     df %>%
-    left_join(select(teams, team_id, abbreviation), by = 'team_id') %>%
-    arrange(team_id, x)
+    pivot_longer(cols = c(playoffs, champ, last_place), names_to = 'type', values_to = 'odds') %>%
+    left_join(select(teams, team_id, team), by = 'team_id') %>%
+    mutate('team' = factor(team, levels = panel_order),
+           'type' = factor(type_labels[type], levels = type_labels)) %>%
+    arrange(team, type, x)
 
-  pal <- setNames(ggsci::pal_d3('category20')(nrow(teams)), teams$abbreviation)
-
-  ggplot(df, aes(x = x, y = odds, color = abbreviation)) +
+  ggplot(df, aes(x = x, y = odds, color = type)) +
+    facet_wrap(~team, ncol = 4) +
     geom_line(linewidth = 1.2) +
-    geom_point(aes(shape = live), size = 2.8, stroke = 1.3, fill = 'white') +
+    geom_point(aes(shape = live), size = 2, stroke = 1.1, fill = 'white') +
     scale_shape_manual(values = c('FALSE' = 19, 'TRUE' = 21), guide = 'none') +
-    scale_color_manual(values = pal) +
-    scale_x_continuous(breaks = 0:ceiling(max(df$x))) +
+    scale_color_manual(values = c('Playoffs' = 'seagreen', 'Champion' = '#f0a30a', 'Last Place' = 'firebrick')) +
+    scale_x_continuous(breaks = seq(0, ceiling(max(df$x)), 2)) +
     scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
     labs(x = 'Weeks Played',
-         y = labels[[metric]],
+         y = 'Odds',
          color = NULL,
-         title = labels[[metric]],
+         title = 'League Odds Over Time',
          subtitle = ifelse(has_live,
-                           'Solid points = after each completed week. Hollow points = live updates while games are in progress.',
+                           'Hollow points = live updates while games are in progress',
                            'Updated after each completed week')) +
-    theme(legend.position = 'right',
-          legend.text = element_text(size = 14))
+    theme(legend.position = 'bottom',
+          legend.text = element_text(size = 14),
+          axis.text = element_text(size = 11),
+          strip.text = element_text(size = 12, face = 'bold'))
 }
 
 ### Dumbbell chart of how this week's result moves each team's playoff and last place odds
@@ -402,38 +411,32 @@ make_leverage_plot <- function(leverage, week) {
           plot.subtitle = element_text(hjust = 0.5, size = 12))
 }
 
-make_win_dist_table <- function(distributions, teams, season) {
-  dist <-
-    distributions %>%
-    mutate('wins' = round(wins)) %>%
-    count(team_id, wins) %>%
-    group_by(team_id) %>%
-    mutate('pct' = n/sum(n)) %>%
-    ungroup()
-
-  ### Only show win totals that are reasonably possible
-  shown <- sort(unique(dist$wins[dist$pct >= 0.005]))
+### Ridge histograms of simulated final regular season wins (after Luke's distribution of wins chart).
+### `win_counts` has team_id, wins and n (number of simulated seasons ending with that many wins).
+make_win_dist_plot <- function(win_counts, teams, current_odds) {
+  ### Highest projected wins on top
+  team_order <- current_odds$team[order(current_odds$mean_wins)]
+  n_sims <- sum(win_counts$n[win_counts$team_id == win_counts$team_id[1]])
 
   df <-
-    dist %>%
-    filter(wins %in% shown) %>%
-    select(team_id, wins, pct) %>%
-    pivot_wider(names_from = wins, values_from = pct, values_fill = 0, names_prefix = 'w') %>%
-    left_join(distributions %>% group_by(team_id) %>% summarise('mean_wins' = mean(wins)), by = 'team_id') %>%
-    left_join(select(teams, team_id, team, logo), by = 'team_id') %>%
-    arrange(desc(mean_wins)) %>%
-    select(logo, team, all_of(paste0('w', shown)))
+    win_counts %>%
+    left_join(select(teams, team_id, team), by = 'team_id') %>%
+    uncount(n) %>%
+    mutate('team' = factor(team, levels = team_order))
 
-  gt(df) %>%
-    show_logo('logo') %>%
-    fmt_percent(columns = starts_with('w'), decimals = 0) %>%
-    sub_zero(columns = starts_with('w'), zero_text = '') %>%
-    heat(names(df)[-(1:2)], domain = c(0, max(dist$pct))) %>%
-    cols_label(.list = c(list('logo' = '', 'team' = 'Team'), setNames(as.list(shown), paste0('w', shown)))) %>%
-    tab_spanner(label = 'Final Regular Season Wins', columns = starts_with('w')) %>%
-    tab_header(title = md('**Win Total Distribution**'),
-               subtitle = md(glue('**{season} Season**'))) %>%
-    apply_gt_style()
+  pal <- setNames(ggsci::pal_d3('category20')(nrow(teams)), teams$team)
+
+  ggplot(df, aes(x = wins, y = team, fill = team)) +
+    ggridges::geom_density_ridges(stat = 'binline', scale = 0.7, binwidth = 1, boundary = -0.5, rel_min_height = 0.02) +
+    scale_fill_manual(values = pal) +
+    scale_x_continuous(breaks = 0:config$reg_season_weeks) +
+    scale_y_discrete(expand = expansion(add = c(0.3, 1.2))) +
+    labs(x = '# of Wins',
+         y = '',
+         title = 'Distribution of Wins',
+         subtitle = glue('Across {format(n_sims, big.mark = ",")} season simulations')) +
+    theme(legend.position = 'none',
+          axis.text = element_text(size = 13))
 }
 
 ### Weekly Summary tab ------------------------------------------------------------------------------------
