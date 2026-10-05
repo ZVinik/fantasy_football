@@ -1,6 +1,8 @@
 # TMT Fantasy Football
 Scrapes our public ESPN fantasy football league (ID 1938674641) to build advanced stats, playoff simulations, weekly summaries and MVP graphics in an R Shiny app. Forked from [lbenz730/fantasy_baseball](https://github.com/lbenz730/fantasy_baseball) and ported to football.
 
+See [NOTES.md](NOTES.md) for a project log, decisions, gotchas and to-dos.
+
 ## Status
 - [x] Phase 0: strip baseball-specific code, add `config.R`
 - [x] Phase 1: data build (teams, schedule, weekly and positional points, expected standings)
