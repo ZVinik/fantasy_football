@@ -14,7 +14,7 @@ config <-
        ### Team scoring model for simulations
        'sim' = list('k_shrink' = 4,
                     ### Weight on ESPN projection vs. shrunk season average (as_of = completed weeks):
-                    ### ramps linearly from start (after week 1) to end (after week `ramp_weeks`), then stays flat
+                    ### ramps linearly from start (0 weeks played) to end (`ramp_weeks` played), then stays flat
                     'proj_weight_start' = 1,
                     'proj_weight_end' = 0.2,
                     'proj_ramp_weeks' = 10,
