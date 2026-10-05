@@ -6,13 +6,16 @@ Description: Data build and Shiny app for the TMT ESPN fantasy football league.
 License: Unlimited
 Imports:
     cpp11,
+    forcats,
     fs,
     ggplot2,
+    ggridges,
     ggsci,
     glue,
     gt,
     jsonlite,
     lubridate,
+    plotly,
     progress,
     purrr,
     readr,

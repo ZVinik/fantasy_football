@@ -68,7 +68,14 @@ get_week <- function(week, season = config$season) {
            'home_total_points' = sched$home$totalPoints[ix],
            'away_team_id' = sched$away$teamId[ix],
            'away_total_points' = sched$away$totalPoints[ix],
-           'winner' = sched$winner[ix])
+           'winner' = sched$winner[ix],
+           ### Live fields only exist while a week is in progress (NA for finished and future weeks)
+           'home_win_prob' = sched$home$winProbability[ix],
+           'away_win_prob' = sched$away$winProbability[ix],
+           'home_live_points' = sched$home$totalPointsLive[ix],
+           'away_live_points' = sched$away$totalPointsLive[ix],
+           'home_proj_live' = sched$home$totalProjectedPointsLive[ix],
+           'away_proj_live' = sched$away$totalProjectedPointsLive[ix])
 
   players <-
     bind_rows(

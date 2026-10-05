@@ -68,12 +68,21 @@ playoff_line <- function(gt_tbl) {
             locations = cells_body(rows = config$n_playoff_teams, columns = everything()))
 }
 
+### Describes what a set of simulated odds is based on: a finished week, or a week still in progress
+odds_label <- function(current_odds) {
+  live_week <- current_odds$live_week[1]
+  if(is.na(live_week)) {
+    glue('After Week {current_odds$as_of_week[1]}')
+  } else {
+    glue('Live: Week {live_week} in progress')
+  }
+}
+
 ### Stats tab ---------------------------------------------------------------------------------------------
 
-make_standings_table <- function(exp_standings, historical_odds, as_of, season) {
+make_standings_table <- function(exp_standings, current_odds, season) {
   odds <-
-    historical_odds %>%
-    filter(as_of_week == as_of) %>%
+    current_odds %>%
     select(team_id, mean_pts, mean_wins, playoffs, champ, last_place)
 
   df <-
@@ -103,7 +112,7 @@ make_standings_table <- function(exp_standings, historical_odds, as_of, season) 
                avg_points = 'Pts/Game', points_for = 'Total', mean_pts = 'Avg. Points', mean_wins = 'Avg. Wins',
                playoffs = 'Playoffs', champ = 'Champion', last_place = 'Last') %>%
     tab_header(title = md(glue('**{config$league_name} Advanced Stats Table**')),
-               subtitle = md(glue('**{season} Season  •  Simulations After Week {as_of}**'))) %>%
+               subtitle = md(glue('**{season} Season  •  Simulations {odds_label(current_odds)}**'))) %>%
     tab_footnote(footnote = 'Record if each week were played against all other teams.',
                  locations = cells_column_spanners(spanners = 'exp')) %>%
     tab_footnote(footnote = glue('Based on {format(config$nsims, big.mark = ",")} simulated seasons. Last = finishing last place.'),
@@ -267,10 +276,9 @@ make_whatif_table <- function(team_points, teams, exp_standings, season) {
 
 ### Season Simulations tab -----------------------------------------------------------------------------------
 
-make_odds_table <- function(historical_odds, team_strength, exp_standings, teams, as_of, season) {
+make_odds_table <- function(current_odds, team_strength, exp_standings, teams, season) {
   df <-
-    historical_odds %>%
-    filter(as_of_week == as_of) %>%
+    current_odds %>%
     left_join(select(team_strength, team_id, mu), by = 'team_id') %>%
     left_join(select(exp_standings, team_id, win, loss), by = 'team_id') %>%
     left_join(select(teams, team_id, logo), by = 'team_id') %>%
@@ -291,96 +299,149 @@ make_odds_table <- function(historical_odds, team_strength, exp_standings, teams
     cols_label(rank = '#', logo = '', team = 'Team', record = 'W-L', mu = 'Proj. Pts/Game', mean_wins = 'Proj. Wins',
                playoffs = 'Playoffs', last_place = 'Last Place', champ = 'Champion') %>%
     tab_header(title = md('**Playoff Odds**'),
-               subtitle = md(glue('**{season} Season  •  After Week {as_of}**'))) %>%
+               subtitle = md(glue('**{season} Season  •  {odds_label(current_odds)}**'))) %>%
     apply_gt_style()
 }
 
-make_odds_plot <- function(historical_odds, teams, metric = 'playoffs') {
-  labels <- c('playoffs' = 'Playoff Odds', 'champ' = 'Championship Odds', 'last_place' = 'Last Place Odds')
+### Playoff, champion and last place odds over time, one panel per team (after Luke's league odds chart).
+### `snapshots` are the saved live odds from games in progress, drawn as hollow points between the weeks
+### played according to how far through the week the games were.
+make_odds_plot <- function(historical_odds, teams, snapshots = NULL) {
+  type_labels <- c('playoffs' = 'Playoffs', 'champ' = 'Champion', 'last_place' = 'Last Place')
+
   df <-
     historical_odds %>%
-    left_join(select(teams, team_id, abbreviation), by = 'team_id') %>%
-    mutate('odds' = .data[[metric]])
+    transmute(team_id, 'x' = as_of_week, playoffs, champ, last_place, 'live' = FALSE)
 
-  pal <- setNames(ggsci::pal_d3('category20')(nrow(teams)), teams$abbreviation)
+  has_live <- !is.null(snapshots) && nrow(snapshots) > 0
+  if(has_live) {
+    df <-
+      bind_rows(df,
+                snapshots %>%
+                  transmute(team_id, 'x' = as_of_week + week_progress, playoffs, champ, last_place, 'live' = TRUE))
+  }
 
-  ggplot(df, aes(x = as_of_week, y = odds, color = abbreviation)) +
+  ### Panels ordered by current playoff odds
+  latest <- filter(historical_odds, as_of_week == max(as_of_week))
+  panel_order <- teams$team[match(latest$team_id[order(-latest$playoffs)], teams$team_id)]
+
+  df <-
+    df %>%
+    pivot_longer(cols = c(playoffs, champ, last_place), names_to = 'type', values_to = 'odds') %>%
+    left_join(select(teams, team_id, team), by = 'team_id') %>%
+    mutate('team' = factor(team, levels = panel_order),
+           'type' = factor(type_labels[type], levels = type_labels)) %>%
+    arrange(team, type, x)
+
+  ggplot(df, aes(x = x, y = odds, color = type)) +
+    facet_wrap(~team, ncol = 4) +
     geom_line(linewidth = 1.2) +
-    geom_point(size = 2.5) +
-    scale_color_manual(values = pal) +
-    scale_x_continuous(breaks = unique(df$as_of_week)) +
+    geom_point(aes(shape = live), size = 2, stroke = 1.1, fill = 'white') +
+    scale_shape_manual(values = c('FALSE' = 19, 'TRUE' = 21), guide = 'none') +
+    scale_color_manual(values = c('Playoffs' = 'seagreen', 'Champion' = '#f0a30a', 'Last Place' = 'firebrick')) +
+    scale_x_continuous(breaks = seq(0, ceiling(max(df$x)), 2)) +
     scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
     labs(x = 'Weeks Played',
-         y = labels[[metric]],
+         y = 'Odds',
          color = NULL,
-         title = labels[[metric]],
-         subtitle = 'Updated after each completed week') +
-    theme(legend.position = 'right',
-          legend.text = element_text(size = 14))
+         title = 'League Odds Over Time',
+         subtitle = ifelse(has_live,
+                           'Hollow points = live updates while games are in progress',
+                           'Updated after each completed week')) +
+    theme(legend.position = 'bottom',
+          legend.text = element_text(size = 14),
+          axis.text = element_text(size = 11),
+          strip.text = element_text(size = 12, face = 'bold'))
 }
 
-make_leverage_table <- function(leverage, teams, week, season) {
-  df <-
+### Dumbbell chart of how this week's result moves each team's playoff and last place odds
+### (after Luke's leverage chart). Wrap in plotly::ggplotly(p, tooltip = 'text') for hover details.
+make_leverage_plot <- function(leverage, week) {
+  event_labels <- c('playoffs' = 'Make Playoffs', 'ferry' = 'Finish Last')
+  odds_names <- c('playoffs' = 'Playoff Odds', 'ferry' = 'Last Place Odds')
+  pct <- function(x) sprintf('%0.1f%%', 100 * x)
+
+  long <-
     leverage %>%
-    left_join(select(teams, team_id, logo), by = 'team_id') %>%
-    arrange(desc(playoff_leverage)) %>%
-    select(logo, team, win_prob, playoffs_W, playoffs_L, playoff_leverage, ferry_W, ferry_L, last_place_leverage)
+    ### Need enough simulated wins and losses for the conditional odds to be meaningful
+    filter(n_W >= 50, n_L >= 50) %>%
+    select(-n_W, -n_L) %>%
+    pivot_longer(cols = c(ends_with('_L', ignore.case = F), ends_with('_W', ignore.case = F), ends_with('_baseline')),
+                 names_to = c('event', 'win_loss'),
+                 values_to = 'prob',
+                 names_sep = '_') %>%
+    ### Positive leverage = winning helps (for last place, winning lowers the odds)
+    mutate('leverage' = ifelse(event == 'playoffs', playoff_leverage, -last_place_leverage),
+           'label' = glue('{team} ({sprintf("%0.1f", 100 * leverage)}%)'),
+           'odds_name' = odds_names[event],
+           'text' = case_when(win_loss == 'W' ~ glue('{odds_name} w/ Win: {pct(prob)}'),
+                              win_loss == 'L' ~ glue('{odds_name} w/ Loss: {pct(prob)}'),
+                              T ~ paste(glue('Current {odds_name}: {pct(prob)}'),
+                                        glue('Matchup Win Probability: {pct(win_prob)}'),
+                                        sep = '\n')),
+           'win_loss' = factor(win_loss, levels = c('baseline', 'L', 'W')),
+           'event' = factor(event_labels[event], levels = event_labels))
 
-  gt(df) %>%
-    show_logo('logo') %>%
-    fmt_percent(columns = c(win_prob, playoffs_W, playoffs_L, ferry_W, ferry_L), decimals = 1) %>%
-    fmt_percent(columns = c(playoff_leverage, last_place_leverage), decimals = 1, force_sign = T) %>%
-    heat(c('win_prob', 'playoffs_W', 'playoffs_L'), domain = c(0, 1)) %>%
-    heat(c('ferry_W', 'ferry_L'), domain = c(0, 1)) %>%
-    tab_style(style = cell_borders(sides = 'right', color = 'black', weight = px(3)),
-              locations = cells_body(columns = c(team, win_prob, playoff_leverage))) %>%
-    cols_label(logo = '', team = 'Team', win_prob = 'Win Prob.', playoffs_W = 'If Win', playoffs_L = 'If Loss',
-               playoff_leverage = 'Swing', ferry_W = 'If Win', ferry_L = 'If Loss', last_place_leverage = 'Swing') %>%
-    tab_spanner(label = 'Make Playoffs', columns = c(playoffs_W, playoffs_L, playoff_leverage)) %>%
-    tab_spanner(label = 'Finish Last', columns = c(ferry_W, ferry_L, last_place_leverage)) %>%
-    tab_header(title = md('**Matchup Leverage**'),
-               subtitle = md(glue('**Week {week}  •  {season} Season**'))) %>%
-    tab_footnote(footnote = 'How much winning this week changes each team\'s odds.', placement = 'left') %>%
-    apply_gt_style()
+  if(nrow(long) == 0) {
+    return(ggplot() +
+             annotate('text', x = 0, y = 0, size = 8, label = 'Every matchup this week is already decided.') +
+             theme_void())
+  }
+
+  n_hidden <- nrow(leverage) - n_distinct(long$team)
+  caption <- if(n_hidden > 0) glue('{n_hidden} team(s) hidden: their matchup is already decided, so there is no meaningful "if they lose" or "if they win" odds.') else NULL
+
+  ggplot(long, aes(x = prob, y = forcats::fct_reorder(label, leverage))) +
+    facet_wrap(~event, ncol = 1, scales = 'free_y') +
+    geom_line(aes(group = label)) +
+    geom_point(aes(color = win_loss, alpha = win_loss, text = text), size = 4) +
+    scale_x_continuous(limits = c(0, 1), labels = scales::percent) +
+    scale_color_manual(values = c('darkgrey', 'red', 'seagreen'), labels = c('Current', 'Loss', 'Win')) +
+    scale_alpha_manual(values = c(0.6, 1, 1), guide = 'none') +
+    labs(x = 'Probability',
+         y = '',
+         title = glue('Week {week} Leverage: Playoffs + Last Place'),
+         subtitle = 'Grey = current odds, red = if they lose, green = if they win. Teams sorted by swing (shown in label).',
+         caption = caption) +
+    theme(legend.position = 'none',
+          axis.title = element_text(size = 16),
+          axis.text = element_text(size = 13),
+          strip.text = element_text(size = 15, face = 'bold'),
+          plot.title = element_text(hjust = 0.5, size = 22),
+          plot.subtitle = element_text(hjust = 0.5, size = 12))
 }
 
-make_win_dist_table <- function(distributions, teams, season) {
-  dist <-
-    distributions %>%
-    mutate('wins' = round(wins)) %>%
-    count(team_id, wins) %>%
-    group_by(team_id) %>%
-    mutate('pct' = n/sum(n)) %>%
-    ungroup()
-
-  ### Only show win totals that are reasonably possible
-  shown <- sort(unique(dist$wins[dist$pct >= 0.005]))
+### Ridge histograms of simulated final regular season wins (after Luke's distribution of wins chart).
+### `win_counts` has team_id, wins and n (number of simulated seasons ending with that many wins).
+make_win_dist_plot <- function(win_counts, teams, current_odds) {
+  ### Highest projected wins on top
+  team_order <- current_odds$team[order(current_odds$mean_wins)]
+  n_sims <- sum(win_counts$n[win_counts$team_id == win_counts$team_id[1]])
 
   df <-
-    dist %>%
-    filter(wins %in% shown) %>%
-    select(team_id, wins, pct) %>%
-    pivot_wider(names_from = wins, values_from = pct, values_fill = 0, names_prefix = 'w') %>%
-    left_join(distributions %>% group_by(team_id) %>% summarise('mean_wins' = mean(wins)), by = 'team_id') %>%
-    left_join(select(teams, team_id, team, logo), by = 'team_id') %>%
-    arrange(desc(mean_wins)) %>%
-    select(logo, team, all_of(paste0('w', shown)))
+    win_counts %>%
+    left_join(select(teams, team_id, team), by = 'team_id') %>%
+    uncount(n) %>%
+    mutate('team' = factor(team, levels = team_order))
 
-  gt(df) %>%
-    show_logo('logo') %>%
-    fmt_percent(columns = starts_with('w'), decimals = 0) %>%
-    sub_zero(columns = starts_with('w'), zero_text = '') %>%
-    heat(names(df)[-(1:2)], domain = c(0, max(dist$pct))) %>%
-    cols_label(.list = c(list('logo' = '', 'team' = 'Team'), setNames(as.list(shown), paste0('w', shown)))) %>%
-    tab_spanner(label = 'Final Regular Season Wins', columns = starts_with('w')) %>%
-    tab_header(title = md('**Win Total Distribution**'),
-               subtitle = md(glue('**{season} Season**'))) %>%
-    apply_gt_style()
+  pal <- setNames(ggsci::pal_d3('category20')(nrow(teams)), teams$team)
+
+  ggplot(df, aes(x = wins, y = team, fill = team)) +
+    ggridges::geom_density_ridges(stat = 'binline', scale = 0.7, binwidth = 1, boundary = -0.5, rel_min_height = 0.02) +
+    scale_fill_manual(values = pal) +
+    scale_x_continuous(breaks = 0:config$reg_season_weeks) +
+    scale_y_discrete(expand = expansion(add = c(0.3, 1.2))) +
+    labs(x = '# of Wins',
+         y = '',
+         title = 'Distribution of Wins',
+         subtitle = glue('Across {format(n_sims, big.mark = ",")} season simulations')) +
+    theme(legend.position = 'none',
+          axis.text = element_text(size = 13))
 }
 
 ### Weekly Summary tab ------------------------------------------------------------------------------------
 
-make_scoreboard_table <- function(team_points, teams, week, season, close_thresh_pct = 0.03) {
+make_scoreboard_table <- function(team_points, teams, week, season, schedule = NULL, close_thresh_pct = 0.03) {
   df <-
     team_points %>%
     filter(matchup_id == week) %>%
@@ -404,7 +465,20 @@ make_scoreboard_table <- function(team_points, teams, week, season, close_thresh
 
   score_range <- range(c(games$win_score, games$los_score))
 
-  gt(select(games, logo_win, win_team, win_score, los_score, los_team, logo_los, margin)) %>%
+  ### ESPN's live win probability for the leading team, while a week is in progress
+  wp_week <- if(is.null(schedule)) NULL else filter(schedule, matchup_id == week)
+  has_wp <- in_progress && !is.null(wp_week) && any(!is.na(wp_week$home_win_prob))
+  cols <- c('logo_win', 'win_team', 'win_score', 'los_score', 'los_team', 'logo_los', 'margin')
+  if(has_wp) {
+    games <-
+      games %>%
+      left_join(select(wp_week, game_id, home_team_id, home_win_prob), by = 'game_id') %>%
+      mutate('leader_wp' = ifelse(win_id == home_team_id, home_win_prob, 1 - home_win_prob))
+    cols <- c(cols, 'leader_wp')
+  }
+
+  tbl <-
+    gt(select(games, all_of(cols))) %>%
     show_logo(c('logo_win', 'logo_los'), height = 50) %>%
     fmt_number(columns = c(win_score, los_score, margin), decimals = 1, sep_mark = '') %>%
     data_color(columns = c(win_score, los_score),
@@ -430,8 +504,20 @@ make_scoreboard_table <- function(team_points, teams, week, season, close_thresh
     tab_header(title = md('**Week Results**'),
                subtitle = md(glue('**Week {week}  •  {season} Season{ifelse(in_progress, "  •  In Progress", "")}**'))) %>%
     tab_footnote(footnote = 'Sorted by margin (closest games first). Highlighted margin = within 3% of avg score.',
-                 placement = 'left') %>%
-    apply_gt_style()
+                 placement = 'left')
+
+  if(has_wp) {
+    tbl <-
+      tbl %>%
+      fmt_percent(columns = leader_wp, decimals = 0) %>%
+      data_color(columns = leader_wp,
+                 fn = scales::col_numeric(palette = amber_pal(), domain = c(0, 1)),
+                 autocolor_text = FALSE) %>%
+      cols_label(leader_wp = 'Leader Win Prob.') %>%
+      tab_footnote(footnote = 'Win probability is ESPN\'s live estimate, which accounts for players still to play.',
+                   placement = 'left')
+  }
+  apply_gt_style(tbl)
 }
 
 make_week_standings_table <- function(team_points, historical_odds, teams, week, season) {
