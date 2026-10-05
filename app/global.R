@@ -32,13 +32,18 @@ read_stats <- function(name) {
 
 teams <- read_stats('teams')
 team_points <- read_stats('team_points')
+schedule <- read_stats('schedule')
 exp_standings <- read_stats('exp_standings')
 team_strength <- read_stats('team_strength')
 player_weeks <- read_stats('player_weeks')
 all_stars <- read_stats('all_stars')
 
 historical_odds <- read_csv(glue('data/playoff_odds/historical_playoff_odds_{season}.csv'))
-distributions <- read_csv('data/playoff_odds/distributions.csv')
+current_odds <- read_csv(glue('data/playoff_odds/current_odds_{season}.csv'))
+### Saved live odds from games in progress (may not exist yet)
+snapshot_file <- glue('data/playoff_odds/live_odds_snapshots_{season}.csv')
+live_snapshots <- if(file.exists(snapshot_file)) read_csv(snapshot_file) else NULL
+win_counts <- read_csv(glue('data/playoff_odds/win_counts_{season}.csv'))
 leverage <- read_csv(glue('data/playoff_odds/leverage_{season}.csv'))
 
 ### Weeks with data. The latest week may still be in progress

@@ -114,7 +114,9 @@ write_csv(exp_standings, glue('{stats_dir}/exp_standings_{params$season}.csv'))
 ### Full regular season schedule, with points filled in for games already played
 sched_all <-
   get_full_schedule(params$season) %>%
-  left_join(select(schedule, game_id, home_total_points, away_total_points, complete), by = 'game_id') %>%
+  left_join(select(schedule, game_id, home_total_points, away_total_points, complete,
+                   ends_with('_win_prob'), ends_with('_live_points'), ends_with('_proj_live')),
+            by = 'game_id') %>%
   mutate('complete' = replace_na(complete, F))
 
 weeks_done <- schedule$matchup_id[schedule$complete & schedule$matchup_id <= reg_season]
@@ -134,24 +136,69 @@ for(w in seq_len(as_of_max)) {
 }
 write_csv(historical_odds, glue('{odds_dir}/historical_playoff_odds_{params$season}.csv'))
 
-### Current odds, leverage for next matchup and a sample of simulated seasons for the app
+### Current odds (including ESPN's live win probabilities for a week in progress), leverage for the next
+### matchup and a sample of simulated seasons for the app. Historical odds above never use live data.
+live_week <- as_of_max + 1
+live_used <- as_of_max < reg_season & any(sched_all$matchup_id == live_week & !is.na(sched_all$home_win_prob))
+
 if(as_of_max > 0) {
-  team_strength <- 
-    get_team_strength(team_points, as_of = as_of_max) %>% 
+  strength_now <- get_team_strength(team_points, as_of = as_of_max)
+  
+  team_strength <-
+    strength_now %>%
     left_join(select(teams, team_id, team), by = 'team_id')
   write_csv(team_strength, glue('{stats_dir}/team_strength_{params$season}.csv'))
   
+  sim_now <- simulate_season(sched_all, strength_now, as_of = as_of_max, nsims = params$nsims, live = live_used)
+  current_odds <-
+    summarise_sims(sim_now, teams) %>%
+    mutate('as_of_week' = as_of_max,
+           'live_week' = ifelse(live_used, live_week, NA))
+  
   if(as_of_max < reg_season) {
-    write_csv(get_leverage(sim, teams), glue('{odds_dir}/leverage_{params$season}.csv'))
+    write_csv(get_leverage(sim_now, teams), glue('{odds_dir}/leverage_{params$season}.csv'))
   }
   
-  n_save <- min(1000, params$nsims)
-  tibble('sim_id' = rep(1:n_save, each = length(sim$ids)),
-         'team_id' = rep(sim$ids, n_save),
-         'wins' = as.vector(t(sim$wins[1:n_save, ])),
-         'points' = as.vector(t(sim$pts[1:n_save, ]))) %>% 
-    left_join(select(teams, team_id, team), by = 'team_id') %>% 
-    write_csv(glue('{odds_dir}/distributions.csv'))
+  ### Number of simulated seasons ending with each win total, for the win distribution chart
+  tibble('team_id' = rep(sim_now$ids, each = nrow(sim_now$wins)),
+         'wins' = round(as.vector(sim_now$wins))) %>%
+    count(team_id, wins) %>%
+    write_csv(glue('{odds_dir}/win_counts_{params$season}.csv'))
+} else {
+  current_odds <- mutate(uniform_odds(teams), 'as_of_week' = 0, 'live_week' = NA)
+}
+write_csv(current_odds, glue('{odds_dir}/current_odds_{params$season}.csv'))
+
+### Keep each live snapshot of the odds (ESPN doesn't keep past win probabilities), so the odds-over-time chart
+### can show movement within a week. A snapshot is skipped if nothing has changed since the last one.
+snapshot_file <- glue('{odds_dir}/live_odds_snapshots_{params$season}.csv')
+snapshots <- if(file.exists(snapshot_file)) read_csv(snapshot_file, show_col_types = F) else NULL
+if(live_used) {
+  week_games <- filter(sched_all, matchup_id == live_week)
+  new_snapshot <-
+    current_odds %>%
+    mutate('snapshot_time' = format(Sys.time(), tz = 'UTC', '%Y-%m-%d %H:%M:%S'),
+           'week_progress' = sum(week_games$home_live_points + week_games$away_live_points)/
+             sum(week_games$home_proj_live + week_games$away_proj_live)) %>%
+    select(snapshot_time, as_of_week, live_week, week_progress, team_id, team, mean_wins, playoffs, last_place, champ)
+  
+  unchanged <- FALSE
+  if(!is.null(snapshots)) {
+    last_snapshot <-
+      snapshots %>%
+      filter(snapshot_time == max(snapshot_time), live_week == .env$live_week) %>%
+      arrange(team_id)
+    unchanged <-
+      nrow(last_snapshot) == nrow(new_snapshot) &&
+      isTRUE(all.equal(last_snapshot$playoffs, arrange(new_snapshot, team_id)$playoffs, tolerance = 1e-6)) &&
+      isTRUE(all.equal(last_snapshot$champ, arrange(new_snapshot, team_id)$champ, tolerance = 1e-6))
+  }
+  if(!unchanged) {
+    snapshots <- bind_rows(snapshots, new_snapshot)
+  }
+}
+if(!is.null(snapshots)) {
+  write_csv(snapshots, snapshot_file)
 }
 
 ### All-star teams (season and each week)

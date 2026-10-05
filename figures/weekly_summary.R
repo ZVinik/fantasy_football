@@ -21,6 +21,7 @@ make_weekly_summary <- function(week, season = config$season) {
   teams <- read_csv(glue('{stats_dir}/teams_{season}.csv'), show_col_types = F)
   team_points <- read_csv(glue('{stats_dir}/team_points_{season}.csv'), show_col_types = F)
   player_weeks <- read_csv(glue('{stats_dir}/player_weeks_{season}.csv'), show_col_types = F)
+  schedule <- read_csv(glue('{stats_dir}/schedule_{season}.csv'), show_col_types = F)
   historical_odds <- read_csv(glue('data/playoff_odds/historical_playoff_odds_{season}.csv'), show_col_types = F)
 
   if(!week %in% team_points$matchup_id) {
@@ -33,7 +34,7 @@ make_weekly_summary <- function(week, season = config$season) {
   }
 
   tables <-
-    list('scoreboard' = list(make_scoreboard_table(team_points, teams, week, season), 1200),
+    list('scoreboard' = list(make_scoreboard_table(team_points, teams, week, season, schedule), 1200),
          'standings' = list(make_week_standings_table(team_points, historical_odds, teams, week, season), 1600),
          'performers' = list(make_top_performers_table(player_weeks, teams, week, season), 1400))
 
