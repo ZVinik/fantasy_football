@@ -13,7 +13,11 @@ config <-
        'nsims' = 10000,
        ### Team scoring model for simulations
        'sim' = list('k_shrink' = 4,
-                    'proj_weight' = 0.5,
+                    ### Weight on ESPN projection vs. shrunk season average (as_of = completed weeks):
+                    ### ramps linearly from start (after week 1) to end (after week `ramp_weeks`), then stays flat
+                    'proj_weight_start' = 1,
+                    'proj_weight_end' = 0.2,
+                    'proj_ramp_weeks' = 10,
                     'prior_sd' = 22,
                     'prior_df' = 10))
 
