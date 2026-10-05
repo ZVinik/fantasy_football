@@ -1,0 +1,44 @@
+role,stat,category,points,unit,condition,notes
+bat,h_1b,Single,1,per_occurrence,,
+bat,h_2b,Double,2,per_occurrence,,
+bat,h_3b,Triple,3,per_occurrence,,
+bat,hr,Home Run,4,per_occurrence,,
+bat,bb,Walk,1,per_occurrence,,parser emits bb for every walk incl. intentional (matches official baseOnBalls)
+bat,ibb,Intentional Walk,0.5,per_occurrence,,confirmed with the league: an IBB is intentionally worth 1.5 total (counts as both a walk AND an intentional walk) -- bb(+1)+ibb(+0.5); only emitted on intent_walk
+bat,hbp,Hit By Pitch (batter),0.5,per_occurrence,,
+bat,rbi,Runs Batted In,1,per_occurrence,,
+bat,run,Run Scored,1,per_occurrence,,
+bat,k,Strikeout (batter),-0.5,per_occurrence,,
+bat,sb,Stolen Base,1,per_occurrence,,defensive indifference is NOT a stolen base
+bat,cs,Caught Stealing,-1,per_occurrence,,
+bat,gidp,Grounded Into Double Play,-1,per_occurrence,,includes triple play
+bat,err,Fielding Error,-1,per_occurrence,,charged to the fielder; reached-on-error does NOT credit the batter; a PITCHER's own fielding/throwing error is exempt (Layer 2 zeroes it; Layer 1 still records it to match the box score)
+bat,of_assist,Outfield Assist,1,per_occurrence,,detected via the f_assist_of credit code; not reconciled against the official box score (its assists total mixes infield and outfield)
+bat,sf,Sacrifice Fly,0.5,per_occurrence,,hitter +0.5; same as sac_bunt
+bat,sac_bunt,Sacrifice Bunt,0.5,per_occurrence,,hitter +0.5; not in scrape_mlb_boxscores.R's official-box-score formula but is how this league actually scores
+bat,cycle,Cycle,10,game_bonus,h_1b>0 & h_2b>0 & h_3b>0 & hr>0,one-time bonus when a batter completes the cycle
+pit,outs,Out Recorded,1,per_occurrence,,1 point per out (3 per inning pitched)
+pit,hits_allowed,Hit Allowed,-1,per_occurrence,,
+pit,er,Earned Run,-2,per_occurrence,,attributed via responsiblePitcher
+pit,bb_allowed,Walk Allowed,-0.5,per_occurrence,,includes intentional walks allowed
+pit,hbp_allowed,Hit Batsman,-0.5,per_occurrence,,pitcher HBP hurts the pitcher
+pit,k_pit,Strikeout (pitcher),1,per_occurrence,,
+pit,wp,Wild Pitch,-0.5,per_occurrence,,
+pit,balk,Balk,-1,per_occurrence,,
+pit,pickoff,Pickoff,1,per_occurrence,,
+pit,qs,Quality Start,5,game_bonus,outs>=18 & er<=3,
+pit,cg,Complete Game,5,game_bonus,pitcher records all of team's outs & outs>=15,see CG Rule and Yu Darvish Rule below
+pit,sho,Shutout,5,game_bonus,complete game & 0 runs allowed,
+pit,no_hitter,No-Hitter,18,game_bonus,outs>=21 & complete game & 0 hits,
+pit,perfect_game,Perfect Game,27,game_bonus,outs>=21 & CG & 0 hits & 0 bb & 0 hbp,
+pit,save,Save,3,game_stat,MLB-credited save,from box score; not a play-by-play moment
+pit,hold,Hold,2,game_stat,MLB-credited hold,from box score; not a play-by-play moment
+pit,blown_save,Blown Save,-2,game_stat,MLB-credited blown save,from box score; not a play-by-play moment
+pit,win,Win,0,game_stat,,not scored in this league
+pit,loss,Loss,0,game_stat,,not scored in this league
+pit,javier_rule,Christian Javier Rule,5,rule,relief_start & qs,relief appearance (no GS) that meets QS line (>=12 outs as relief-start & outs>=18 & er<=3) gets +5
+pit,darvish_rule_a,Yu Darvish Rule (near-CG),5,rule,outs>=27 & cg==0,>=9 IP without official CG gets +5 and is treated as a CG
+pit,darvish_rule_b,Yu Darvish Rule (shutout add),5,rule,outs>=27 & cg==0 & er==0,additional +5 on top of darvish_rule_a when 0 ER
+pit,cg_rule,Complete Game Penalty,-5,rule,outs<=21 & cg==1,short complete game (<=7 IP) loses the CG bonus: -5 and CG removed
+team,start_cap,Start Cap Penalty,NA,matchup_cap,GS by starters > start cap (8 per 7 MLB-game-days; scales up),matchup-level penalty; see bylaws; applies to team total not a single moment
+team,rp_cap,Relief Pitcher Appearance Cap Penalty,NA,matchup_cap,RP appearances > 5 per matchup,matchup-level penalty; see bylaws; applies to team total not a single moment
