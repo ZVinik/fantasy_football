@@ -10,7 +10,12 @@ config <-
        'n_playoff_teams' = 4,
        'reg_season_weeks' = 14,
        'playoff_weeks' = 15:16,
-       'nsims' = 10000)
+       'nsims' = 10000,
+       ### Team scoring model for simulations
+       'sim' = list('k_shrink' = 4,
+                    'proj_weight' = 0.5,
+                    'prior_sd' = 22,
+                    'prior_df' = 10))
 
 ### ESPN lineup slot ids (from the league's lineupSlotCounts)
 lineup_slots <-
