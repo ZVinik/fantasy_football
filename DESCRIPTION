@@ -1,0 +1,23 @@
+Package: tmtfantasyfootball
+Title: TMT Fantasy Football
+Version: 0.0.1
+Description: Data build and Shiny app for the TMT ESPN fantasy football league.
+    This file only lists the R packages the project uses, so GitHub Actions can install them.
+License: Unlimited
+Imports:
+    fs,
+    ggplot2,
+    ggsci,
+    glue,
+    gt,
+    jsonlite,
+    lubridate,
+    purrr,
+    readr,
+    rsconnect,
+    scales,
+    shiny,
+    shinycssloaders,
+    shinythemes,
+    tidyr,
+    tidyverse

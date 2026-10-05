@@ -7,7 +7,7 @@ Scrapes our public ESPN fantasy football league (ID 1938674641) to build advance
 - [x] Phase 2: playoff/season simulations
 - [x] Phase 3: Shiny app (Stats, Season Simulations, Weekly Summary, MVPs)
 - [x] Phase 4a: shinyapps.io deploy: https://noname1101.shinyapps.io/tmt_fantasy_football/
-- [ ] Phase 4b: automation (scheduled data build + redeploy in GitHub Actions)
+- [x] Phase 4b: daily refresh (Sep-Jan) in `.github/workflows/refresh.yml`: rebuild data, commit, redeploy. Needs repo secrets NAME, TOKEN, SECRET
 
 ## Running it
 ```r
