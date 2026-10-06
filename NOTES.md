@@ -39,6 +39,7 @@ League: ESPN league 1938674641 (public), 10 teams, one division, H2H PPR. 14-wee
 - **plotly drops subtitles and captions**, so explanatory text for the leverage chart is in the UI, not the plot.
 - **Windows line endings:** git checks files out with CRLF on this machine, which can break multi-line `sed`/`perl` edits. Prefer exact-text edits.
 - **`app/data` and `app/config.R` are generated copies** written by `update_data.R`, so edit `data/` and `config.R`.
+- **Re-reading our own CSVs can change column types.** `read_csv` turns ISO timestamps into datetimes, which broke appending to the saved odds snapshots (fixed 2026-10-06). When a build step reads a file it also writes, set `col_types` explicitly. Local tests can miss this if the run happens to skip the append, so test the changed-data path too.
 - **Merging to `main`** is done by the repo owner on GitHub. Work happens on a branch plus pull request.
 
 ## Possible to-dos
