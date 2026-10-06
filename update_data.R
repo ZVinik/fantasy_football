@@ -172,7 +172,13 @@ write_csv(current_odds, glue('{odds_dir}/current_odds_{params$season}.csv'))
 ### Keep each live snapshot of the odds (ESPN doesn't keep past win probabilities), so the odds-over-time chart
 ### can show movement within a week. A snapshot is skipped if nothing has changed since the last one.
 snapshot_file <- glue('{odds_dir}/live_odds_snapshots_{params$season}.csv')
-snapshots <- if(file.exists(snapshot_file)) read_csv(snapshot_file, show_col_types = F) else NULL
+### snapshot_time stays text: read_csv would otherwise turn it into a datetime that can't be combined with new rows
+snapshots <-
+  if(file.exists(snapshot_file)) {
+    read_csv(snapshot_file, col_types = cols(snapshot_time = col_character()), show_col_types = F)
+  } else {
+    NULL
+  }
 if(live_used) {
   week_games <- filter(sched_all, matchup_id == live_week)
   new_snapshot <-
