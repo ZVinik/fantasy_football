@@ -4,7 +4,7 @@ A running log of what's been built, why, and what's left. Last updated 2026-10-0
 
 ## Where things stand
 Live app: https://noname1101.shinyapps.io/tmt_fantasy_football/ (shinyapps.io account `noname1101`).
-A GitHub Actions job (`.github/workflows/refresh.yml`) rebuilds the data and redeploys every day at 9:00 UTC (5am ET), September through January. It needs the repo secrets `NAME`, `TOKEN` and `SECRET`.
+A GitHub Actions job (`.github/workflows/refresh.yml`) rebuilds the data and redeploys every day at 08:23 UTC (about 4:23am ET), September through January. It needs the repo secrets `NAME`, `TOKEN` and `SECRET`.
 
 League: ESPN league 1938674641 (public), 10 teams, one division, H2H PPR. 14-week regular season, 4-team playoff in weeks 15-16 (seeded by record, then points for). Team ids have gaps (1-5, 7-9, 11, 12), so never assume `1:10`.
 
@@ -31,7 +31,8 @@ League: ESPN league 1938674641 (public), 10 teams, one division, H2H PPR. 14-wee
 - **Leverage chart** hides teams whose matchup is nearly decided (fewer than 50 simulated wins or losses), as Luke did, so it can be sparse late in a week.
 - **Odds-over-time chart** places live snapshots between completed weeks according to how far through the week the games were.
 - **ESPN live win probability exists only for the week in progress** and has no history, which is why we save our own snapshots.
-- **Time of the daily run.** 5am ET lands after Thursday night, Sunday and Monday night games, so the data makes sense the morning after each.
+- **Time of the daily run.** Early morning ET lands after Thursday night, Sunday and Monday night games, so the data makes sense the morning after each.
+- **Schedule off the hour on purpose.** GitHub delays scheduled runs under load, most at the start of an hour; a `0 9` run once started ~7 hours late (2026-10-06). The cron is `23 8`, early and off the hour. Manual runs (Actions > Refresh > Run workflow) are never delayed.
 
 ## Gotchas
 - **dplyr data masking has bitten this project four times.** Inside `filter()`, `mutate()`, `summarise()` and `tibble()`, a data column with the same name as a function argument or an earlier-created column wins. `player_weeks` has a `week` column, and `summarise(points = sum(points), x = sum(points[...]))` reuses the new `points`. Copy arguments to a differently named variable first, and put expressions that need the original column before the one that replaces it.

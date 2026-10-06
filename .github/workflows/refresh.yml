@@ -4,8 +4,11 @@ name: Refresh
 # Needs the repo secrets NAME (shinyapps.io account name), TOKEN and SECRET.
 on:
   schedule:
-    # Daily at 09:00 UTC (5am ET) during football season, September through January
-    - cron: "0 9 * 9-12,1 *"
+    # Daily at 08:23 UTC (4:23am ET, 3:23am after daylight saving ends) during football season, September
+    # through January. Deliberately not on the hour: GitHub delays scheduled runs when it is busy, most of
+    # all at the start of an hour (a 09:00 run once started almost 7 hours late). Starting early leaves room
+    # for a delay while the data is still fresh by morning.
+    - cron: "23 8 * 9-12,1 *"
   workflow_dispatch:
 
 concurrency:
