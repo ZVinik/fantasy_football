@@ -21,7 +21,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4361370,Chris Olave,WR,6,98.7,98.7,18,2,16.45,3,WR,Brian's Best Team,NA
 16800,Davante Adams,WR,6,95.10000000000001,95.10000000000001,14,3,15.850000000000001,3,WR,Rebecca's Recurringly Rad Team,NA
 4430027,Sam LaPorta,TE,6,76.6,76.6,8,5,12.766666666666666,3,TE,Thomas 's Tenacious Team,NA
-4689936,Jake Bates,K,6,49,49,8,7,8.166666666666666,3,K,The Substation,NA
+4689936,Jake Bates,K,5,49,49,8,7,9.8,3,K,The Substation,NA
 -16007,Broncos D/ST,D/ST,6,35,35,7,2,5.833333333333333,3,D/ST,Brian's Best Team,NA
 4431611,Caleb Williams,QB,1,37.26,37.26,3,5,37.26,1,QB,Thomas 's Tenacious Team,1
 3043078,Derrick Henry,RB,1,35.3,35.3,33,7,35.3,1,RB,The Substation,1
@@ -77,7 +77,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4430878,Jaxon Smith-Njigba,WR,1,35.36,35.36,26,12,35.36,1,WR,Everything Hurts,3
 4426502,Drake London,WR,1,28.400000000000002,28.400000000000002,1,8,28.400000000000002,1,WR,Drav's Dawgs,3
 4432665,Brock Bowers,TE,1,0,27.6,13,12,27.6,1,TE,Everything Hurts,3
-4574716,Harrison Mevis,K,1,16,16,14,12,16,1,K,Everything Hurts,3
+4574716,Harrison Mevis,K,1,16,16,0,12,16,1,K,Everything Hurts,3
 -16034,Texans D/ST,D/ST,1,10,10,34,12,10,1,D/ST,Everything Hurts,3
 4426338,Bo Nix,QB,1,0,24.14,7,12,24.14,2,QB,Everything Hurts,3
 3043078,Derrick Henry,RB,1,21.9,21.9,33,7,21.9,2,RB,The Substation,3
