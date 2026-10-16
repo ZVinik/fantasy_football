@@ -49,13 +49,13 @@ matchup_id,game_id,complete,team_id,total_points,opp_id,opp_points,team,opp,pts_
 5,24,TRUE,2,89.52,12,128,Brian's Best Team,Everything Hurts,14,5,27.32,20.3,1.4,21.5,89.52000000000001,112.81273618,19.900000000000002,108.72,9
 5,25,TRUE,11,163,5,89.74,ro-ro-ro ur boat,Thomas 's Tenacious Team,5,9,24.6,73.80000000000001,21.4,29.2,163,126.74835652,32.64,166.3,2
 5,25,TRUE,5,89.74,11,163,Thomas 's Tenacious Team,ro-ro-ro ur boat,-1,6,28.939999999999998,28.700000000000003,19.8,7.300000000000001,89.74,117.09895223,8.3,92.54,8
-6,26,FALSE,9,NA,3,NA,JD,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,108.86902844,0,0,1
-6,26,FALSE,3,NA,9,NA,Rebecca's Recurringly Rad Team,JD,0,0,0,0,0,0,0,132.01044564,0,0,6
-6,27,FALSE,8,NA,1,NA,Drav's Dawgs,Hididdlyho Naberino,0,0,0,0,0,0,0,109.73467273,0,0,2
-6,27,FALSE,1,NA,8,NA,Hididdlyho Naberino,Drav's Dawgs,0,0,0,0,0,0,0,120.54894144000001,0,0,7
-6,28,FALSE,2,NA,4,NA,Brian's Best Team,Team Building Exercise,0,0,0,0,0,0,0,104.75460258,0,0,3
-6,28,FALSE,4,NA,2,NA,Team Building Exercise,Brian's Best Team,0,0,0,0,0,0,0,120.50335831,0,0,8
-6,29,FALSE,5,NA,7,NA,Thomas 's Tenacious Team,The Substation,0,0,0,0,0,0,0,70.36032113,0,0,4
-6,29,FALSE,7,NA,5,NA,The Substation,Thomas 's Tenacious Team,0,0,0,0,0,0,0,134.15372101,0,0,9
-6,30,FALSE,11,NA,12,NA,ro-ro-ro ur boat,Everything Hurts,0,0,0,0,0,0,0,138.64263242,0,0,5
-6,30,FALSE,12,NA,11,NA,Everything Hurts,ro-ro-ro ur boat,0,0,0,0,0,0,0,116.46783922,0,0,10
+6,26,FALSE,9,NA,3,NA,JD,Rebecca's Recurringly Rad Team,6,0,0,0,0,0,6,129.61577618,0,6,1
+6,26,FALSE,3,NA,9,NA,Rebecca's Recurringly Rad Team,JD,0,7,0,5.2,0,0,12.2,133.69929378,0,12.2,6
+6,27,FALSE,8,NA,1,NA,Drav's Dawgs,Hididdlyho Naberino,0,7,0,0,0,0,7,109.34058321,0,7,2
+6,27,FALSE,1,NA,8,NA,Hididdlyho Naberino,Drav's Dawgs,0,0,0,13.600000000000001,0,0,13.600000000000001,121.42976271,0,13.600000000000001,7
+6,28,FALSE,2,NA,4,NA,Brian's Best Team,Team Building Exercise,11,0,0,14.6,0,0,25.6,117.96085168,0,25.6,3
+6,28,FALSE,4,NA,2,NA,Team Building Exercise,Brian's Best Team,0,0,0,0,0,0,0,107.15835898,0,0,8
+6,29,FALSE,5,NA,7,NA,Thomas 's Tenacious Team,The Substation,0,0,0,0,0,6.4,6.4,69.79432696,0,6.4,4
+6,29,FALSE,7,NA,5,NA,The Substation,Thomas 's Tenacious Team,0,0,0,0,0,0,0,134.42236578,0,0,9
+6,30,FALSE,11,NA,12,NA,ro-ro-ro ur boat,Everything Hurts,0,0,0,0,0,0,0,136.91859882,0,0,5
+6,30,FALSE,12,NA,11,NA,Everything Hurts,ro-ro-ro ur boat,0,0,0,0,0,25.4,25.4,131.29926871,8.38,33.78,10
