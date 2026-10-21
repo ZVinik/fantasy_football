@@ -59,13 +59,13 @@ matchup_id,game_id,complete,team_id,total_points,opp_id,opp_points,team,opp,pts_
 6,29,TRUE,7,129.06,5,29.6,The Substation,Thomas 's Tenacious Team,6,12,26.96,26.1,36.2,21.8,129.06,133.09662171,46.5,154.96,4
 6,30,TRUE,11,120.74,12,128.82,ro-ro-ro ur boat,Everything Hurts,10,10,20.240000000000002,40.9,3.1,36.5,120.74000000000001,128.16635993,25.5,129.74,6
 6,30,TRUE,12,128.82,11,120.74,Everything Hurts,ro-ro-ro ur boat,-2,8,18.52,37.1,11,56.199999999999996,128.82,131.6820324,25.880000000000003,137.92,5
-7,31,FALSE,8,NA,9,NA,Drav's Dawgs,JD,0,0,0,0,0,0,0,101.2603655,0,0,1
-7,31,FALSE,9,NA,8,NA,JD,Drav's Dawgs,0,0,0,0,0,0,0,126.84799357,0,0,6
-7,32,FALSE,3,NA,2,NA,Rebecca's Recurringly Rad Team,Brian's Best Team,0,0,0,0,0,0,0,89.85907931,0,0,2
-7,32,FALSE,2,NA,3,NA,Brian's Best Team,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,91.30264561,0,0,7
-7,33,FALSE,1,NA,5,NA,Hididdlyho Naberino,Thomas 's Tenacious Team,0,0,0,0,0,0,0,91.47249866,0,0,3
-7,33,FALSE,5,NA,1,NA,Thomas 's Tenacious Team,Hididdlyho Naberino,0,0,0,0,0,0,0,79.89943119,0,0,8
-7,34,FALSE,4,NA,11,NA,Team Building Exercise,ro-ro-ro ur boat,0,0,0,0,0,0,0,92.7073527,0,0,4
-7,34,FALSE,11,NA,4,NA,ro-ro-ro ur boat,Team Building Exercise,0,0,0,0,0,0,0,98.00084291,0,0,9
-7,35,FALSE,7,NA,12,NA,The Substation,Everything Hurts,0,0,0,0,0,0,0,124.44756167,0,0,5
-7,35,FALSE,12,NA,7,NA,Everything Hurts,The Substation,0,0,0,0,0,0,0,112.73017311,0,0,10
+7,31,FALSE,8,NA,9,NA,Drav's Dawgs,JD,0,0,0,0,0,0,0,115.03687844,0,0,1
+7,31,FALSE,9,NA,8,NA,JD,Drav's Dawgs,0,0,0,0,0,0,0,126.85052207,0,0,6
+7,32,FALSE,3,NA,2,NA,Rebecca's Recurringly Rad Team,Brian's Best Team,0,0,0,0,0,0,0,89.85353233000001,0,0,2
+7,32,FALSE,2,NA,3,NA,Brian's Best Team,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,122.43174498,0,0,7
+7,33,FALSE,1,NA,5,NA,Hididdlyho Naberino,Thomas 's Tenacious Team,0,0,0,0,0,0,0,133.50854514,0,0,3
+7,33,FALSE,5,NA,1,NA,Thomas 's Tenacious Team,Hididdlyho Naberino,0,0,0,0,0,0,0,79.89132372,0,0,8
+7,34,FALSE,4,NA,11,NA,Team Building Exercise,ro-ro-ro ur boat,0,0,0,0,0,0,0,130.20405137,0,0,4
+7,34,FALSE,11,NA,4,NA,ro-ro-ro ur boat,Team Building Exercise,0,0,0,0,0,0,0,98.01995772000001,0,0,9
+7,35,FALSE,7,NA,12,NA,The Substation,Everything Hurts,0,0,0,0,0,0,0,124.44301833,0,0,5
+7,35,FALSE,12,NA,7,NA,Everything Hurts,The Substation,0,0,0,0,0,0,0,112.7136216,0,0,10
