@@ -14,7 +14,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4361370,Chris Olave,WR,7,113,113,18,2,16.142857142857142,2,WR,Brian's Best Team,NA
 4361307,Trey McBride,TE,7,103.10000000000001,103.10000000000001,22,7,14.72857142857143,2,TE,The Substation,NA
 2473037,Jason Myers,K,7,59,59,26,3,8.428571428571429,2,K,Rebecca's Recurringly Rad Team,NA
--16023,Steelers D/ST,D/ST,7,48,48,23,8,6.857142857142857,2,D/ST,Drav's Dawgs,NA
+-16023,Steelers D/ST,D/ST,6,48,48,23,8,8,2,D/ST,Drav's Dawgs,NA
 4360310,Trevor Lawrence,QB,7,114.2,114.2,30,4,16.314285714285713,3,QB,Team Building Exercise,NA
 4430737,Kyren Williams,RB,7,119,119,14,2,17,3,RB,Brian's Best Team,NA
 4242335,Jonathan Taylor,RB,7,118.5,118.5,11,7,16.928571428571427,3,RB,The Substation,NA
@@ -173,7 +173,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 16737,Mike Evans,WR,1,0,0,25,11,0,1,WR,ro-ro-ro ur boat,7
 16800,Davante Adams,WR,1,0,0,14,3,0,1,WR,Rebecca's Recurringly Rad Team,7
 15847,Travis Kelce,TE,1,0,0,12,3,0,1,TE,Rebecca's Recurringly Rad Team,7
-2473037,Jason Myers,K,1,0,0,26,3,0,1,K,Rebecca's Recurringly Rad Team,7
+17372,Chris Boswell,K,1,0,0,23,8,0,1,K,Drav's Dawgs,7
 -16034,Texans D/ST,D/ST,1,0,0,34,12,0,1,D/ST,Everything Hurts,7
 14880,Kirk Cousins,QB,1,0,0,13,12,0,2,QB,Everything Hurts,7
 3054850,Alvin Kamara,RB,1,0,0,18,1,0,2,RB,Hididdlyho Naberino,7
@@ -181,7 +181,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 2976212,Stefon Diggs,WR,1,0,0,28,8,0,2,WR,Drav's Dawgs,7
 3121422,Terry McLaurin,WR,1,0,0,28,7,0,2,WR,The Substation,7
 3040151,George Kittle,TE,1,0,0,25,4,0,2,TE,Team Building Exercise,7
-2971573,Ka'imi Fairbairn,K,1,0,0,34,9,0,2,K,JD,7
+2473037,Jason Myers,K,1,0,0,26,3,0,2,K,Rebecca's Recurringly Rad Team,7
 -16033,Ravens D/ST,D/ST,1,0,0,33,11,0,2,D/ST,ro-ro-ro ur boat,7
 2577417,Dak Prescott,QB,1,0,0,6,8,0,3,QB,Drav's Dawgs,7
 3916148,Tony Pollard,RB,1,0,0,10,8,0,3,RB,Drav's Dawgs,7
@@ -189,5 +189,5 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 3126486,Deebo Samuel Sr.,WR,1,0,0,25,5,0,3,WR,Thomas 's Tenacious Team,7
 3128429,Courtland Sutton,WR,1,0,0,7,12,0,3,WR,Everything Hurts,7
 3116365,Mark Andrews,TE,1,0,0,33,3,0,3,TE,Rebecca's Recurringly Rad Team,7
-2985659,Wil Lutz,K,1,0,0,7,8,0,3,K,Drav's Dawgs,7
+2971573,Ka'imi Fairbairn,K,1,0,0,34,9,0,3,K,JD,7
 -16029,Panthers D/ST,D/ST,1,0,0,29,7,0,3,D/ST,The Substation,7
