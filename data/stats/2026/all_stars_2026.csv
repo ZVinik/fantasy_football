@@ -5,7 +5,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4430878,Jaxon Smith-Njigba,WR,8,196.16,196.16,26,12,24.52,1,WR,Everything Hurts,NA
 4241389,CeeDee Lamb,WR,8,155.5,155.5,6,11,19.4375,1,WR,ro-ro-ro ur boat,NA
 4361307,Trey McBride,TE,8,130.20000000000002,130.20000000000002,22,7,16.275000000000002,1,TE,The Substation,NA
-2971573,Ka'imi Fairbairn,K,8,75,75,34,9,9.375,1,K,JD,NA
+2971573,Ka'imi Fairbairn,K,7,75,75,34,9,10.714285714285714,1,K,JD,NA
 -16026,Seahawks D/ST,D/ST,7,57,57,26,11,8.142857142857142,1,D/ST,ro-ro-ro ur boat,NA
 4361741,Brock Purdy,QB,8,12.02,146.02,25,3,18.2525,2,QB,Rebecca's Recurringly Rad Team,NA
 4430807,Bijan Robinson,RB,8,145.7,145.7,1,5,18.2125,2,RB,Thomas 's Tenacious Team,NA
@@ -213,5 +213,5 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 3126486,Deebo Samuel Sr.,WR,1,0,0,25,5,0,3,WR,Thomas 's Tenacious Team,8
 3915416,DJ Moore,WR,1,0,0,2,2,0,3,WR,Brian's Best Team,8
 3046439,Hunter Henry,TE,1,0,0,17,4,0,3,TE,Team Building Exercise,8
-2971573,Ka'imi Fairbairn,K,1,0,0,34,9,0,3,K,JD,8
+3055899,Harrison Butker,K,1,0,0,12,11,0,3,K,ro-ro-ro ur boat,8
 -16026,Seahawks D/ST,D/ST,1,0,0,26,11,0,3,D/ST,ro-ro-ro ur boat,8
