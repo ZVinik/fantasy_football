@@ -69,13 +69,13 @@ matchup_id,game_id,complete,team_id,total_points,opp_id,opp_points,team,opp,pts_
 7,34,TRUE,11,120.48,4,106.82,ro-ro-ro ur boat,Team Building Exercise,-3,3,28.88,60.7,4,26.9,120.48,116.56321756,16.96,120.48,4
 7,35,TRUE,7,115.62,12,117,The Substation,Everything Hurts,-3,8,13.82,34.9,27.1,34.8,115.62,125.04112442,34.6,123.22,7
 7,35,TRUE,12,117,7,115.62,Everything Hurts,The Substation,0,1,20.4,36.5,13.3,45.8,117,129.54929964,51.58,141.88,6
-8,36,FALSE,9,NA,2,NA,JD,Brian's Best Team,0,0,0,0,0,0,0,135.47632812,0,0,1
-8,36,FALSE,2,NA,9,NA,Brian's Best Team,JD,0,0,0,0,0,0,0,115.09004751,0,0,6
-8,37,FALSE,5,NA,8,NA,Thomas 's Tenacious Team,Drav's Dawgs,0,0,0,0,0,0,0,100.94573729,0,0,2
-8,37,FALSE,8,NA,5,NA,Drav's Dawgs,Thomas 's Tenacious Team,0,0,0,0,0,0,0,125.1888241,0,0,7
-8,38,FALSE,11,NA,3,NA,ro-ro-ro ur boat,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,124.63569918,0,0,3
-8,38,FALSE,3,NA,11,NA,Rebecca's Recurringly Rad Team,ro-ro-ro ur boat,0,0,0,0,0,0,0,126.94660246,0,0,8
-8,39,FALSE,12,NA,1,NA,Everything Hurts,Hididdlyho Naberino,0,0,0,0,0,0,0,105.19233732000001,0,0,4
-8,39,FALSE,1,NA,12,NA,Hididdlyho Naberino,Everything Hurts,0,0,0,0,0,0,0,112.86695836,0,0,9
-8,40,FALSE,7,NA,4,NA,The Substation,Team Building Exercise,0,0,0,0,0,0,0,134.48212487,0,0,5
-8,40,FALSE,4,NA,7,NA,Team Building Exercise,The Substation,0,0,0,0,0,0,0,123.23381416,0,0,10
+8,36,FALSE,9,NA,2,NA,JD,Brian's Best Team,0,0,0,0,0,9.6,9.6,135.48196329,0,9.6,1
+8,36,FALSE,2,NA,9,NA,Brian's Best Team,JD,0,0,0,0,0,0,0,114.78505828,0,0,6
+8,37,FALSE,5,NA,8,NA,Thomas 's Tenacious Team,Drav's Dawgs,0,0,0,0,0,0,0,114.51621032,10.36,10.36,2
+8,37,FALSE,8,NA,5,NA,Drav's Dawgs,Thomas 's Tenacious Team,0,0,0,0,17.3,0,17.3,125.09406733,0,17.3,7
+8,38,FALSE,11,NA,3,NA,ro-ro-ro ur boat,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,138.81964475,21.52,21.52,3
+8,38,FALSE,3,NA,11,NA,Rebecca's Recurringly Rad Team,ro-ro-ro ur boat,0,0,0,0,0,17.3,17.3,127.17433748,0,17.3,8
+8,39,FALSE,12,NA,1,NA,Everything Hurts,Hididdlyho Naberino,0,0,0,0,0,20.9,20.9,126.45431475,0,20.9,4
+8,39,FALSE,1,NA,12,NA,Hididdlyho Naberino,Everything Hurts,0,0,0,0,0,0,0,124.46120339000001,0,0,9
+8,40,FALSE,7,NA,4,NA,The Substation,Team Building Exercise,0,0,0,24.9,0,11.8,36.7,134.74794427,0,36.7,5
+8,40,FALSE,4,NA,7,NA,Team Building Exercise,The Substation,0,0,0,23.2,0,0,23.2,123.23401231999999,0,23.2,10
