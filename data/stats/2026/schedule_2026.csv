@@ -34,8 +34,13 @@ matchup_id,game_id,home_team_id,home_total_points,away_team_id,away_total_points
 7,33,1,106.08,5,105.92,HOME,NA,NA,NA,NA,NA,NA,TRUE,Hididdlyho Naberino,Thomas 's Tenacious Team
 7,34,4,106.82,11,120.48,AWAY,NA,NA,NA,NA,NA,NA,TRUE,Team Building Exercise,ro-ro-ro ur boat
 7,35,7,115.62,12,117,AWAY,NA,NA,NA,NA,NA,NA,TRUE,The Substation,Everything Hurts
-8,36,9,0,2,0,UNDECIDED,0,1,104.46,105.88,104.46,105.88,FALSE,JD,Brian's Best Team
-8,37,5,0,8,0,UNDECIDED,0,1,74.34,118.2,74.34,118.2,FALSE,Thomas 's Tenacious Team,Drav's Dawgs
-8,38,11,0,3,0,UNDECIDED,0.35,0.65,121.88,108.36,127.68475411,132.57830384,FALSE,ro-ro-ro ur boat,Rebecca's Recurringly Rad Team
-8,39,12,0,1,0,UNDECIDED,0.99,0.01,158.78,90.68,180.84141325,90.68,FALSE,Everything Hurts,Hididdlyho Naberino
-8,40,7,0,4,0,UNDECIDED,1,0,164.1,105.1,164.1,105.1,FALSE,The Substation,Team Building Exercise
+8,36,9,104.46,2,105.88,AWAY,NA,NA,NA,NA,NA,NA,TRUE,JD,Brian's Best Team
+8,37,5,74.34,8,118.2,AWAY,NA,NA,NA,NA,NA,NA,TRUE,Thomas 's Tenacious Team,Drav's Dawgs
+8,38,11,122.88,3,138.26,AWAY,NA,NA,NA,NA,NA,NA,TRUE,ro-ro-ro ur boat,Rebecca's Recurringly Rad Team
+8,39,12,182.58,1,90.68,HOME,NA,NA,NA,NA,NA,NA,TRUE,Everything Hurts,Hididdlyho Naberino
+8,40,7,164.1,4,105.1,HOME,NA,NA,NA,NA,NA,NA,TRUE,The Substation,Team Building Exercise
+9,41,5,0,9,0,UNDECIDED,0.38,0.62,0,0,100.20144838,123.10640955,FALSE,Thomas 's Tenacious Team,JD
+9,42,2,0,11,0,UNDECIDED,0.52,0.48,0,0,119.25189085,116.10347662,FALSE,Brian's Best Team,ro-ro-ro ur boat
+9,43,8,0,12,0,UNDECIDED,0.35,0.65,0,0,98.37944868,124.78637046,FALSE,Drav's Dawgs,Everything Hurts
+9,44,3,0,7,0,UNDECIDED,0.5,0.5,0,0,126.96021674,127.65281182,FALSE,Rebecca's Recurringly Rad Team,The Substation
+9,45,1,0,4,0,UNDECIDED,0.4,0.6,0,0,114.85711718,134.90149078,FALSE,Hididdlyho Naberino,Team Building Exercise
