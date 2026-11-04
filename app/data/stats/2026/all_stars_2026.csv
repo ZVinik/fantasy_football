@@ -5,7 +5,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4430878,Jaxon Smith-Njigba,WR,9,219.96,219.96,26,12,24.44,1,WR,Everything Hurts,NA
 4241389,CeeDee Lamb,WR,9,168.29999999999998,168.29999999999998,6,11,18.7,1,WR,ro-ro-ro ur boat,NA
 4361307,Trey McBride,TE,9,150.4,150.4,22,7,16.711111111111112,1,TE,The Substation,NA
-2971573,Ka'imi Fairbairn,K,7,75,75,34,9,10.714285714285714,1,K,JD,NA
+2971573,Ka'imi Fairbairn,K,8,75,75,34,8,9.375,1,K,Drav's Dawgs,NA
 -16023,Steelers D/ST,D/ST,8,64,64,23,4,8,1,D/ST,Team Building Exercise,NA
 3915511,Joe Burrow,QB,9,169.6,169.6,4,11,18.844444444444445,2,QB,ro-ro-ro ur boat,NA
 4430807,Bijan Robinson,RB,9,153.3,153.3,1,5,17.033333333333335,2,RB,Thomas 's Tenacious Team,NA
@@ -221,7 +221,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 16737,Mike Evans,WR,1,0,0,25,11,0,1,WR,ro-ro-ro ur boat,9
 16800,Davante Adams,WR,1,0,0,14,3,0,1,WR,Rebecca's Recurringly Rad Team,9
 15847,Travis Kelce,TE,1,0,0,12,3,0,1,TE,Rebecca's Recurringly Rad Team,9
-17372,Chris Boswell,K,1,0,0,23,8,0,1,K,Drav's Dawgs,9
+2473037,Jason Myers,K,1,0,0,26,3,0,1,K,Rebecca's Recurringly Rad Team,9
 -16030,Jaguars D/ST,D/ST,1,0,0,30,7,0,1,D/ST,The Substation,9
 14880,Kirk Cousins,QB,1,0,0,13,12,0,2,QB,Everything Hurts,9
 3054850,Alvin Kamara,RB,1,0,0,18,1,0,2,RB,Hididdlyho Naberino,9
@@ -229,7 +229,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 2976212,Stefon Diggs,WR,1,0,0,28,8,0,2,WR,Drav's Dawgs,9
 3116165,Chris Godwin Jr.,WR,1,0,0,27,9,0,2,WR,JD,9
 3040151,George Kittle,TE,1,0,0,25,4,0,2,TE,Team Building Exercise,9
-2473037,Jason Myers,K,1,0,0,26,3,0,2,K,Rebecca's Recurringly Rad Team,9
+2971573,Ka'imi Fairbairn,K,1,0,0,34,8,0,2,K,Drav's Dawgs,9
 -16028,Commanders D/ST,D/ST,1,0,0,28,12,0,2,D/ST,Everything Hurts,9
 15864,Geno Smith,QB,1,0,0,20,7,0,3,QB,The Substation,9
 3916148,Tony Pollard,RB,1,0,0,10,8,0,3,RB,Drav's Dawgs,9
