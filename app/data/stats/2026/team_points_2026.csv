@@ -79,13 +79,13 @@ matchup_id,game_id,complete,team_id,total_points,opp_id,opp_points,team,opp,pts_
 8,39,TRUE,1,90.68,12,182.58,Hididdlyho Naberino,Everything Hurts,11,0,14.98,11.600000000000001,18.400000000000002,34.7,90.68,126.86618552,0,90.68,9
 8,40,TRUE,7,164.1,4,105.1,The Substation,Team Building Exercise,21,10,18,45.6,20.2,49.3,164.1,134.46998028,26.8,184.2,2
 8,40,TRUE,4,105.1,7,164.1,Team Building Exercise,The Substation,16,1,19.4,30.1,6,32.6,105.1,119.25203844,30.299999999999997,117.7,7
-9,41,FALSE,5,NA,9,NA,Thomas 's Tenacious Team,JD,0,0,0,0,0,0,0,100.12885869,0,0,1
-9,41,FALSE,9,NA,5,NA,JD,Thomas 's Tenacious Team,0,0,0,0,0,0,0,122.56282328,0,0,6
-9,42,FALSE,2,NA,11,NA,Brian's Best Team,ro-ro-ro ur boat,0,0,0,0,0,0,0,119.18188301,0,0,2
-9,42,FALSE,11,NA,2,NA,ro-ro-ro ur boat,Brian's Best Team,0,0,0,0,0,0,0,115.92446235,0,0,7
-9,43,FALSE,8,NA,12,NA,Drav's Dawgs,Everything Hurts,0,0,0,0,0,0,0,122.51503464,0,0,3
-9,43,FALSE,12,NA,8,NA,Everything Hurts,Drav's Dawgs,0,0,0,0,0,0,0,124.72238443,0,0,8
-9,44,FALSE,3,NA,7,NA,Rebecca's Recurringly Rad Team,The Substation,0,0,0,0,0,0,0,135.39379556,0,0,4
-9,44,FALSE,7,NA,3,NA,The Substation,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,128.21056518,0,0,9
-9,45,FALSE,1,NA,4,NA,Hididdlyho Naberino,Team Building Exercise,0,0,0,0,0,0,0,114.868253,0,0,5
-9,45,FALSE,4,NA,1,NA,Team Building Exercise,Hididdlyho Naberino,0,0,0,0,0,0,0,134.92030207,0,0,10
+9,41,FALSE,5,NA,9,NA,Thomas 's Tenacious Team,JD,0,0,0,0,0,0,0,100.56636618,0,0,1
+9,41,FALSE,9,NA,5,NA,JD,Thomas 's Tenacious Team,0,0,0,0,0,0,0,122.29729907,0,0,6
+9,42,FALSE,2,NA,11,NA,Brian's Best Team,ro-ro-ro ur boat,0,0,0,0,0,0,0,119.20748787,0,0,2
+9,42,FALSE,11,NA,2,NA,ro-ro-ro ur boat,Brian's Best Team,0,0,0,0,0,0,0,127.41986738,0,0,7
+9,43,FALSE,8,NA,12,NA,Drav's Dawgs,Everything Hurts,0,0,0,0,0,0,0,123.91493390000001,0,0,3
+9,43,FALSE,12,NA,8,NA,Everything Hurts,Drav's Dawgs,0,0,0,0,0,0,0,124.32615150000001,0,0,8
+9,44,FALSE,3,NA,7,NA,Rebecca's Recurringly Rad Team,The Substation,0,0,0,0,0,0,0,138.22799424,0,0,4
+9,44,FALSE,7,NA,3,NA,The Substation,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,128.21069076,0,0,9
+9,45,FALSE,1,NA,4,NA,Hididdlyho Naberino,Team Building Exercise,0,0,0,0,0,0,0,128.23313301,0,0,5
+9,45,FALSE,4,NA,1,NA,Team Building Exercise,Hididdlyho Naberino,0,0,0,0,0,0,0,142.4830571,0,0,10

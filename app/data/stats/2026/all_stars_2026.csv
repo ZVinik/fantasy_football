@@ -222,7 +222,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 16800,Davante Adams,WR,1,0,0,14,3,0,1,WR,Rebecca's Recurringly Rad Team,9
 15847,Travis Kelce,TE,1,0,0,12,3,0,1,TE,Rebecca's Recurringly Rad Team,9
 2473037,Jason Myers,K,1,0,0,26,3,0,1,K,Rebecca's Recurringly Rad Team,9
--16030,Jaguars D/ST,D/ST,1,0,0,30,7,0,1,D/ST,The Substation,9
+-16034,Texans D/ST,D/ST,1,0,0,34,1,0,1,D/ST,Hididdlyho Naberino,9
 14880,Kirk Cousins,QB,1,0,0,13,12,0,2,QB,Everything Hurts,9
 3054850,Alvin Kamara,RB,1,0,0,18,1,0,2,RB,Hididdlyho Naberino,9
 3117251,Christian McCaffrey,RB,1,0,0,25,4,0,2,RB,Team Building Exercise,9
@@ -230,12 +230,12 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 3116165,Chris Godwin Jr.,WR,1,0,0,27,9,0,2,WR,JD,9
 3040151,George Kittle,TE,1,0,0,25,4,0,2,TE,Team Building Exercise,9
 2971573,Ka'imi Fairbairn,K,1,0,0,34,8,0,2,K,Drav's Dawgs,9
--16028,Commanders D/ST,D/ST,1,0,0,28,12,0,2,D/ST,Everything Hurts,9
+-16030,Jaguars D/ST,D/ST,1,0,0,30,7,0,2,D/ST,The Substation,9
 15864,Geno Smith,QB,1,0,0,20,7,0,3,QB,The Substation,9
 3916148,Tony Pollard,RB,1,0,0,10,8,0,3,RB,Drav's Dawgs,9
 3929630,Saquon Barkley,RB,1,0,0,21,2,0,3,RB,Brian's Best Team,9
 3126486,Deebo Samuel Sr.,WR,1,0,0,25,5,0,3,WR,Thomas 's Tenacious Team,9
 3915416,DJ Moore,WR,1,0,0,2,2,0,3,WR,Brian's Best Team,9
-3046439,Hunter Henry,TE,1,0,0,17,4,0,3,TE,Team Building Exercise,9
+3116365,Mark Andrews,TE,1,0,0,33,3,0,3,TE,Rebecca's Recurringly Rad Team,9
 3055899,Harrison Butker,K,1,0,0,12,11,0,3,K,ro-ro-ro ur boat,9
--16026,Seahawks D/ST,D/ST,1,0,0,26,11,0,3,D/ST,ro-ro-ro ur boat,9
+-16028,Commanders D/ST,D/ST,1,0,0,28,12,0,3,D/ST,Everything Hurts,9
