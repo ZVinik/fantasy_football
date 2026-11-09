@@ -1,28 +1,28 @@
 player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,tier,slot,team,week
-3918298,Josh Allen,QB,9,187.82,187.82,2,3,20.86888888888889,1,QB,Rebecca's Recurringly Rad Team,NA
-4429795,Jahmyr Gibbs,RB,9,195.8,195.8,8,8,21.755555555555556,1,RB,Drav's Dawgs,NA
-4430807,Bijan Robinson,RB,9,160.2,160.2,1,5,17.799999999999997,1,RB,Thomas 's Tenacious Team,NA
-4430878,Jaxon Smith-Njigba,WR,9,219.96,219.96,26,12,24.44,1,WR,Everything Hurts,NA
-4241389,CeeDee Lamb,WR,9,168.29999999999998,168.29999999999998,6,11,18.7,1,WR,ro-ro-ro ur boat,NA
-4361307,Trey McBride,TE,9,150.4,150.4,22,7,16.711111111111112,1,TE,The Substation,NA
-4686361,Cam Little,K,9,79,79,30,11,8.777777777777779,1,K,ro-ro-ro ur boat,NA
--16023,Steelers D/ST,D/ST,8,64,64,23,4,8,1,D/ST,Team Building Exercise,NA
-3915511,Joe Burrow,QB,9,184.02,184.02,4,11,20.44666666666667,2,QB,ro-ro-ro ur boat,NA
-4567048,Kenneth Walker III,RB,9,160.1,160.1,12,9,17.788888888888888,2,RB,JD,NA
-4259545,D'Andre Swift,RB,9,150.7,150.7,3,3,16.744444444444444,2,RB,Rebecca's Recurringly Rad Team,NA
-4248528,Christian Watson,WR,9,114.1,146.8,9,3,16.311111111111114,2,WR,Rebecca's Recurringly Rad Team,NA
-4362628,Ja'Marr Chase,WR,9,144.5,144.5,4,1,16.055555555555557,2,WR,Hididdlyho Naberino,NA
-4432665,Brock Bowers,TE,9,96.10000000000001,123.7,13,12,13.744444444444445,2,TE,Everything Hurts,NA
-2971573,Ka'imi Fairbairn,K,8,75,75,34,8,9.375,2,K,Drav's Dawgs,NA
--16026,Seahawks D/ST,D/ST,8,58,58,26,11,7.25,2,D/ST,ro-ro-ro ur boat,NA
-4431452,Drake Maye,QB,9,160.92,160.92,17,9,17.88,3,QB,JD,NA
-4430737,Kyren Williams,RB,9,150,150,14,2,16.666666666666668,3,RB,Brian's Best Team,NA
-4242335,Jonathan Taylor,RB,9,144.20000000000002,144.20000000000002,11,7,16.022222222222226,3,RB,The Substation,NA
-4239993,Tee Higgins,WR,9,128.3,142.8,4,7,15.866666666666667,3,WR,The Substation,NA
-4374302,Amon-Ra St. Brown,WR,9,141,141,8,2,15.666666666666666,3,WR,Brian's Best Team,NA
-4361050,Isaiah Likely,TE,9,23.9,112.5,19,7,12.5,3,TE,The Substation,NA
-3953687,Brandon Aubrey,K,9,71,71,6,2,7.888888888888889,3,K,Brian's Best Team,NA
--16007,Broncos D/ST,D/ST,9,50,50,7,2,5.555555555555555,3,D/ST,Brian's Best Team,NA
+3915511,Joe Burrow,QB,9,199.14,199.14,4,11,22.126666666666665,1,QB,ro-ro-ro ur boat,NA
+4429795,Jahmyr Gibbs,RB,9,209.20000000000002,209.20000000000002,8,8,23.244444444444447,1,RB,Drav's Dawgs,NA
+4567048,Kenneth Walker III,RB,9,196.4,196.4,12,9,21.822222222222223,1,RB,JD,NA
+4430878,Jaxon Smith-Njigba,WR,9,232.06,232.06,26,12,25.784444444444446,1,WR,Everything Hurts,NA
+4241389,CeeDee Lamb,WR,9,201.79999999999998,201.79999999999998,6,11,22.42222222222222,1,WR,ro-ro-ro ur boat,NA
+4361307,Trey McBride,TE,9,162.8,162.8,22,7,18.08888888888889,1,TE,The Substation,NA
+2971573,Ka'imi Fairbairn,K,8,92,92,34,8,11.5,1,K,Drav's Dawgs,NA
+-16026,Seahawks D/ST,D/ST,8,68,68,26,11,8.5,1,D/ST,ro-ro-ro ur boat,NA
+3918298,Josh Allen,QB,9,187.82,187.82,2,3,20.86888888888889,2,QB,Rebecca's Recurringly Rad Team,NA
+4430807,Bijan Robinson,RB,9,180,180,1,5,20,2,RB,Thomas 's Tenacious Team,NA
+3117251,Christian McCaffrey,RB,9,166.70000000000002,166.70000000000002,25,4,18.522222222222226,2,RB,Team Building Exercise,NA
+4248528,Christian Watson,WR,9,144.2,176.9,9,3,19.655555555555555,2,WR,Rebecca's Recurringly Rad Team,NA
+4426515,Puka Nacua,WR,9,173.6,173.6,14,3,19.288888888888888,2,WR,Rebecca's Recurringly Rad Team,NA
+4432665,Brock Bowers,TE,9,118.4,146,13,12,16.22222222222222,2,TE,Everything Hurts,NA
+3953687,Brandon Aubrey,K,9,80,80,6,2,8.88888888888889,2,K,Brian's Best Team,NA
+-16023,Steelers D/ST,D/ST,8,64,64,23,4,8,2,D/ST,Team Building Exercise,NA
+4431452,Drake Maye,QB,9,179.18,179.18,17,9,19.90888888888889,3,QB,JD,NA
+4361579,Javonte Williams,RB,9,159.6,159.6,6,11,17.733333333333334,3,RB,ro-ro-ro ur boat,NA
+4430737,Kyren Williams,RB,9,159.1,159.1,14,2,17.677777777777777,3,RB,Brian's Best Team,NA
+4701936,Matthew Golden,WR,9,85.60000000000001,163.9,9,12,18.211111111111112,3,WR,Everything Hurts,NA
+4239993,Tee Higgins,WR,9,145.3,159.8,4,7,17.755555555555556,3,WR,The Substation,NA
+4361050,Isaiah Likely,TE,9,23.9,128.8,19,7,14.311111111111112,3,TE,The Substation,NA
+4686361,Cam Little,K,9,79,79,30,11,8.777777777777779,3,K,ro-ro-ro ur boat,NA
+-16007,Broncos D/ST,D/ST,9,56,56,7,2,6.222222222222222,3,D/ST,Brian's Best Team,NA
 4431611,Caleb Williams,QB,1,37.26,37.26,3,5,37.26,1,QB,Thomas 's Tenacious Team,1
 3043078,Derrick Henry,RB,1,35.3,35.3,33,7,35.3,1,RB,The Substation,1
 4567048,Kenneth Walker III,RB,1,34.1,34.1,12,9,34.1,1,RB,JD,1
@@ -215,27 +215,27 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4361307,Trey McBride,TE,1,20.2,20.2,22,7,20.2,3,TE,The Substation,8
 3953687,Brandon Aubrey,K,1,12,12,6,2,12,3,K,Brian's Best Team,8
 -16028,Commanders D/ST,D/ST,1,14,14,28,12,14,3,D/ST,Everything Hurts,8
-3915511,Joe Burrow,QB,1,14.42,14.42,4,11,14.42,1,QB,ro-ro-ro ur boat,9
-4882093,Bhayshul Tuten,RB,1,8.9,8.9,30,12,8.9,1,RB,Everything Hurts,9
-4430807,Bijan Robinson,RB,1,6.9,6.9,1,5,6.9,1,RB,Thomas 's Tenacious Team,9
-4362628,Ja'Marr Chase,WR,1,16.3,16.3,4,1,16.3,1,WR,Hididdlyho Naberino,9
-4432620,Parker Washington,WR,1,0,14.100000000000001,30,1,14.100000000000001,1,WR,Hididdlyho Naberino,9
-3116365,Mark Andrews,TE,1,0,3.9000000000000004,33,3,3.9000000000000004,1,TE,Rebecca's Recurringly Rad Team,9
-4686361,Cam Little,K,1,17,17,30,11,17,1,K,ro-ro-ro ur boat,9
--16030,Jaguars D/ST,D/ST,1,12,12,30,7,12,1,D/ST,The Substation,9
-4360310,Trevor Lawrence,QB,1,13.58,13.58,30,4,13.58,2,QB,Team Building Exercise,9
-3043078,Derrick Henry,RB,1,5.58,5.58,33,7,5.58,2,RB,The Substation,9
-4362238,Chase Brown,RB,1,3.7,3.7,4,3,3.7,2,RB,Rebecca's Recurringly Rad Team,9
-3916433,Jakobi Meyers,WR,1,0,10.5,30,2,10.5,2,WR,Brian's Best Team,9
-4429615,Zay Flowers,WR,1,5.300000000000001,5.300000000000001,33,9,5.300000000000001,2,WR,JD,9
-4360248,Kyle Pitts Sr.,TE,1,1.8,1.8,1,1,1.8,2,TE,Hididdlyho Naberino,9
-2473037,Jason Myers,K,1,0,0,26,3,0,2,K,Rebecca's Recurringly Rad Team,9
--16004,Bengals D/ST,D/ST,1,6,6,4,5,6,2,D/ST,Thomas 's Tenacious Team,9
-12483,Matthew Stafford,QB,1,0,0,14,2,0,3,QB,Brian's Best Team,9
-3042519,Aaron Jones Sr.,RB,1,0,0,16,8,0,3,RB,Drav's Dawgs,9
-3054850,Alvin Kamara,RB,1,0,0,18,1,0,3,RB,Hididdlyho Naberino,9
-4239993,Tee Higgins,WR,1,3.2,3.2,4,7,3.2,3,WR,The Substation,9
-4426502,Drake London,WR,1,2.5,2.5,1,8,2.5,3,WR,Drav's Dawgs,9
-15847,Travis Kelce,TE,1,0,0,12,3,0,3,TE,Rebecca's Recurringly Rad Team,9
-2971573,Ka'imi Fairbairn,K,1,0,0,34,8,0,3,K,Drav's Dawgs,9
--16034,Texans D/ST,D/ST,1,0,0,34,1,0,3,D/ST,Hididdlyho Naberino,9
+4036378,Jordan Love,QB,1,0,36.18,9,11,36.18,1,QB,ro-ro-ro ur boat,9
+4567048,Kenneth Walker III,RB,1,36.3,36.3,12,9,36.3,1,RB,JD,9
+4596448,Bucky Irving,RB,1,28.5,28.5,27,9,28.5,1,RB,JD,9
+4426515,Puka Nacua,WR,1,35,35,14,3,35,1,WR,Rebecca's Recurringly Rad Team,9
+4241389,CeeDee Lamb,WR,1,33.5,33.5,6,11,33.5,1,WR,ro-ro-ro ur boat,9
+4432665,Brock Bowers,TE,1,22.3,22.3,13,12,22.3,1,TE,Everything Hurts,9
+2971573,Ka'imi Fairbairn,K,1,17,17,34,8,17,1,K,Drav's Dawgs,9
+-16003,Bears D/ST,D/ST,1,13,13,3,4,13,1,D/ST,Team Building Exercise,9
+3915511,Joe Burrow,QB,1,29.54,29.54,4,11,29.54,2,QB,ro-ro-ro ur boat,9
+4430807,Bijan Robinson,RB,1,26.7,26.7,1,5,26.7,2,RB,Thomas 's Tenacious Team,9
+3117251,Christian McCaffrey,RB,1,22.700000000000003,22.700000000000003,25,4,22.700000000000003,2,RB,Team Building Exercise,9
+4701936,Matthew Golden,WR,1,32.400000000000006,32.400000000000006,9,12,32.400000000000006,2,WR,Everything Hurts,9
+4362628,Ja'Marr Chase,WR,1,31.5,31.5,4,1,31.5,2,WR,Hididdlyho Naberino,9
+15847,Travis Kelce,TE,1,17.3,17.3,12,3,17.3,2,TE,Rebecca's Recurringly Rad Team,9
+4686361,Cam Little,K,1,17,17,30,11,17,2,K,ro-ro-ro ur boat,9
+-16034,Texans D/ST,D/ST,1,12,12,34,1,12,2,D/ST,Hididdlyho Naberino,9
+4361741,Brock Purdy,QB,1,25.28,25.28,25,3,25.28,3,QB,Rebecca's Recurringly Rad Team,9
+4361579,Javonte Williams,RB,1,22.400000000000002,22.400000000000002,6,11,22.400000000000002,3,RB,ro-ro-ro ur boat,9
+4702555,Jonah Coleman,RB,1,18.8,18.8,7,2,18.8,3,RB,Brian's Best Team,9
+4248528,Christian Watson,WR,1,30.1,30.1,9,3,30.1,3,WR,Rebecca's Recurringly Rad Team,9
+4685278,Luther Burden III,WR,1,20.700000000000003,20.700000000000003,3,12,20.700000000000003,3,WR,Everything Hurts,9
+4361050,Isaiah Likely,TE,1,0,16.3,19,7,16.3,3,TE,The Substation,9
+4571557,Spencer Shrader,K,1,16,16,11,4,16,3,K,Team Building Exercise,9
+-16030,Jaguars D/ST,D/ST,1,12,12,30,7,12,3,D/ST,The Substation,9
