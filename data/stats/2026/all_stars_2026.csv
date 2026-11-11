@@ -199,7 +199,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4432665,Brock Bowers,TE,1,28.200000000000003,28.200000000000003,13,12,28.200000000000003,1,TE,Everything Hurts,8
 3917232,Tyler Bass,K,1,16,16,2,9,16,1,K,JD,8
 -16030,Jaguars D/ST,D/ST,1,21,21,30,7,21,1,D/ST,The Substation,8
-14880,Kirk Cousins,QB,1,28.18,28.18,13,12,28.18,2,QB,Everything Hurts,8
+14880,Kirk Cousins,QB,1,28.18,28.18,16,12,28.18,2,QB,Everything Hurts,8
 4259545,D'Andre Swift,RB,1,27.9,27.9,3,3,27.9,2,RB,Rebecca's Recurringly Rad Team,8
 4241416,Chuba Hubbard,RB,1,24.9,24.9,29,7,24.9,2,RB,The Substation,8
 4360761,Michael Wilson,WR,1,0,26.8,22,7,26.8,2,WR,The Substation,8
@@ -240,24 +240,24 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4571557,Spencer Shrader,K,1,16,16,11,4,16,3,K,Team Building Exercise,9
 -16030,Jaguars D/ST,D/ST,1,12,12,30,7,12,3,D/ST,The Substation,9
 12483,Matthew Stafford,QB,1,0,0,14,2,0,1,QB,Brian's Best Team,10
-3042519,Aaron Jones Sr.,RB,1,0,0,16,8,0,1,RB,Drav's Dawgs,10
 3043078,Derrick Henry,RB,1,0,0,33,7,0,1,RB,The Substation,10
+3054850,Alvin Kamara,RB,1,0,0,18,1,0,1,RB,Hididdlyho Naberino,10
 16737,Mike Evans,WR,1,0,0,25,11,0,1,WR,ro-ro-ro ur boat,10
 16800,Davante Adams,WR,1,0,0,14,3,0,1,WR,Rebecca's Recurringly Rad Team,10
 15847,Travis Kelce,TE,1,0,0,12,3,0,1,TE,Rebecca's Recurringly Rad Team,10
 2473037,Jason Myers,K,1,0,0,26,3,0,1,K,Rebecca's Recurringly Rad Team,10
 -16034,Texans D/ST,D/ST,1,0,0,34,1,0,1,D/ST,Hididdlyho Naberino,10
-14880,Kirk Cousins,QB,1,0,0,13,12,0,2,QB,Everything Hurts,10
-3054850,Alvin Kamara,RB,1,0,0,18,1,0,2,RB,Hididdlyho Naberino,10
+14880,Kirk Cousins,QB,1,0,0,16,12,0,2,QB,Everything Hurts,10
 3117251,Christian McCaffrey,RB,1,0,0,25,4,0,2,RB,Team Building Exercise,10
+3916148,Tony Pollard,RB,1,0,0,10,8,0,2,RB,Drav's Dawgs,10
 2976212,Stefon Diggs,WR,1,0,0,28,8,0,2,WR,Drav's Dawgs,10
 3116165,Chris Godwin Jr.,WR,1,0,0,27,9,0,2,WR,JD,10
 3040151,George Kittle,TE,1,0,0,25,4,0,2,TE,Team Building Exercise,10
 2971573,Ka'imi Fairbairn,K,1,0,0,34,8,0,2,K,Drav's Dawgs,10
 -16030,Jaguars D/ST,D/ST,1,0,0,30,7,0,2,D/ST,The Substation,10
 15864,Geno Smith,QB,1,0,0,20,7,0,3,QB,The Substation,10
-3916148,Tony Pollard,RB,1,0,0,10,8,0,3,RB,Drav's Dawgs,10
 3929630,Saquon Barkley,RB,1,0,0,21,2,0,3,RB,Brian's Best Team,10
+4035538,David Montgomery,RB,1,0,0,34,1,0,3,RB,Hididdlyho Naberino,10
 3126486,Deebo Samuel Sr.,WR,1,0,0,25,5,0,3,WR,Thomas 's Tenacious Team,10
 3915416,DJ Moore,WR,1,0,0,2,2,0,3,WR,Brian's Best Team,10
 3116365,Mark Andrews,TE,1,0,0,33,3,0,3,TE,Rebecca's Recurringly Rad Team,10
