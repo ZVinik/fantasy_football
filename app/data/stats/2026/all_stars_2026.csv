@@ -22,7 +22,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4239993,Tee Higgins,WR,10,145.3,159.8,4,7,15.98,3,WR,The Substation,NA
 4361050,Isaiah Likely,TE,10,23.9,128.8,19,7,12.88,3,TE,The Substation,NA
 4686361,Cam Little,K,10,79,79,30,11,7.9,3,K,ro-ro-ro ur boat,NA
--16007,Broncos D/ST,D/ST,10,56,56,7,2,5.6,3,D/ST,Brian's Best Team,NA
+-16007,Broncos D/ST,D/ST,9,56,56,7,2,6.222222222222222,3,D/ST,Brian's Best Team,NA
 4431611,Caleb Williams,QB,1,37.26,37.26,3,5,37.26,1,QB,Thomas 's Tenacious Team,1
 3043078,Derrick Henry,RB,1,35.3,35.3,33,7,35.3,1,RB,The Substation,1
 4567048,Kenneth Walker III,RB,1,34.1,34.1,12,9,34.1,1,RB,JD,1
@@ -239,7 +239,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4361050,Isaiah Likely,TE,1,0,16.3,19,7,16.3,3,TE,The Substation,9
 4571557,Spencer Shrader,K,1,16,16,11,4,16,3,K,Team Building Exercise,9
 -16030,Jaguars D/ST,D/ST,1,12,12,30,7,12,3,D/ST,The Substation,9
-12483,Matthew Stafford,QB,1,0,0,14,2,0,1,QB,Brian's Best Team,10
+14880,Kirk Cousins,QB,1,0,0,16,12,0,1,QB,Everything Hurts,10
 3043078,Derrick Henry,RB,1,0,0,33,7,0,1,RB,The Substation,10
 3054850,Alvin Kamara,RB,1,0,0,18,1,0,1,RB,Hididdlyho Naberino,10
 16737,Mike Evans,WR,1,0,0,25,11,0,1,WR,ro-ro-ro ur boat,10
@@ -247,7 +247,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 15847,Travis Kelce,TE,1,0,0,12,3,0,1,TE,Rebecca's Recurringly Rad Team,10
 2473037,Jason Myers,K,1,0,0,26,3,0,1,K,Rebecca's Recurringly Rad Team,10
 -16034,Texans D/ST,D/ST,1,0,0,34,1,0,1,D/ST,Hididdlyho Naberino,10
-14880,Kirk Cousins,QB,1,0,0,16,12,0,2,QB,Everything Hurts,10
+15864,Geno Smith,QB,1,0,0,20,7,0,2,QB,The Substation,10
 3117251,Christian McCaffrey,RB,1,0,0,25,4,0,2,RB,Team Building Exercise,10
 3916148,Tony Pollard,RB,1,0,0,10,8,0,2,RB,Drav's Dawgs,10
 2976212,Stefon Diggs,WR,1,0,0,28,8,0,2,WR,Drav's Dawgs,10
@@ -255,11 +255,11 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 3040151,George Kittle,TE,1,0,0,25,4,0,2,TE,Team Building Exercise,10
 2971573,Ka'imi Fairbairn,K,1,0,0,34,8,0,2,K,Drav's Dawgs,10
 -16030,Jaguars D/ST,D/ST,1,0,0,30,7,0,2,D/ST,The Substation,10
-15864,Geno Smith,QB,1,0,0,20,7,0,3,QB,The Substation,10
+2577417,Dak Prescott,QB,1,0,0,6,8,0,3,QB,Drav's Dawgs,10
 3929630,Saquon Barkley,RB,1,0,0,21,2,0,3,RB,Brian's Best Team,10
 4035538,David Montgomery,RB,1,0,0,34,1,0,3,RB,Hididdlyho Naberino,10
 3126486,Deebo Samuel Sr.,WR,1,0,0,25,5,0,3,WR,Thomas 's Tenacious Team,10
 3915416,DJ Moore,WR,1,0,0,2,2,0,3,WR,Brian's Best Team,10
 3116365,Mark Andrews,TE,1,0,0,33,3,0,3,TE,Rebecca's Recurringly Rad Team,10
-3055899,Harrison Butker,K,1,0,0,12,11,0,3,K,ro-ro-ro ur boat,10
+3150744,Chase McLaughlin,K,1,0,0,27,5,0,3,K,Thomas 's Tenacious Team,10
 -16028,Commanders D/ST,D/ST,1,0,0,28,12,0,3,D/ST,Everything Hurts,10
