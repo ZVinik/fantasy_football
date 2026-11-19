@@ -99,13 +99,13 @@ matchup_id,game_id,complete,team_id,total_points,opp_id,opp_points,team,opp,pts_
 10,49,TRUE,8,172.02,4,170.38,Drav's Dawgs,Team Building Exercise,21,7,34.42,69.5,2.9000000000000004,37.2,172.02,112.07798728,36.900000000000006,202.72,1
 10,50,TRUE,1,141.26,3,89.74,Hididdlyho Naberino,Rebecca's Recurringly Rad Team,5,12,20.76,26.799999999999997,7,69.7,141.26,118.44064553,24.4,158.26,3
 10,50,TRUE,3,89.74,1,141.26,Rebecca's Recurringly Rad Team,Hididdlyho Naberino,5,2,22.34,39.7,5,15.7,89.74,102.25102835,47.86,115.26,9
-11,51,FALSE,12,NA,9,NA,Everything Hurts,JD,0,0,0,0,0,0,0,67.67090091,0,0,1
-11,51,FALSE,9,NA,12,NA,JD,Everything Hurts,0,0,0,0,0,0,0,79.52141161,0,0,6
-11,52,FALSE,11,NA,7,NA,ro-ro-ro ur boat,The Substation,0,0,0,0,0,0,0,133.15742156,0,0,2
-11,52,FALSE,7,NA,11,NA,The Substation,ro-ro-ro ur boat,0,0,0,0,0,0,0,131.30341012,0,0,7
-11,53,FALSE,5,NA,4,NA,Thomas 's Tenacious Team,Team Building Exercise,0,0,0,0,0,0,0,50.62457822,0,0,3
-11,53,FALSE,4,NA,5,NA,Team Building Exercise,Thomas 's Tenacious Team,0,0,0,0,0,0,0,129.53863956,0,0,8
-11,54,FALSE,2,NA,1,NA,Brian's Best Team,Hididdlyho Naberino,0,0,0,0,0,0,0,89.79763846,0,0,4
-11,54,FALSE,1,NA,2,NA,Hididdlyho Naberino,Brian's Best Team,0,0,0,0,0,0,0,127.41605611,0,0,9
-11,55,FALSE,8,NA,3,NA,Drav's Dawgs,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,124.47874705,0,0,5
-11,55,FALSE,3,NA,8,NA,Rebecca's Recurringly Rad Team,Drav's Dawgs,0,0,0,0,0,0,0,61.4847667,0,0,10
+11,51,FALSE,12,NA,9,NA,Everything Hurts,JD,0,0,0,0,0,0,0,125.0929335,0,0,1
+11,51,FALSE,9,NA,12,NA,JD,Everything Hurts,0,0,0,0,0,0,0,79.52625570000001,0,0,6
+11,52,FALSE,11,NA,7,NA,ro-ro-ro ur boat,The Substation,0,0,0,0,0,0,0,142.07497774,0,0,2
+11,52,FALSE,7,NA,11,NA,The Substation,ro-ro-ro ur boat,0,0,0,0,0,0,0,131.48815109,0,0,7
+11,53,FALSE,5,NA,4,NA,Thomas 's Tenacious Team,Team Building Exercise,0,0,0,0,0,0,0,50.623975189999996,0,0,3
+11,53,FALSE,4,NA,5,NA,Team Building Exercise,Thomas 's Tenacious Team,0,0,0,0,0,0,0,130.7963571,0,0,8
+11,54,FALSE,2,NA,1,NA,Brian's Best Team,Hididdlyho Naberino,0,0,0,0,0,0,0,134.79285489,0,0,4
+11,54,FALSE,1,NA,2,NA,Hididdlyho Naberino,Brian's Best Team,0,0,0,0,0,0,0,132.6502329,0,0,9
+11,55,FALSE,8,NA,3,NA,Drav's Dawgs,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,123.36915764999999,0,0,5
+11,55,FALSE,3,NA,8,NA,Rebecca's Recurringly Rad Team,Drav's Dawgs,0,0,0,0,0,0,0,61.49919043,0,0,10
