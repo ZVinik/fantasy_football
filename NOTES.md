@@ -1,6 +1,6 @@
 # Project notes
 
-A running log of what's been built, why, and what's left. Last updated 2026-10-05.
+A running log of what's been built, why, and what's left. Last updated 2026-11-30.
 
 ## Where things stand
 Live app: https://noname1101.shinyapps.io/tmt_fantasy_football/ (shinyapps.io account `noname1101`).
@@ -56,4 +56,5 @@ League: ESPN league 1938674641 (public), 10 teams, one division, H2H PPR. 14-wee
 - [ ] **Tidy.** Delete merged branches (`football-port`, `fix-deploy-deps`, `live-win-prob`) and the stale local `rsconnect/` folder with Luke's old RPubs records (gitignored).
 
 ## Settled
-- Luke was told his Google auth token file is in this repo's history (`.secrets/…`, from the initial snapshot) and said it was fine, so no action is needed.
+- The repo is public (2026-11-30). Luke's Google auth token file (`.secrets/…`, from the initial snapshot) and league members' full names were removed from the git history first, which changed every commit id. `.secrets/` and `.claude/settings.json` are gitignored.
+- **Owner names are first names only** (`get_teams()` in `data/scrape_espn.R`), since the data is committed to a public repo.
