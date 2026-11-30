@@ -154,7 +154,9 @@ make_weekly_scores_table <- function(team_points, teams, season) {
   tp <-
     team_points %>%
     filter(complete) %>%
-    mutate('result' = ifelse(total_points > opp_points, 'W', 'L'))
+    mutate('result' = case_when(total_points > opp_points ~ 'W',
+                                total_points < opp_points ~ 'L',
+                                TRUE ~ 'T'))
 
   weeks <- sort(unique(tp$matchup_id))
   wk_cols <- paste0('wk', weeks)
@@ -206,15 +208,20 @@ make_weekly_scores_table <- function(team_points, teams, season) {
                  placement = 'left')
 
   ### Mark each week's result next to the score
+  ### gt runs fn at render time, so each week's results must be bound in their own closure
+  mark_results <- function(results) {
+    force(results)
+    function(x) {
+      colors <- case_when(results == 'W' ~ '#1b5e20', results == 'L' ~ '#b71c1c', TRUE ~ '#555555')
+      ifelse(is.na(results), x,
+             paste0(x, ' <span style="font-size:13px; font-weight:bold; color:', colors, '">', results, '</span>'))
+    }
+  }
   for(i in seq_along(wk_cols)) {
-    results <- res[[wk_cols[i]]]
     tbl <-
       text_transform(tbl,
                      locations = cells_body(columns = all_of(wk_cols[i])),
-                     fn = function(x) {
-                       colors <- ifelse(results == 'W', '#1b5e20', '#b71c1c')
-                       paste0(x, ' <span style="font-size:13px; font-weight:bold; color:', colors, '">', results, '</span>')
-                     })
+                     fn = mark_results(res[[wk_cols[i]]]))
   }
 
   apply_gt_style(tbl)
