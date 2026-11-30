@@ -5,9 +5,10 @@ get_teams <- function(season = config$season) {
   y <- robust_scrape(paste0(espn_url(season), '?view=mTeam'))
   teams <- jsonlite::flatten(y$teams)
 
+  ### First names only: the data is committed to a public repo
   members <-
     tibble('owner_id' = y$members$id,
-           'owner' = paste(y$members$firstName, y$members$lastName))
+           'owner' = stripwhite(y$members$firstName))
 
   tibble('team_id' = teams$id,
          'team' = stripwhite(teams$name),

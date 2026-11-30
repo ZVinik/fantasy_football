@@ -7,3 +7,9 @@ eda*
 .Renviron
 .Rproj.user
 figures/weekly_summary/
+
+# Local credentials and tool settings (never commit)
+.secrets/
+.env
+.claude/settings.json
+.claude/settings.local.json
