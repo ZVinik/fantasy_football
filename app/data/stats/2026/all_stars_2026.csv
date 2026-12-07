@@ -1,28 +1,28 @@
 player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,tier,slot,team,week
-3915511,Joe Burrow,QB,13,271.34,271.34,4,11,20.87230769230769,1,QB,ro-ro-ro ur boat,NA
-4429795,Jahmyr Gibbs,RB,13,329.40000000000003,329.40000000000003,8,8,25.33846153846154,1,RB,Drav's Dawgs,NA
-4241416,Chuba Hubbard,RB,13,208,250.8,29,7,19.292307692307695,1,RB,The Substation,NA
+3915511,Joe Burrow,QB,13,281.58,281.58,4,11,21.66,1,QB,ro-ro-ro ur boat,NA
+4429795,Jahmyr Gibbs,RB,13,352.90000000000003,352.90000000000003,8,8,27.146153846153847,1,RB,Drav's Dawgs,NA
+3117251,Christian McCaffrey,RB,13,271.1,271.1,25,4,20.853846153846156,1,RB,Team Building Exercise,NA
 4430878,Jaxon Smith-Njigba,WR,13,289.96000000000004,289.96000000000004,26,12,22.30461538461539,1,WR,Everything Hurts,NA
 4241389,CeeDee Lamb,WR,13,272.6,272.6,6,11,20.96923076923077,1,WR,ro-ro-ro ur boat,NA
-4361307,Trey McBride,TE,13,205,205,22,7,15.76923076923077,1,TE,The Substation,NA
-4686361,Cam Little,K,13,126,126,30,11,9.692307692307692,1,K,ro-ro-ro ur boat,NA
--16023,Steelers D/ST,D/ST,12,97,90,23,4,7.5,1,D/ST,Team Building Exercise,NA
+4361307,Trey McBride,TE,13,218.4,218.4,22,7,16.8,1,TE,The Substation,NA
+4686361,Cam Little,K,13,129,129,30,11,9.923076923076923,1,K,ro-ro-ro ur boat,NA
+-16023,Steelers D/ST,D/ST,12,97,98,23,4,8.166666666666666,1,D/ST,Team Building Exercise,NA
 2577417,Dak Prescott,QB,13,263.3,263.3,6,8,20.253846153846155,2,QB,Drav's Dawgs,NA
-3117251,Christian McCaffrey,RB,13,246.3,246.3,25,4,18.946153846153848,2,RB,Team Building Exercise,NA
-4361579,Javonte Williams,RB,13,224.70000000000002,224.70000000000002,6,11,17.284615384615385,2,RB,ro-ro-ro ur boat,NA
-4374302,Amon-Ra St. Brown,WR,13,219.70000000000002,219.70000000000002,8,2,16.900000000000002,2,WR,Brian's Best Team,NA
-4362628,Ja'Marr Chase,WR,13,204.4,204.4,4,1,15.723076923076924,2,WR,Hididdlyho Naberino,NA
-4361050,Isaiah Likely,TE,13,23.9,165,19,7,12.692307692307692,2,TE,The Substation,NA
-2971573,Ka'imi Fairbairn,K,12,122,122,34,8,10.166666666666666,2,K,Drav's Dawgs,NA
--16026,Seahawks D/ST,D/ST,12,83,83,26,11,6.916666666666667,2,D/ST,ro-ro-ro ur boat,NA
-3918298,Josh Allen,QB,13,225.86,238.72,2,3,18.363076923076925,3,QB,Rebecca's Recurringly Rad Team,NA
-4430807,Bijan Robinson,RB,13,224,224,1,5,17.23076923076923,3,RB,Thomas 's Tenacious Team,NA
-4567048,Kenneth Walker III,RB,13,196.4,215.4,12,9,16.56923076923077,3,RB,JD,NA
-4248528,Christian Watson,WR,13,150.9,200.1,9,3,15.392307692307693,3,WR,Rebecca's Recurringly Rad Team,NA
-4361370,Chris Olave,WR,13,186.5,186.5,18,2,14.346153846153847,3,WR,Brian's Best Team,NA
-3040151,George Kittle,TE,13,112.2,159.6,25,4,12.276923076923076,3,TE,Team Building Exercise,NA
+4241416,Chuba Hubbard,RB,13,221.20000000000002,264,29,7,20.307692307692307,2,RB,The Substation,NA
+4430807,Bijan Robinson,RB,13,239.20000000000002,239.20000000000002,1,5,18.400000000000002,2,RB,Thomas 's Tenacious Team,NA
+4362628,Ja'Marr Chase,WR,13,233.6,233.6,4,1,17.96923076923077,2,WR,Hididdlyho Naberino,NA
+4374302,Amon-Ra St. Brown,WR,13,231.8,231.8,8,2,17.83076923076923,2,WR,Brian's Best Team,NA
+4361050,Isaiah Likely,TE,13,42.599999999999994,183.7,19,7,14.13076923076923,2,TE,The Substation,NA
+2971573,Ka'imi Fairbairn,K,12,125,125,34,8,10.416666666666666,2,K,Drav's Dawgs,NA
+-16016,Vikings D/ST,D/ST,9,89,89,16,8,9.88888888888889,2,D/ST,Drav's Dawgs,NA
+3918298,Josh Allen,QB,13,225.86,260.4,2,3,20.03076923076923,3,QB,Rebecca's Recurringly Rad Team,NA
+4596448,Bucky Irving,RB,12,228.6,228.6,27,2,19.05,3,RB,Brian's Best Team,NA
+4361579,Javonte Williams,RB,13,224.70000000000002,224.70000000000002,6,11,17.284615384615385,3,RB,ro-ro-ro ur boat,NA
+4248528,Christian Watson,WR,13,171.2,220.4,9,3,16.953846153846154,3,WR,Rebecca's Recurringly Rad Team,NA
+4701936,Matthew Golden,WR,13,128.1,206.4,9,12,15.876923076923077,3,WR,Everything Hurts,NA
+3040151,George Kittle,TE,13,127,174.4,25,4,13.415384615384616,3,TE,Team Building Exercise,NA
 3953687,Brandon Aubrey,K,13,111,111,6,2,8.538461538461538,3,K,Brian's Best Team,NA
--16016,Vikings D/ST,D/ST,9,83,83,16,8,9.222222222222221,3,D/ST,Drav's Dawgs,NA
+-16007,Broncos D/ST,D/ST,12,86,86,7,12,7.166666666666667,3,D/ST,Everything Hurts,NA
 4431611,Caleb Williams,QB,1,37.26,37.26,3,5,37.26,1,QB,Thomas 's Tenacious Team,1
 3043078,Derrick Henry,RB,1,35.3,35.3,33,7,35.3,1,RB,The Substation,1
 4567048,Kenneth Walker III,RB,1,34.1,34.1,12,9,34.1,1,RB,JD,1
@@ -311,27 +311,27 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4430027,Sam LaPorta,TE,1,14.4,14.4,8,5,14.4,3,TE,Thomas 's Tenacious Team,12
 4249087,Matt Gay,K,1,13,13,13,7,13,3,K,The Substation,12
 -16025,49ers D/ST,D/ST,1,16,16,25,2,16,3,D/ST,Brian's Best Team,12
-3139477,Patrick Mahomes,QB,1,13.2,13.2,12,2,13.2,1,QB,Brian's Best Team,13
-4567048,Kenneth Walker III,RB,1,0,19,12,9,19,1,RB,JD,13
-4429096,Blake Corum,RB,1,13.000000000000002,13.000000000000002,14,12,13.000000000000002,1,RB,Everything Hurts,13
-4688813,Josh Downs,WR,1,0,16.6,12,9,16.6,1,WR,JD,13
-4428331,Rashee Rice,WR,1,9.2,9.2,12,4,9.2,1,WR,Team Building Exercise,13
-15847,Travis Kelce,TE,1,6.4,6.4,12,3,6.4,1,TE,Rebecca's Recurringly Rad Team,13
-17372,Chris Boswell,K,1,0,0,23,5,0,1,K,Thomas 's Tenacious Team,13
--16012,Chiefs D/ST,D/ST,1,0,8,12,11,8,1,D/ST,ro-ro-ro ur boat,13
-14880,Kirk Cousins,QB,1,0,0,16,9,0,2,QB,JD,13
-4832955,Emmett Johnson,RB,1,0,6,12,12,6,2,RB,Everything Hurts,13
-4430737,Kyren Williams,RB,1,0,2.5,14,2,2.5,2,RB,Brian's Best Team,13
-16737,Mike Evans,WR,1,0,0,25,11,0,2,WR,ro-ro-ro ur boat,13
-16800,Davante Adams,WR,1,0,0,14,3,0,2,WR,Rebecca's Recurringly Rad Team,13
-3040151,George Kittle,TE,1,0,0,25,4,0,2,TE,Team Building Exercise,13
-2971573,Ka'imi Fairbairn,K,1,0,0,34,8,0,2,K,Drav's Dawgs,13
--16030,Jaguars D/ST,D/ST,1,0,0,30,7,0,2,D/ST,The Substation,13
-15864,Geno Smith,QB,1,0,0,20,7,0,3,QB,The Substation,13
-3043078,Derrick Henry,RB,1,0,0,33,7,0,3,RB,The Substation,13
-3054850,Alvin Kamara,RB,1,0,0,18,1,0,3,RB,Hididdlyho Naberino,13
-2976212,Stefon Diggs,WR,1,0,0,28,8,0,3,WR,Drav's Dawgs,13
-3116165,Chris Godwin Jr.,WR,1,0,0,27,9,0,3,WR,JD,13
-3116164,Mike Gesicki,TE,1,0,0,4,12,0,3,TE,Everything Hurts,13
-3150744,Chase McLaughlin,K,1,0,0,27,5,0,3,K,Thomas 's Tenacious Team,13
--16027,Buccaneers D/ST,D/ST,1,0,0,27,4,0,3,D/ST,Team Building Exercise,13
+4361741,Brock Purdy,QB,1,29.32,29.32,25,3,29.32,1,QB,Rebecca's Recurringly Rad Team,13
+3117251,Christian McCaffrey,RB,1,24.8,24.8,25,4,24.8,1,RB,Team Building Exercise,13
+3929630,Saquon Barkley,RB,1,0,23.8,21,2,23.8,1,RB,Brian's Best Team,13
+4262921,Justin Jefferson,WR,1,40.900000000000006,40.900000000000006,16,4,40.900000000000006,1,WR,Team Building Exercise,13
+4871023,Carnell Tate,WR,1,30.7,30.7,10,7,30.7,1,WR,The Substation,13
+4361050,Isaiah Likely,TE,1,18.7,18.7,19,7,18.7,1,TE,The Substation,13
+4362081,Cameron Dicker,K,1,15,15,24,3,15,1,K,Rebecca's Recurringly Rad Team,13
+-16027,Buccaneers D/ST,D/ST,1,11,11,27,4,11,1,D/ST,Team Building Exercise,13
+4036378,Jordan Love,QB,1,0,23.759999999999998,9,11,23.759999999999998,2,QB,ro-ro-ro ur boat,13
+4429795,Jahmyr Gibbs,RB,1,23.5,23.5,8,8,23.5,2,RB,Drav's Dawgs,13
+4373626,Tyler Allgeier,RB,1,21.8,21.8,22,1,21.8,2,RB,Hididdlyho Naberino,13
+4431299,Rome Odunze,WR,1,0,29.9,3,8,29.9,2,WR,Drav's Dawgs,13
+4362628,Ja'Marr Chase,WR,1,29.2,29.2,4,1,29.2,2,WR,Hididdlyho Naberino,13
+3040151,George Kittle,TE,1,14.8,14.8,25,4,14.8,2,TE,Team Building Exercise,13
+4567104,Will Reichard,K,1,13,13,16,1,13,2,K,Hididdlyho Naberino,13
+-16009,Packers D/ST,D/ST,1,10,10,9,3,10,2,D/ST,Rebecca's Recurringly Rad Team,13
+14880,Kirk Cousins,QB,1,21.68,21.68,16,9,21.68,3,QB,JD,13
+4596448,Bucky Irving,RB,1,20.8,20.8,27,2,20.8,3,RB,Brian's Best Team,13
+4567048,Kenneth Walker III,RB,1,0,19,12,9,19,3,RB,JD,13
+4701936,Matthew Golden,WR,1,25.6,25.6,9,12,25.6,3,WR,Everything Hurts,13
+4426502,Drake London,WR,1,22.8,22.8,1,8,22.8,3,WR,Drav's Dawgs,13
+4385690,Dalton Kincaid,TE,1,0,14.100000000000001,2,8,14.100000000000001,3,TE,Drav's Dawgs,13
+3150744,Chase McLaughlin,K,1,0,10,27,5,10,3,K,Thomas 's Tenacious Team,13
+-16007,Broncos D/ST,D/ST,1,10,10,7,12,10,3,D/ST,Everything Hurts,13
