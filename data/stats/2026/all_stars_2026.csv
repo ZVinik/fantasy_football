@@ -6,7 +6,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4241389,CeeDee Lamb,WR,14,293.5,293.5,6,11,20.964285714285715,1,WR,ro-ro-ro ur boat,NA
 4361307,Trey McBride,TE,14,218.4,218.4,22,7,15.6,1,TE,The Substation,NA
 4686361,Cam Little,K,14,129,129,30,11,9.214285714285714,1,K,ro-ro-ro ur boat,NA
--16023,Steelers D/ST,D/ST,13,97,98,23,4,7.538461538461538,1,D/ST,Team Building Exercise,NA
+-16016,Vikings D/ST,D/ST,10,99,99,16,8,9.9,1,D/ST,Drav's Dawgs,NA
 2577417,Dak Prescott,QB,14,271.12,271.12,6,8,19.365714285714287,2,QB,Drav's Dawgs,NA
 4241416,Chuba Hubbard,RB,14,221.20000000000002,264,29,7,18.857142857142858,2,RB,The Substation,NA
 4430807,Bijan Robinson,RB,14,239.20000000000002,239.20000000000002,1,5,17.085714285714285,2,RB,Thomas 's Tenacious Team,NA
@@ -14,7 +14,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4374302,Amon-Ra St. Brown,WR,14,231.8,231.8,8,2,16.557142857142857,2,WR,Brian's Best Team,NA
 4361050,Isaiah Likely,TE,14,42.599999999999994,183.7,19,7,13.12142857142857,2,TE,The Substation,NA
 2971573,Ka'imi Fairbairn,K,13,125,125,34,8,9.615384615384615,2,K,Drav's Dawgs,NA
--16026,Seahawks D/ST,D/ST,13,96,96,26,11,7.384615384615385,2,D/ST,ro-ro-ro ur boat,NA
+-16023,Steelers D/ST,D/ST,13,97,98,23,4,7.538461538461538,2,D/ST,Team Building Exercise,NA
 3918298,Josh Allen,QB,14,225.86,260.4,2,3,18.599999999999998,3,QB,Rebecca's Recurringly Rad Team,NA
 4361579,Javonte Williams,RB,14,232.3,232.3,6,11,16.592857142857145,3,RB,ro-ro-ro ur boat,NA
 4596448,Bucky Irving,RB,13,228.6,228.6,27,2,17.584615384615383,3,RB,Brian's Best Team,NA
@@ -22,7 +22,7 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 4701936,Matthew Golden,WR,14,128.1,206.4,9,12,14.742857142857144,3,WR,Everything Hurts,NA
 3040151,George Kittle,TE,14,127,174.4,25,4,12.457142857142857,3,TE,Team Building Exercise,NA
 3953687,Brandon Aubrey,K,14,115,115,6,2,8.214285714285714,3,K,Brian's Best Team,NA
--16016,Vikings D/ST,D/ST,10,89,89,16,8,8.9,3,D/ST,Drav's Dawgs,NA
+-16026,Seahawks D/ST,D/ST,13,96,96,26,11,7.384615384615385,3,D/ST,ro-ro-ro ur boat,NA
 4431611,Caleb Williams,QB,1,37.26,37.26,3,5,37.26,1,QB,Thomas 's Tenacious Team,1
 3043078,Derrick Henry,RB,1,35.3,35.3,33,7,35.3,1,RB,The Substation,1
 4567048,Kenneth Walker III,RB,1,34.1,34.1,12,9,34.1,1,RB,JD,1
@@ -335,27 +335,27 @@ player_id,player,position,games,started_points,points,pro_team_id,team_id,ppg,ti
 3040151,George Kittle,TE,1,14.8,14.8,25,4,14.8,3,TE,Team Building Exercise,13
 4567104,Will Reichard,K,1,13,13,16,1,13,3,K,Hididdlyho Naberino,13
 -16009,Packers D/ST,D/ST,1,10,10,9,3,10,3,D/ST,Rebecca's Recurringly Rad Team,13
-14880,Kirk Cousins,QB,1,0,0,16,9,0,1,QB,JD,14
-3043078,Derrick Henry,RB,1,0,0,33,7,0,1,RB,The Substation,14
-3054850,Alvin Kamara,RB,1,0,0,18,1,0,1,RB,Hididdlyho Naberino,14
-16737,Mike Evans,WR,1,0,0,25,11,0,1,WR,ro-ro-ro ur boat,14
-16800,Davante Adams,WR,1,0,0,14,3,0,1,WR,Rebecca's Recurringly Rad Team,14
-15847,Travis Kelce,TE,1,0,0,12,3,0,1,TE,Rebecca's Recurringly Rad Team,14
+14880,Kirk Cousins,QB,1,3.12,3.12,16,9,3.12,1,QB,JD,14
+4569173,Rhamondre Stevenson,RB,1,1.6,1.6,17,11,1.6,1,RB,ro-ro-ro ur boat,14
+4360569,Jordan Mason,RB,1,0,1.5,16,12,1.5,1,RB,Everything Hurts,14
+4429205,Jordan Addison,WR,1,0,5.6,16,3,5.6,1,WR,Rebecca's Recurringly Rad Team,14
+4262921,Justin Jefferson,WR,1,4,4,16,4,4,1,WR,Team Building Exercise,14
+4036133,T.J. Hockenson,TE,1,3,3,16,1,3,1,TE,Hididdlyho Naberino,14
 17372,Chris Boswell,K,1,0,0,23,5,0,1,K,Thomas 's Tenacious Team,14
--16030,Jaguars D/ST,D/ST,1,0,0,30,7,0,1,D/ST,The Substation,14
+-16016,Vikings D/ST,D/ST,1,10,10,16,8,10,1,D/ST,Drav's Dawgs,14
 2577417,Dak Prescott,QB,1,0,0,6,8,0,2,QB,Drav's Dawgs,14
-3117251,Christian McCaffrey,RB,1,0,0,25,4,0,2,RB,Team Building Exercise,14
-3916148,Tony Pollard,RB,1,0,0,10,8,0,2,RB,Drav's Dawgs,14
-2976212,Stefon Diggs,WR,1,0,0,28,8,0,2,WR,Drav's Dawgs,14
-3116165,Chris Godwin Jr.,WR,1,0,0,27,9,0,2,WR,JD,14
-3040151,George Kittle,TE,1,0,0,25,4,0,2,TE,Team Building Exercise,14
+3043078,Derrick Henry,RB,1,0,0,33,7,0,2,RB,The Substation,14
+3054850,Alvin Kamara,RB,1,0,0,18,1,0,2,RB,Hididdlyho Naberino,14
+16737,Mike Evans,WR,1,0,0,25,11,0,2,WR,ro-ro-ro ur boat,14
+16800,Davante Adams,WR,1,0,0,14,3,0,2,WR,Rebecca's Recurringly Rad Team,14
+15847,Travis Kelce,TE,1,0,0,12,3,0,2,TE,Rebecca's Recurringly Rad Team,14
 2473037,Jason Myers,K,1,0,0,26,7,0,2,K,The Substation,14
--16027,Buccaneers D/ST,D/ST,1,0,0,27,4,0,2,D/ST,Team Building Exercise,14
+-16030,Jaguars D/ST,D/ST,1,0,0,30,7,0,2,D/ST,The Substation,14
 3046779,Jared Goff,QB,1,0,0,8,5,0,3,QB,Thomas 's Tenacious Team,14
-3929630,Saquon Barkley,RB,1,0,0,21,2,0,3,RB,Brian's Best Team,14
-4035538,David Montgomery,RB,1,0,0,34,1,0,3,RB,Hididdlyho Naberino,14
-3126486,Deebo Samuel Sr.,WR,1,0,0,25,12,0,3,WR,Everything Hurts,14
-3915416,DJ Moore,WR,1,0,0,2,2,0,3,WR,Brian's Best Team,14
-3116164,Mike Gesicki,TE,1,0,0,4,12,0,3,TE,Everything Hurts,14
+3117251,Christian McCaffrey,RB,1,0,0,25,4,0,3,RB,Team Building Exercise,14
+3916148,Tony Pollard,RB,1,0,0,10,8,0,3,RB,Drav's Dawgs,14
+2976212,Stefon Diggs,WR,1,0,0,28,8,0,3,WR,Drav's Dawgs,14
+3116165,Chris Godwin Jr.,WR,1,0,0,27,9,0,3,WR,JD,14
+3040151,George Kittle,TE,1,0,0,25,4,0,3,TE,Team Building Exercise,14
 2971573,Ka'imi Fairbairn,K,1,0,0,34,8,0,3,K,Drav's Dawgs,14
--16026,Seahawks D/ST,D/ST,1,0,0,26,11,0,3,D/ST,ro-ro-ro ur boat,14
+-16027,Buccaneers D/ST,D/ST,1,0,0,27,4,0,3,D/ST,Team Building Exercise,14
