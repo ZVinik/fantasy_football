@@ -1,11 +1,11 @@
 team_id,team,win_prob,n_W,n_L,playoffs_W,playoffs_L,playoffs_baseline,ferry_W,ferry_L,ferry_baseline,playoff_leverage,last_place_leverage
-1,Hididdlyho Naberino,0.6805,6805,3195,0,0,0,0,0,0,0,0
-2,Brian's Best Team,0.4804,4804,5196,0,0,0,0,0,0,0,0
-3,Rebecca's Recurringly Rad Team,0.4636,4636,5364,1,1,1,0,0,0,0,0
-4,Team Building Exercise,0.5364,5364,4636,0,0,0,0,0,0,0,0
-5,Thomas 's Tenacious Team,0.4022,4022,5978,0,0,0,1,1,1,0,0
-7,The Substation,0.5004,5004,4996,1,0,0.5004,0,0,0,1,0
-8,Drav's Dawgs,0.4996,4996,5004,1,0,0.4996,0,0,0,1,0
-9,JD,0.3195,3195,6805,0,0,0,0,0,0,0,0
-11,ro-ro-ro ur boat,0.5978,5978,4022,1,1,1,0,0,0,0,0
-12,Everything Hurts,0.5196,5196,4804,1,1,1,0,0,0,0,0
+1,Hididdlyho Naberino,0.6187,6187,3813,0,0,0,0,0,0,0,0
+2,Brian's Best Team,0.5749,5749,4251,0,0,0,0,0,0,0,0
+3,Rebecca's Recurringly Rad Team,0.9719,9719,281,1,1,1,0,0,0,0,0
+4,Team Building Exercise,0.0281,281,9719,0,0,0,0,0,0,0,0
+5,Thomas 's Tenacious Team,0.7921,7921,2079,0,0,0,1,1,1,0,0
+7,The Substation,0.992,9920,80,1,0,0.992,0,0,0,1,0
+8,Drav's Dawgs,0.008,80,9920,1,0,0.008,0,0,0,1,0
+9,JD,0.3813,3813,6187,0,0,0,0,0,0,0,0
+11,ro-ro-ro ur boat,0.2079,2079,7921,1,1,1,0,0,0,0,0
+12,Everything Hurts,0.4251,4251,5749,1,1,1,0,0,0,0,0
