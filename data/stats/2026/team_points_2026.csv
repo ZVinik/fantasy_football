@@ -139,13 +139,13 @@ matchup_id,game_id,complete,team_id,total_points,opp_id,opp_points,team,opp,pts_
 14,69,TRUE,12,137.48,2,130.02,Everything Hurts,Brian's Best Team,3,3,16.880000000000003,29,8.5,77.1,137.48000000000002,133.00194351,45.6,142.08,4
 14,70,TRUE,5,108.94,11,96.28,Thomas 's Tenacious Team,ro-ro-ro ur boat,1,11,25.84,43.5,5.800000000000001,21.799999999999997,108.94,120.34777597,18.6,108.94,7
 14,70,TRUE,11,96.28,5,108.94,ro-ro-ro ur boat,Thomas 's Tenacious Team,17,9,14.68,43.6,9.2,2.8,96.28,122.87978295,39.68,110.88000000000001,8
-15,71,FALSE,12,NA,7,NA,Everything Hurts,The Substation,0,0,0,0,0,0,0,139.18423966,0,0,1
-15,71,FALSE,7,NA,12,NA,The Substation,Everything Hurts,0,0,0,0,0,0,0,123.60030542999999,0,0,6
-15,72,FALSE,11,NA,3,NA,ro-ro-ro ur boat,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,124.29170883,0,0,2
-15,72,FALSE,3,NA,11,NA,Rebecca's Recurringly Rad Team,ro-ro-ro ur boat,0,0,0,0,0,0,0,114.85225522,0,0,7
-15,73,FALSE,8,NA,9,NA,Drav's Dawgs,JD,0,0,0,0,0,0,0,104.42346839,0,0,3
-15,73,FALSE,9,NA,8,NA,JD,Drav's Dawgs,0,0,0,0,0,0,0,93.04655885,0,0,8
+15,71,FALSE,12,NA,7,NA,Everything Hurts,The Substation,0,0,0,0,0,0,0,139.22460764,0,0,1
+15,71,FALSE,7,NA,12,NA,The Substation,Everything Hurts,0,0,0,0,0,0,0,123.60030881,0,0,6
+15,72,FALSE,11,NA,3,NA,ro-ro-ro ur boat,Rebecca's Recurringly Rad Team,0,0,0,0,0,0,0,132.30383037000001,0,0,2
+15,72,FALSE,3,NA,11,NA,Rebecca's Recurringly Rad Team,ro-ro-ro ur boat,0,0,0,0,0,0,0,114.85230283,0,0,7
+15,73,FALSE,8,NA,9,NA,Drav's Dawgs,JD,0,0,0,0,0,0,0,124.13453823,0,0,3
+15,73,FALSE,9,NA,8,NA,JD,Drav's Dawgs,0,0,0,0,0,0,0,92.75579962,0,0,8
 15,74,FALSE,4,NA,2,NA,Team Building Exercise,Brian's Best Team,0,0,0,0,0,0,0,137.38388288,0,0,4
-15,74,FALSE,2,NA,4,NA,Brian's Best Team,Team Building Exercise,0,0,0,0,0,0,0,127.81812967,0,0,9
+15,74,FALSE,2,NA,4,NA,Brian's Best Team,Team Building Exercise,0,0,0,0,0,0,0,125.57395955999999,0,0,9
 15,75,FALSE,1,NA,5,NA,Hididdlyho Naberino,Thomas 's Tenacious Team,0,0,0,0,0,0,0,103.28397928999999,0,0,5
-15,75,FALSE,5,NA,1,NA,Thomas 's Tenacious Team,Hididdlyho Naberino,0,0,0,0,0,0,0,98.60623262,0,0,10
+15,75,FALSE,5,NA,1,NA,Thomas 's Tenacious Team,Hididdlyho Naberino,0,0,0,0,0,0,0,98.60622470999999,0,0,10
